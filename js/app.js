@@ -1,0 +1,1090 @@
+import { readZip, entryData, makeEntry, writeZip } from './zip.js';
+import {
+  parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
+  parseColor, formatColor, toCss, toPicker, alphaPartner,
+} from './theme.js';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js';
+import { bakeApk } from './apk.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stemOf = (f) => f.split('/').pop().replace(/(@\dx)?\.\w+$/, '');
+
+let S = null; // 편집 중인 테마
+let backArmed = 0;
+let tab = 'friends';
+
+function toast(msg, ms = 2600) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+// ---------------- 처음 화면 ----------------
+let templates = [];
+async function loadTemplates() {
+  const grid = $('#templateGrid');
+  try {
+    const res = await fetch('templates/index.json', { cache: 'no-cache' });
+    templates = (await res.json()).templates || [];
+  } catch {
+    grid.innerHTML = '<p class="muted">템플릿 목록을 불러오지 못했어요.</p>';
+    return;
+  }
+  if (!templates.length) { grid.innerHTML = '<p class="muted">아직 올라온 템플릿이 없어요.</p>'; return; }
+  grid.innerHTML = templates.map((t, i) => `
+    <button class="tpl" data-i="${i}">
+      <div class="thumb" style="background-image:url('${esc(t.thumb || '')}')"></div>
+      <div class="name">${esc(t.name)}</div>
+      <div class="os">${t.android ? '아이폰 · 갤럭시' : '아이폰'}</div>
+    </button>`).join('');
+  grid.onclick = async (e) => {
+    const b = e.target.closest('.tpl');
+    if (!b) return;
+    const t = templates[+b.dataset.i];
+    try {
+      toast('템플릿을 여는 중…');
+      let ios;
+      if (t.files) {
+        // 템플릿이 풀린 채로 올라가 있는 경우: 파일을 하나씩 받아 모은다
+        ios = new Map();
+        await Promise.all(t.files.map(async (n) => { ios.set(n, new Uint8Array(await (await fetch(t.dir + n)).arrayBuffer())); }));
+      } else ios = new Uint8Array(await (await fetch(t.ios)).arrayBuffer());
+      await openTheme(ios, { name: t.name, id: t.id, androidUrl: t.android || null, scale: t.scale || 3, guides: t.guides || {} });
+    } catch (err) { console.error(err); toast('템플릿을 열지 못했어요: ' + err.message, 4000); }
+  };
+}
+
+let ownApk = null;
+$('#ownApk').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  ownApk = new Uint8Array(await f.arrayBuffer());
+  $('#ownApkName').textContent = `갤럭시 파일: ${f.name}`;
+};
+$('#ownIos').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    await openTheme(new Uint8Array(await f.arrayBuffer()), { name: f.name.replace(/(\.\w+)+$/, ''), id: 'own', androidBytes: ownApk, scale: 3 });
+  } catch (err) { console.error(err); toast('파일을 열지 못했어요: ' + err.message, 4000); }
+  e.target.value = '';
+};
+
+// ---------------- 테마 열기 ----------------
+async function openTheme(bytes, tpl) {
+  let files = new Map();
+  if (bytes instanceof Map) files = bytes;
+  else for (const e of readZip(bytes)) if (!e.name.endsWith('/') && !/(^|\/)(__MACOSX|\.DS_Store)/.test(e.name)) files.set(e.name, await entryData(e));
+  const cssPath = [...files.keys()].find((n) => /(^|\/)KakaoTalkTheme\.css$/i.test(n)) || [...files.keys()].find((n) => n.endsWith('.css'));
+  if (!cssPath) throw new Error('KakaoTalkTheme.css가 없어요.');
+  const css = new TextDecoder().decode(files.get(cssPath));
+  const urls = new Map();
+  for (const [n, d] of files) if (/\.(png|jpe?g|gif)$/i.test(n)) urls.set(n, URL.createObjectURL(new Blob([d], { type: isPng(d) ? 'image/png' : 'image/jpeg' })));
+  S = { tpl, files, cssPath, css, decls: parseCss(css), edits: new Map(), replaced: new Map(), urls, sources: new Map(), guides: tpl.guides || {}, compose: new Map() };
+  S.slots = buildSlots();
+  $('#home').hidden = true;
+  $('#editor').hidden = false;
+  $('#backBtn').hidden = false;
+  $('#finishBtn').hidden = false;
+  tab = 'friends';
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.g === tab));
+  renderPanel();
+  renderPreview();
+  window.scrollTo(0, 0);
+  $('#toast').classList.remove('show');
+}
+
+$('#backBtn').onclick = () => {
+  // 바꾼 내용이 있으면 한 번 더 눌러야 나간다 (confirm 창은 쓸 수 없는 곳이 있어서)
+  if (S && (S.edits.size || S.replaced.size) && !(backArmed > Date.now())) {
+    backArmed = Date.now() + 3000;
+    toast('바꾼 내용이 사라져요. 처음 화면으로 가려면 한 번 더 눌러 주세요.', 3000);
+    return;
+  }
+  backArmed = 0;
+  S = null;
+  $('#home').hidden = false;
+  $('#editor').hidden = true;
+  $('#backBtn').hidden = true;
+  $('#finishBtn').hidden = true;
+};
+window.addEventListener('beforeunload', (e) => { if (S && (S.edits.size || S.replaced.size)) { e.preventDefault(); e.returnValue = ''; } });
+
+// 그림 파일 찾기: 'a.png' → Images/a.png, Images/a@3x.png 등
+function findPath(file) {
+  const base = file.split('/').pop();
+  const stem = base.replace(/(@\dx)?\.\w+$/, '');
+  const ext = base.slice(base.lastIndexOf('.'));
+  const cands = [base, `${stem}@3x${ext}`, `${stem}${ext}`, `${stem}@2x${ext}`];
+  for (const c of cands) for (const p of S.files.keys()) if (p.split('/').pop() === c) return p;
+  return null;
+}
+const pathUrl = (p) => (p ? S.replaced.get(p)?.url || S.urls.get(p) : null);
+const imgUrl = (file) => pathUrl(file && findPath(file));
+const val = (d) => (S.edits.has(d.id) ? S.edits.get(d.id) : d.value);
+const getDecl = (sel, prop) => S.decls.find((d) => d.selector === sel && d.prop === prop);
+/** 여러 후보 [선택자, 속성] 중 처음 있는 색 */
+function color(cands, fb) {
+  for (const [sel, prop] of cands) {
+    const d = getDecl(sel, prop);
+    const c = d && parseColor(val(d));
+    if (c) return toCss(c);
+  }
+  return fb;
+}
+const declImg = (sel, prop) => { const d = getDecl(sel, prop); return d && d.kind === 'image' ? imgUrl(d.file) : null; };
+
+// 그림 칸 목록: 파일 하나 = 칸 하나. CSS에 없지만 들어 있는 그림(테마 아이콘)도 칸으로
+function buildSlots() {
+  const byPath = new Map();
+  for (const d of S.decls.filter((x) => x.kind === 'image')) {
+    const p = findPath(d.file);
+    if (!p) continue; // 파일이 없는 자리는 보여주지 않는다
+    if (!byPath.has(p)) byPath.set(p, { path: p, file: d.file, decls: [] });
+    byPath.get(p).decls.push(d);
+  }
+  for (const p of S.files.keys()) {
+    if (byPath.has(p) || !/\.png$/i.test(p) || p === S.cssPath) continue;
+    if (stemOf(p) === 'commonIcoTheme') byPath.set(p, { path: p, file: p.split('/').pop(), decls: [], virtual: true });
+  }
+  const slots = [...byPath.values()];
+  for (const s of slots) {
+    s.group = s.virtual ? 'etc' : groupOf(s.decls[0].selector, stemOf(s.file));
+    s.label = imageLabel(s.file, s.decls);
+    s.stem = stemOf(s.file);
+    s.bubble = BUBBLE_RE.test(s.stem.replace(/Selected$/, ''));
+  }
+  // 말풍선 '눌렀을 때' 그림은 기본 그림과 같이 만들어지므로 따로 보여주지 않는다
+  return slots.filter((s) => !(s.bubble && /Selected$/.test(s.stem)));
+}
+
+// ---------------- 오른쪽 패널 ----------------
+document.querySelector('#tabs').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  tab = b.dataset.g;
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  renderPanel();
+};
+
+// 말풍선 칸에 딸린 '글자 여백' 선언
+function insetDeclFor(slot) {
+  const d = slot.decls.find((x) => /^MessageCellStyle/.test(x.selector));
+  if (!d) return null;
+  const group = /group/.test(d.prop);
+  return getDecl(d.selector, group ? '-ios-group-title-edgeinsets' : '-ios-title-edgeinsets');
+}
+
+function renderPanel() {
+  const body = $('#panelBody');
+  const imgs = S.slots.filter((s) => s.group === tab);
+  const colors = S.decls.filter((d) => d.kind === 'color' && groupOf(d.selector) === tab);
+  let html = '';
+  if (imgs.length) {
+    html += '<p class="group-title">이미지</p>';
+    html += imgs.map((s) => {
+      const size = isPng(S.files.get(s.path)) ? pngSize(S.files.get(s.path)) : null;
+      const edited = S.replaced.has(s.path);
+      return `<div class="slot" data-slot="${S.slots.indexOf(s)}">
+        <div class="th"><img src="${pathUrl(s.path)}" alt=""></div>
+        <div class="info">
+          <div class="t">${esc(s.label)}</div>
+          <div class="s">${edited ? '<span class="edited">바꿈</span> · ' : ''}${size ? `${size.w}×${size.h}` : ''}</div>
+        </div>
+        <div class="acts">
+          ${s.bubble ? '<button class="btn-s" data-act="compose">말풍선 만들기</button>' : '<button class="btn-s" data-act="pick">사진 바꾸기</button>'}
+          ${edited ? '<button class="btn-s" data-act="undo" title="원래대로">↺</button>' : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  if (colors.length) {
+    html += '<p class="group-title">색 <span class="muted small">· 네모를 누르면 색표가 열려요</span></p>';
+    html += colors.map((d) => colorRow(d)).join('');
+  }
+  body.innerHTML = html || '<p class="empty">이 템플릿에는 여기서 바꿀 항목이 없어요.</p>';
+}
+
+$('#panelBody').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const el = b.closest('.slot');
+  const slot = S.slots[+el.dataset.slot];
+  if (b.dataset.act === 'pick') pickImage(slot);
+  if (b.dataset.act === 'compose') openComposer(slot);
+  if (b.dataset.act === 'undo') {
+    const paths = [slot.path];
+    if (slot.bubble) {
+      const info = bubbleInfo(slot.stem);
+      if (info.selDecl && findPath(info.selDecl.file)) paths.push(findPath(info.selDecl.file));
+      for (const d of [info.imgDecl, info.selDecl, info.insDecl]) if (d) S.edits.delete(d.id);
+      S.compose.delete(slot.stem);
+      S.sources.delete(slot.stem + 'Selected');
+    }
+    for (const p of paths) { if (S.replaced.has(p)) URL.revokeObjectURL(S.replaced.get(p).url); S.replaced.delete(p); }
+    S.sources.delete(slot.stem);
+    renderPanel(); renderPreview();
+  }
+  if (b.dataset.act === 'undoColor') {
+    const d = S.decls.find((x) => x.id === el.dataset.id);
+    S.edits.delete(d.id);
+    const pa = alphaPartner(S.decls, d);
+    if (pa) S.edits.delete(pa.id);
+    renderPanel(); renderPreview();
+  }
+  if (b.dataset.act === 'chart') openChart(S.decls.find((x) => x.id === el.dataset.id));
+});
+
+$('#panelBody').addEventListener('input', (e) => {
+  const el = e.target.closest('.slot');
+  if (!el) return;
+  if (e.target.classList.contains('hex')) {
+    const c = parseColor(e.target.value.trim());
+    if (!c) return;
+    const d = S.decls.find((x) => x.id === el.dataset.id);
+    setColor(d, { ...c, a: colorOf(d).a }, false);
+  } else if (e.target.dataset.st !== undefined) {
+    const slot = S.slots[+el.dataset.slot];
+    const x = el.querySelector('[data-st=x]').value || 0;
+    const y = el.querySelector('[data-st=y]').value || 0;
+    for (const d of slot.decls) S.edits.set(d.id, imageValue(d, d.file, `${x}px ${y}px`));
+    renderPreview();
+  } else if (e.target.dataset.ins !== undefined) {
+    const slot = S.slots[+el.dataset.slot];
+    const insD = insetDeclFor(slot);
+    const nums = [...el.querySelectorAll('[data-ins]')].map((i) => `${+i.value || 0}px`);
+    S.edits.set(insD.id, nums.join(' '));
+    renderPreview();
+  }
+});
+$('#panelBody').addEventListener('change', (e) => { if (e.target.classList.contains('hex')) renderPanel(); });
+
+// ---------------- 사진 바꾸기 ----------------
+function pickImage(slot) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.onchange = async () => {
+    const f = inp.files[0];
+    if (!f) return;
+    let bitmap;
+    try { bitmap = await createImageBitmap(f); } catch { toast('이 사진은 열 수 없어요.'); return; }
+    const { w, h } = pngSize(S.files.get(slot.path));
+    const isBg = /Bg|Background/i.test(slot.stem) || /^profileImg|commonIcoTheme/.test(slot.stem);
+    const src = { bitmap, fit: isBg ? 'cover' : 'contain', zoom: 1, ox: 0, oy: 0, bg: '' };
+    const ok = await cropDialog(src, w, h, slot.label);
+    if (!ok) return;
+    const png = await canvasToPng(renderSource(src, w, h));
+    const old = S.replaced.get(slot.path);
+    if (old) URL.revokeObjectURL(old.url);
+    S.replaced.set(slot.path, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
+    S.sources.set(slot.stem, src);
+    renderPanel(); renderPreview();
+  };
+  inp.click();
+}
+
+function cropDialog(src, w, h, title) {
+  const dlg = $('#cropDlg');
+  const cv = $('#cropCanvas');
+  const scale = Math.min(1, 360 / Math.max(w, h));
+  cv.width = Math.max(1, Math.round(w * scale));
+  cv.height = Math.max(1, Math.round(h * scale));
+  $('#cropTitle').textContent = title;
+  $('#cropSize').textContent = `완성 크기 ${w}×${h}px`;
+  const zoom = $('#zoom'), bgSel = $('#bgSel'), bgColor = $('#bgColor');
+  zoom.value = src.zoom;
+  bgSel.value = ''; bgColor.hidden = true;
+  const draw = () => {
+    const g = cv.getContext('2d');
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.drawImage(renderSource(src, cv.width, cv.height), 0, 0);
+    document.querySelectorAll('#fitSeg button').forEach((b) => b.classList.toggle('on', b.dataset.fit === src.fit));
+    $('#bgRow').style.display = src.fit === 'contain' || src.zoom < 1 ? '' : 'none';
+  };
+  $('#fitSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; src.fit = b.dataset.fit; src.ox = src.oy = 0; draw(); };
+  zoom.oninput = () => { src.zoom = +zoom.value; draw(); };
+  bgSel.onchange = () => {
+    bgColor.hidden = bgSel.value !== 'pick';
+    src.bg = bgSel.value === 'pick' ? bgColor.value : bgSel.value;
+    draw();
+  };
+  bgColor.oninput = () => { src.bg = bgColor.value; draw(); };
+  let drag = null;
+  cv.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, ox: src.ox, oy: src.oy }; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = (e) => {
+    if (!drag) return;
+    const r = cv.getBoundingClientRect();
+    const bw = src.bitmap.width, bh = src.bitmap.height;
+    let s = src.fit === 'contain' ? Math.min(cv.width / bw, cv.height / bh) : Math.max(cv.width / bw, cv.height / bh);
+    s *= src.zoom;
+    const overX = Math.abs(bw * s - cv.width) / 2 || 1, overY = Math.abs(bh * s - cv.height) / 2 || 1;
+    const k = cv.width / r.width;
+    src.ox = Math.max(-1, Math.min(1, drag.ox + ((e.clientX - drag.x) * k) / overX));
+    src.oy = Math.max(-1, Math.min(1, drag.oy + ((e.clientY - drag.y) * k) / overY));
+    draw();
+  };
+  cv.onpointerup = () => { drag = null; };
+  draw();
+  return new Promise((res) => {
+    dlg.onclose = () => res(dlg.returnValue === 'ok');
+    dlg.returnValue = '';
+    dlg.showModal();
+  });
+}
+
+// ---------------- 미리보기 ----------------
+// 아이폰 규칙: 그림은 3배 크기, 늘어나는 지점(x, y)에서 1pt만 늘어난다. 글자는 글자 여백만큼 안쪽에 놓인다
+/**
+ * 말풍선 한 개를 그린다. 아이폰 규칙: 그림은 k배 크기, 늘어나는 지점(x, y pt)의 1pt만 늘어나고,
+ * 글자는 글자 여백(위·왼쪽·아래·오른쪽 pt)만큼 안쪽에 놓인다
+ */
+function bubbleHtml({ url, w, h, st, ins, text, color, guide }) {
+  const k = S.tpl.scale || 3;
+  st = st || { x: w / k / 2, y: h / k / 2 };
+  ins = ins || [9, 12, 9, 12];
+  const L = Math.max(1, Math.min(w - 2, Math.round(st.x * k)));
+  const T = Math.max(1, Math.min(h - 2, Math.round(st.y * k)));
+  const R = Math.max(1, w - L - 1), B = Math.max(1, h - T - 1);
+  const pad = `${ins[0]}px ${ins[3]}px ${ins[2]}px ${ins[1]}px`;
+  const slice = (u, extra = '') => `<i style="border-width:${T / k}px ${R / k}px ${B / k}px ${L / k}px;border-image:url('${u}') ${T} ${R} ${B} ${L} fill stretch;${extra}"></i>`;
+  return `<div class="bubble" style="padding:${pad};color:${color};min-width:${w / k}px;min-height:${h / k}px">${slice(url)}${guide ? slice(guide, 'z-index:-2') : ''}${text}</div>`;
+}
+
+const BUBBLE_RE = /^chatroomBubble(Send|Receive)0(\d)$/;
+function bubbleInfo(stem) {
+  const m = stem.match(BUBBLE_RE);
+  const sel = 'MessageCellStyle-' + m[1];
+  const g = m[2] === '2';
+  return {
+    side: m[1], sel,
+    imgDecl: getDecl(sel, g ? '-ios-group-background-image' : '-ios-background-image'),
+    selDecl: getDecl(sel, g ? '-ios-group-selected-background-image' : '-ios-selected-background-image'),
+    insDecl: getDecl(sel, g ? '-ios-group-title-edgeinsets' : '-ios-title-edgeinsets'),
+    textDecl: getDecl(sel, '-ios-text-color'),
+  };
+}
+const imgExtra = (d) => (d ? val(d).replace(/^['"][^'"]+['"]\s*/, '') : '');
+
+function bubble(sel, prop, insProp, text, textColor) {
+  const d = getDecl(sel, prop);
+  const p = d && d.kind === 'image' && findPath(d.file);
+  if (!p) return `<div class="bubble plain" style="background:${/Send/.test(sel) ? '#fee500' : '#fff'};color:${textColor}">${text}</div>`;
+  const { w, h } = pngSize(S.replaced.get(p)?.png || S.files.get(p));
+  const stem = stemOf(d.file);
+  const insD = getDecl(sel, insProp);
+  // 아직 사용자가 만들지 않은 말풍선에는 원래 모양 가이드를 함께 보여준다
+  const guide = !S.compose.has(stem) && S.guides[stem] ? S.guides[stem] : null;
+  return bubbleHtml({ url: pathUrl(p), w, h, st: stretchOf(imgExtra(d)), ins: insD && insetsOf(val(insD)), text, color: textColor, guide });
+}
+
+function tabIcons() {
+  const order = ['friends', 'chats', 'openchats', 'now', 'shopping', 'more'];
+  const out = [];
+  for (const t of order) {
+    const u = declImg('TabBarStyle-Main', `-ios-${t}-${t === 'friends' ? 'selected' : 'normal'}-icon-image`);
+    if (u) out.push(`<img src="${u}" alt="">`);
+  }
+  return out.length ? out.slice(0, 5).join('') : '<span class="blank"></span>'.repeat(5);
+}
+
+// 빛날희 인스타그램·사이트 미리보기 형식
+// 1장: 제목 + 내 말풍선 두 개(연달아 → 기본) + 상대 말풍선 두 개
+// 2장: 폰 틀 속 잠금화면 + 하단바, 점선 이름표
+function renderPreview() {
+  const name = (manifestValue(S.decls, '-kakaotalk-theme-name') || S.tpl.name || '').replace(/_/g, ' ');
+  const chatBg = color([['BackgroundStyle-ChatRoom', 'background-color'], ['ChatRoomStyle', '-ios-background-color']], '#ffffff');
+  const chatImg = declImg('BackgroundStyle-ChatRoom', '-ios-background-image') || declImg('ChatRoomStyle', '-ios-background-image');
+  const sendText = color([['MessageCellStyle-Send', '-ios-text-color']], '#191919');
+  const recvText = color([['MessageCellStyle-Receive', '-ios-text-color']], '#191919');
+  const meta = color([['HeaderStyle-Main', '-ios-text-color']], '#8a8a8a');
+  const R = 'MessageCellStyle-Receive', Sd = 'MessageCellStyle-Send';
+  const time = () => `<div class="meta" style="color:${meta}">10:31</div>`;
+  const cover = `
+    <div class="pv pv-cover" style="background-color:${chatBg};${chatImg ? `background-image:url('${chatImg}')` : ''}">
+      <div class="pv-title"><small>(iOS/AND) 아이폰/갤럭시 카톡테마</small><b>${esc(name)}</b><b>카카오톡 테마 공유</b></div>
+      <div class="pv-chat">
+        <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
+        <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>
+        <div class="gap"></div>
+        <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${time(false)}</div>
+        <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
+      </div>
+    </div>`;
+
+  const lockImg = declImg('BackgroundStyle-Passcode', '-ios-background-image') || declImg('PasscodeStyle', '-ios-background-image');
+  const lockBg = color([['BackgroundStyle-Passcode', 'background-color'], ['PasscodeStyle', '-ios-background-color']], '#ffffff');
+  const lockTitle = color([['LabelStyle-PasscodeTitle', '-ios-text-color'], ['PasscodeStyle', '-ios-title-text-color']], '#191919');
+  const ord = ['first', 'second', 'third', 'fourth'];
+  const bullets = ord.map((o, i) => {
+    const u = i < 2
+      ? declImg('PasscodeStyle', `-ios-bullet-selected-${o}-image`) || declImg('PasscodeStyle', `-ios-bullet-${o}-selected-image`)
+      : declImg('PasscodeStyle', `-ios-bullet-${o}-image`);
+    return u ? `<img src="${u}" alt="">` : '<span class="blank"></span>';
+  }).join('');
+  // 제목 색이 투명이면(배경 그림에 글자가 들어 있는 테마) 미리보기에서도 안 보이게 둔다
+  const lockFit = () => {
+    const d = getDecl('BackgroundStyle-Passcode', '-ios-background-image') || getDecl('PasscodeStyle', '-ios-background-image');
+    const p = d && findPath(d.file);
+    if (!p) return '';
+    const { w, h } = pngSize(S.replaced.get(p)?.png || S.files.get(p));
+    return h / w < 1.6 ? 'background-size:100% auto;background-position:top center;' : '';
+  };
+  const tabImg = declImg('TabBarStyle-Main', '-ios-background-image');
+  const tabBg = color([['TabBarStyle-Main', 'background-color']], '#ffffff');
+  const lock = `
+    <div class="pv pv-lock">
+      <div class="pv-phone">
+        <div class="pv-notch"><i></i></div>
+        <div class="pv-screen" style="background-color:${lockBg};${lockImg ? `background-image:url('${lockImg}');${lockFit()}` : ''}">
+          <div class="tt" style="color:${lockTitle}">암호 입력</div>
+          <div class="st" style="color:${lockTitle}">카카오톡 암호를 입력해 주세요.</div>
+          <div class="bullets">${bullets}</div>
+        </div>
+        <span class="pv-tag" style="top:46%">잠금화면</span>
+      </div>
+      <div class="pv-tabbar" style="background-color:${tabBg};${tabImg ? `background-image:url('${tabImg}')` : ''}">${tabIcons()}
+        <span class="pv-tag" style="top:-22px">하단바</span>
+      </div>
+    </div>`;
+
+  $('#phones').innerHTML = `<div class="phone-wrap">${cover}<div class="cap">말풍선·채팅방</div></div><div class="phone-wrap">${lock}<div class="cap">잠금화면·하단바</div></div>`;
+}
+
+// ---------------- 말풍선 만들기 ----------------
+// 그림 크기 그대로(픽셀)인 판 위에 그림 여러 장을 올려 하나로 합친다.
+// 회색 가이드(원래 말풍선 모양), 글자 자리, 늘어나는 곳은 편집할 때만 보이고 결과에는 들어가지 않는다.
+const BD = { slot: null, w: 0, h: 0, layers: [], sel: -1, st: null, ins: null, guideImg: null, D: 1 };
+let layerSeq = 0;
+
+function shapeCanvas(w, h, ins, fill, line) {
+  const k = S.tpl.scale || 3;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const pad = 6 * k;
+  const x0 = Math.max(1, ins[1] * k - pad), y0 = Math.max(1, ins[0] * k - pad);
+  const x1 = Math.min(w - 2, w - ins[3] * k + pad), y1 = Math.min(h - 2, h - ins[2] * k + pad);
+  const r = Math.min(14 * k, (y1 - y0) / 2, (x1 - x0) / 2);
+  g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, r);
+  g.fillStyle = fill; g.fill();
+  g.lineWidth = 1.2 * k / 2; g.strokeStyle = line; g.stroke();
+  return c;
+}
+
+function sampleColor(png, x, y) {
+  return new Promise((res) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const [r, gg, b] = g.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+      res(toPicker({ r, g: gg, b }));
+    };
+    img.onerror = () => res('#ffffff');
+    img.src = URL.createObjectURL(new Blob([png], { type: 'image/png' }));
+  });
+}
+const darken = (hex, t) => { const c = parseColor(hex); return toPicker({ r: c.r * (1 - t), g: c.g * (1 - t), b: c.b * (1 - t) }); };
+
+// 템플릿의 기본 말풍선(원래 말풍선 몸통 모양, 두 가지 색)을 색만 바꿀 수 있는 그림으로
+async function libLayers(item) {
+  const out = [];
+  if (item.char) {
+    const cb = await createImageBitmap(await (await fetch(item.char)).blob());
+    out.push({ id: ++layerSeq, kind: 'char', name: item.front ? '예시 캐릭터' : '캐릭터 자리 (외곽선)', src: cb, bw: cb.width, bh: cb.height, x: 0, y: 0, s: 1, flip: false });
+  }
+  const body = await newBodyLayer(new Uint8Array(await (await fetch(item.file)).arrayBuffer()));
+  body.name = `${item.shape} · ${item.colorName}`;
+  out.push(body);
+  if (item.front) {
+    const fb = await createImageBitmap(await (await fetch(item.front)).blob());
+    out.push({ id: ++layerSeq, kind: 'char', name: '예시 캐릭터 (말풍선 앞 손·몸)', src: fb, bw: fb.width, bh: fb.height, x: 0, y: 0, s: 1, flip: false });
+  }
+  return out;
+}
+
+async function newBodyLayer(png) {
+  const bm = await createImageBitmap(new Blob([png], { type: 'image/png' }));
+  const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+  const g = c.getContext('2d'); g.drawImage(bm, 0, 0);
+  const data = g.getImageData(0, 0, c.width, c.height);
+  const count = new Map();
+  for (let i = 0; i < data.data.length; i += 4) {
+    if (data.data[i + 3] < 250) continue;
+    const key = (data.data[i] << 16) | (data.data[i + 1] << 8) | data.data[i + 2];
+    count.set(key, (count.get(key) || 0) + 1);
+  }
+  const top = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([k2]) => k2);
+  // 두 가지 색으로 된 말풍선만 색을 바꿀 수 있다(광택 있는 원래 그림은 그대로 둔다)
+  const opaque = [...count.values()].reduce((a, b) => a + b, 0);
+  const flat = top.length && (count.get(top[0]) + (count.get(top[1]) || 0)) / opaque > 0.97;
+  if (!flat) return { id: ++layerSeq, kind: 'lib', name: '기본 말풍선 (원래 모양)', src: c, bw: c.width, bh: c.height, x: 0, y: 0, s: 1, flip: false };
+  const hex = (n) => '#' + (n >>> 0).toString(16).padStart(6, '0');
+  const fill0 = top[0] ?? 0xffffff, line0 = top[1] ?? fill0;
+  return { id: ++layerSeq, kind: 'body', name: '기본 말풍선 (원래 모양)', base: data, fill0, line0, fill: hex(fill0), line: hex(line0), src: c, bw: c.width, bh: c.height, x: 0, y: 0, s: 1, flip: false };
+}
+function recolorBody(l) {
+  const f = parseColor(l.fill), n = parseColor(l.line);
+  const out = new ImageData(new Uint8ClampedArray(l.base.data), l.base.width, l.base.height);
+  const d = out.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+    const c = key === l.fill0 ? f : key === l.line0 ? n : null;
+    if (c) { d[i] = c.r; d[i + 1] = c.g; d[i + 2] = c.b; }
+  }
+  const c = document.createElement('canvas'); c.width = out.width; c.height = out.height;
+  c.getContext('2d').putImageData(out, 0, 0);
+  l.src = c;
+}
+
+function newShapeLayer(fill, line) {
+  return { id: ++layerSeq, kind: 'shape', name: '기본 말풍선', fill, line, src: shapeCanvas(BD.w, BD.h, BD.ins, fill, line), bw: BD.w, bh: BD.h, x: 0, y: 0, s: 1, flip: false };
+}
+
+async function openComposer(slot) {
+  const info = bubbleInfo(slot.stem);
+  const orig = S.files.get(slot.path);
+  const { w, h } = pngSize(orig);
+  const k = S.tpl.scale || 3;
+  BD.slot = slot; BD.info = info; BD.w = w; BD.h = h;
+  BD.st = stretchOf(imgExtra(info.imgDecl)) || { x: w / k / 2, y: h / k / 2 };
+  BD.ins = (info.insDecl && insetsOf(val(info.insDecl))) || [9, 12, 9, 12];
+  const saved = S.compose.get(slot.stem);
+  if (saved) {
+    BD.layers = saved.layers.map((l) => ({ ...l }));
+  } else {
+    // 이 템플릿의 원래 말풍선(몸통 + 캐릭터 자리)을 말풍선 목록에서 찾아 두 장으로 나눠 깐다
+    await loadLib();
+    const g = /02$/.test(slot.stem) ? '2' : '1';
+    const item = LIB.bubbles.find((b) => b.original && b.tid === S.tpl.id && b.side === info.side && b.group === g);
+    BD.layers = item ? await libLayers(item) : [await newBodyLayer(orig)];
+  }
+  BD.sel = BD.layers.length - 1;
+  BD.guideImg = null;
+  const gu = S.guides[slot.stem];
+  if (gu) { const im = new Image(); im.onload = () => { BD.guideImg = im; bdDraw(); }; im.src = gu; }
+  $('#bdTitle').textContent = `${slot.label} 만들기`;
+  $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
+  document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
+
+  BD.gw = w; BD.gh = h; // 가이드는 템플릿 원래 크기일 때만 맞는다
+  bdCanvasSize();
+  bdLayersUi(); bdDraw();
+
+  const dlg = $('#bubbleDlg');
+  dlg.returnValue = '';
+  dlg.onclose = () => { if (dlg.returnValue === 'ok') bdApply(); };
+  dlg.showModal();
+}
+
+function bdCanvasSize() {
+  const cv = $('#bdCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const maxW = Math.min(520, window.innerWidth - 120), maxH = 380;
+  const view = Math.min(maxW / BD.w, maxH / BD.h, 4);
+  cv.style.width = `${BD.w * view}px`; cv.style.height = `${BD.h * view}px`;
+  cv.width = Math.round(BD.w * view * dpr); cv.height = Math.round(BD.h * view * dpr);
+  BD.D = view * dpr;
+}
+
+function bdComposite(withMarks = false) {
+  const c = document.createElement('canvas'); c.width = BD.w; c.height = BD.h;
+  drawLayers(c.getContext('2d'), 1, withMarks);
+  return c;
+}
+
+function drawLayers(g, D, editor) {
+  g.setTransform(D, 0, 0, D, 0, 0);
+  g.clearRect(0, 0, BD.w, BD.h);
+  if (editor && $('#bdShowGuide').checked && BD.guideImg && BD.w === BD.gw && BD.h === BD.gh) g.drawImage(BD.guideImg, 0, 0, BD.w, BD.h);
+  for (const l of BD.layers) {
+    g.save();
+    g.translate(l.x + (l.flip ? l.bw * l.s : 0), l.y);
+    g.scale(l.flip ? -l.s : l.s, l.s);
+    g.drawImage(l.src, 0, 0);
+    g.restore();
+  }
+  if (!editor) return;
+  const k = S.tpl.scale || 3;
+  const px = 1 / D;
+  if ($('#bdShowMarks').checked) {
+    const [t, l, b, r] = BD.ins;
+    g.setLineDash([4 * px, 3 * px]); g.lineWidth = 1.5 * px; g.strokeStyle = '#3b82c4';
+    g.strokeRect(l * k, t * k, BD.w - (l + r) * k, BD.h - (t + b) * k);
+    g.setLineDash([]); g.strokeStyle = '#e0565b'; g.lineWidth = 1.5 * px;
+    g.beginPath();
+    g.moveTo(BD.st.x * k, 0); g.lineTo(BD.st.x * k, BD.h);
+    g.moveTo(0, BD.st.y * k); g.lineTo(BD.w, BD.st.y * k);
+    g.stroke();
+  }
+  const s = BD.layers[BD.sel];
+  if (s) {
+    g.setLineDash([3 * px, 3 * px]); g.lineWidth = 1 * px; g.strokeStyle = '#232321';
+    g.strokeRect(s.x, s.y, s.bw * s.s, s.bh * s.s); g.setLineDash([]);
+  }
+}
+
+let bdRaf = 0;
+function bdDraw() {
+  cancelAnimationFrame(bdRaf);
+  bdRaf = requestAnimationFrame(() => {
+    drawLayers($('#bdCanvas').getContext('2d'), BD.D, true);
+    bdPreview();
+    bdWarn();
+    const l = BD.layers[BD.sel];
+    $('#bdLayerCtl').hidden = !l;
+    if (l) {
+      $('#bdScale').value = Math.round(l.s * 100);
+      $('#bdScaleVal').textContent = `${Math.round(l.s * 100)}%`;
+      $('#bdShapeCtl').hidden = l.kind !== 'shape' && l.kind !== 'body';
+      if (l.kind === 'shape' || l.kind === 'body') { $('#bdFill').value = l.fill; $('#bdLine').value = l.line; }
+    }
+  });
+}
+
+// 사진(캐릭터)이 늘어나는 곳 십자선에 걸리면 길게 쓸 때 늘어나 보여서 알려 준다
+function bdWarn() {
+  const k = S.tpl.scale || 3;
+  const c = document.createElement('canvas'); c.width = BD.w; c.height = BD.h;
+  const g = c.getContext('2d');
+  for (const l of BD.layers) {
+    if (l.kind === 'shape' || l.kind === 'body' || l.kind === 'lib' || l.kind === 'char') continue;
+    g.save(); g.translate(l.x + (l.flip ? l.bw * l.s : 0), l.y); g.scale(l.flip ? -l.s : l.s, l.s); g.drawImage(l.src, 0, 0); g.restore();
+  }
+  const x = Math.min(BD.w - 1, Math.max(0, Math.round(BD.st.x * k))), y = Math.min(BD.h - 1, Math.max(0, Math.round(BD.st.y * k)));
+  const col = g.getImageData(x, 0, 1, BD.h).data, row = g.getImageData(0, y, BD.w, 1).data;
+  let hitX = false, hitY = false;
+  for (let i = 3; i < col.length; i += 4) if (col[i] > 20) { hitX = true; break; }
+  for (let i = 3; i < row.length; i += 4) if (row[i] > 20) { hitY = true; break; }
+  const w = $('#bdWarn');
+  w.hidden = !(hitX || hitY);
+  w.textContent = hitX && hitY ? '올린 사진이 빨간 십자선에 걸려 있어요. 채팅이 길어지면 사진이 가로·세로로 늘어나요.'
+    : hitX ? '올린 사진이 세로 빨간 선에 걸려 있어요. 채팅이 길어지면 사진이 옆으로 늘어나요.'
+    : '올린 사진이 가로 빨간 선에 걸려 있어요. 여러 줄 채팅에서 사진이 위아래로 늘어나요.';
+}
+
+function bdPreview() {
+  const url = bdComposite().toDataURL('image/png');
+  const c = BD.info.textDecl && parseColor(val(BD.info.textDecl));
+  const color = c ? toCss(c) : '#191919';
+  const one = (text) => bubbleHtml({ url, w: BD.w, h: BD.h, st: BD.st, ins: BD.ins, text, color });
+  const box = $('#bdPreview');
+  box.classList.toggle('recv', BD.info.side === 'Receive');
+  box.innerHTML = one('응') + one('오늘 같이 산책 갈래? 날씨가 정말 좋아') + one('저녁에 뭐 먹을지 고민하다가<br>결국 떡볶이로 정했어');
+}
+
+function bdLayersUi() {
+  const ul = $('#bdLayers');
+  if (!BD.layers.length) { ul.innerHTML = '<li class="empty">아직 올린 그림이 없어요</li>'; return; }
+  ul.innerHTML = BD.layers.map((l, i) => ({ l, i })).reverse().map(({ l, i }) => {
+    const t = document.createElement('canvas'); const s = 30 / Math.max(l.bw, l.bh);
+    t.width = Math.max(1, Math.round(l.bw * s)); t.height = Math.max(1, Math.round(l.bh * s));
+    t.getContext('2d').drawImage(l.src, 0, 0, t.width, t.height);
+    return `<li data-i="${i}" class="${i === BD.sel ? 'on' : ''}"><img src="${t.toDataURL()}" alt=""><span class="nm">${esc(l.name)}</span>
+      <button type="button" data-lact="up" title="앞으로">↑</button><button type="button" data-lact="down" title="뒤로">↓</button><button type="button" data-lact="del" title="지우기">✕</button></li>`;
+  }).join('');
+}
+
+$('#bdLayers').addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-i]');
+  if (!li) return;
+  const i = +li.dataset.i;
+  const act = e.target.dataset.lact;
+  if (act === 'del') { BD.layers.splice(i, 1); BD.sel = Math.min(BD.sel, BD.layers.length - 1); }
+  else if (act === 'up' && i < BD.layers.length - 1) { [BD.layers[i], BD.layers[i + 1]] = [BD.layers[i + 1], BD.layers[i]]; BD.sel = i + 1; }
+  else if (act === 'down' && i > 0) { [BD.layers[i], BD.layers[i - 1]] = [BD.layers[i - 1], BD.layers[i]]; BD.sel = i - 1; }
+  else BD.sel = i;
+  bdLayersUi(); bdDraw();
+});
+
+$('#bdAddPhoto').onclick = () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+  inp.onchange = async () => {
+    for (const f of inp.files) {
+      let bm;
+      try { bm = await createImageBitmap(f); } catch { toast(`${f.name}은 열 수 없어요.`); continue; }
+      const s = Math.min(BD.w / bm.width, BD.h / bm.height);
+      BD.layers.push({ id: ++layerSeq, kind: 'image', name: f.name, src: bm, bw: bm.width, bh: bm.height, s, x: (BD.w - bm.width * s) / 2, y: (BD.h - bm.height * s) / 2, flip: false });
+      BD.sel = BD.layers.length - 1;
+    }
+    bdLayersUi(); bdDraw();
+  };
+  inp.click();
+};
+$('#bdAddShape').onclick = () => {
+  BD.layers.unshift(newShapeLayer('#ffffff', '#d5d5d5'));
+  BD.sel = 0; bdLayersUi(); bdDraw();
+};
+
+function scaleAbout(l, ns, cx, cy) {
+  ns = Math.max(0.02, Math.min(8, ns));
+  l.x = cx - (cx - l.x) * (ns / l.s); l.y = cy - (cy - l.y) * (ns / l.s); l.s = ns;
+}
+$('#bdScale').oninput = (e) => {
+  const l = BD.layers[BD.sel]; if (!l) return;
+  scaleAbout(l, +e.target.value / 100, l.x + (l.bw * l.s) / 2, l.y + (l.bh * l.s) / 2);
+  bdDraw();
+};
+$('#bdFlip').onclick = () => { const l = BD.layers[BD.sel]; if (l) { l.flip = !l.flip; bdDraw(); } };
+$('#bdFitW').onclick = () => { const l = BD.layers[BD.sel]; if (!l) return; l.s = BD.w / l.bw; l.x = 0; l.y = (BD.h - l.bh * l.s) / 2; bdDraw(); };
+$('#bdCenter').onclick = () => { const l = BD.layers[BD.sel]; if (!l) return; l.x = (BD.w - l.bw * l.s) / 2; l.y = (BD.h - l.bh * l.s) / 2; bdDraw(); };
+const reshape = () => {
+  const l = BD.layers[BD.sel]; if (!l || (l.kind !== 'shape' && l.kind !== 'body')) return;
+  l.fill = $('#bdFill').value; l.line = $('#bdLine').value;
+  if (l.kind === 'body') recolorBody(l);
+  else l.src = shapeCanvas(BD.w, BD.h, BD.ins, l.fill, l.line);
+  bdLayersUi(); bdDraw();
+};
+$('#bdFill').oninput = reshape; $('#bdLine').oninput = reshape;
+$('#bdShowGuide').onchange = bdDraw; $('#bdShowMarks').onchange = bdDraw;
+$('#bdStX').oninput = (e) => { BD.st.x = +e.target.value || 0; bdDraw(); };
+$('#bdStY').oninput = (e) => { BD.st.y = +e.target.value || 0; bdDraw(); };
+document.querySelectorAll('[data-bdins]').forEach((i) => (i.oninput = () => { BD.ins[+i.dataset.bdins] = +i.value || 0; bdDraw(); }));
+
+// ---- 말풍선 고르기 ----
+let LIB = null;
+let pickColor = 'all';
+async function loadLib() {
+  if (LIB) return LIB;
+  try { LIB = await (await fetch('bubbles/index.json', { cache: 'no-cache' })).json(); } catch { LIB = { colors: [], bubbles: [] }; }
+  return LIB;
+}
+function pickRender() {
+  const side = BD.info.side;
+  const chips = [{ id: 'all', name: '전체' }, { id: 'orig', name: '원래 색' }, ...LIB.colors];
+  $('#pickChips').innerHTML = chips.map((c) => `<button type="button" data-c="${c.id}" class="${c.id === pickColor ? 'on' : ''}">${esc(c.name)}</button>`).join('');
+  const list = LIB.bubbles.map((b, i) => ({ b, i })).filter(({ b }) => b.side === side &&
+    (pickColor === 'all' || (pickColor === 'orig' ? b.original : !b.original && b.color === pickColor)));
+  // 지금 고치는 말풍선과 같은 종류(기본/연달아)를 앞에
+  const g = /02$/.test(BD.slot.stem) ? '2' : '1';
+  list.sort((x, y) => (x.b.group === g ? 0 : 1) - (y.b.group === g ? 0 : 1));
+  $('#pickGrid').innerHTML = list.map(({ b, i }) => `<button type="button" class="pick" data-i="${i}" title="${esc(b.shape)} · ${esc(b.colorName)}">
+      <span class="im"><span class="stack">${b.char ? `<img src="${b.char}" alt="" loading="lazy">` : ''}<img src="${b.file}" alt="" loading="lazy">${b.front ? `<img src="${b.front}" alt="" loading="lazy">` : ''}</span></span><span class="nm">${esc(b.shape)}</span><span class="sub">${b.group === '1' ? '기본' : '연달아'} · ${esc(b.colorName)}</span></button>`).join('')
+    || '<p class="muted">이 색의 말풍선이 아직 없어요.</p>';
+}
+$('#pickChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickColor = b.dataset.c; pickRender(); });
+$('#pickGrid').addEventListener('click', async (e) => {
+  const t = e.target.closest('.pick'); if (!t) return;
+  const item = LIB.bubbles[+t.dataset.i];
+  const bm = await createImageBitmap(await (await fetch(item.file)).blob());
+  const k = S.tpl.scale || 3;
+  BD.w = bm.width; BD.h = bm.height;
+  BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
+  BD.ins = [...item.ins];
+  const fresh = await libLayers(item);
+  const keep = BD.layers.filter((l) => l.kind !== 'body' && l.kind !== 'lib' && l.kind !== 'char');
+  BD.layers = [...fresh, ...keep];
+  BD.sel = fresh.findIndex((l) => l.kind !== 'char');
+  $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
+  document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
+  bdCanvasSize(); bdLayersUi(); bdDraw();
+  $('#pickDlg').close();
+});
+$('#bdPick').onclick = async () => {
+  await loadLib();
+  pickRender();
+  $('#pickDlg').showModal();
+};
+
+// 끌어서 옮기기, 휠로 크기
+(() => {
+  const cv = $('#bdCanvas');
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * BD.w / r.width, y: (e.clientY - r.top) * BD.h / r.height }; };
+  let drag = null;
+  cv.onpointerdown = (e) => {
+    const p = pt(e);
+    let hit = -1;
+    for (let i = BD.layers.length - 1; i >= 0; i--) {
+      const l = BD.layers[i];
+      if (p.x >= l.x && p.y >= l.y && p.x <= l.x + l.bw * l.s && p.y <= l.y + l.bh * l.s) { hit = i; break; }
+    }
+    if (hit < 0 && BD.layers[BD.sel]) hit = BD.sel;
+    if (hit < 0) return;
+    if (hit !== BD.sel) { BD.sel = hit; bdLayersUi(); }
+    const l = BD.layers[hit];
+    drag = { p, x: l.x, y: l.y };
+    cv.setPointerCapture(e.pointerId);
+    bdDraw();
+  };
+  cv.onpointermove = (e) => {
+    if (!drag) return;
+    const p = pt(e); const l = BD.layers[BD.sel];
+    l.x = drag.x + (p.x - drag.p.x); l.y = drag.y + (p.y - drag.p.y);
+    bdDraw();
+  };
+  cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  cv.addEventListener('wheel', (e) => {
+    const l = BD.layers[BD.sel]; if (!l) return;
+    e.preventDefault();
+    const p = pt(e);
+    scaleAbout(l, l.s * Math.exp(-e.deltaY * 0.0015), p.x, p.y);
+    bdDraw();
+  }, { passive: false });
+  $('#bubbleDlg').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); return; }
+    if (e.target.tagName === 'INPUT') return;
+    const l = BD.layers[BD.sel]; if (!l) return;
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const n = e.shiftKey ? 10 : 1;
+    l.x += d[0] * n; l.y += d[1] * n; bdDraw();
+  });
+})();
+
+async function bdApply() {
+  const { slot, info } = BD;
+  const comp = bdComposite();
+  const png = await canvasToPng(comp);
+  const paths = [slot.path];
+  const selPath = info.selDecl && findPath(info.selDecl.file);
+  if (selPath) paths.push(selPath);
+  for (const p of paths) {
+    const old = S.replaced.get(p);
+    if (old) URL.revokeObjectURL(old.url);
+    S.replaced.set(p, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
+  }
+  S.sources.set(slot.stem, { bitmap: comp, fit: 'contain' });
+  S.sources.set(slot.stem + 'Selected', { bitmap: comp, fit: 'contain' });
+  const r = (n) => +(+n).toFixed(2);
+  for (const d of [info.imgDecl, info.selDecl]) if (d) S.edits.set(d.id, imageValue(d, d.file, `${r(BD.st.x)}px ${r(BD.st.y)}px`));
+  if (info.insDecl) S.edits.set(info.insDecl.id, BD.ins.map((n) => `${r(n)}px`).join(' '));
+  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })) });
+  renderPanel(); renderPreview();
+  toast('말풍선을 적용했어요.');
+}
+
+
+// ---------------- 색 고치기 (색표) ----------------
+/** 지금 색. 투명도가 따로 적힌 항목이면 그 값을 투명도로 */
+function colorOf(d) {
+  const c = parseColor(val(d)) || { r: 255, g: 255, b: 255, a: 1, fmt: 'hex', empty: true };
+  const pa = alphaPartner(S.decls, d);
+  if (pa && val(pa).trim() !== '') c.a = Math.max(0, Math.min(1, +val(pa)));
+  return c;
+}
+const checker = 'repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/10px 10px';
+const swatchBg = (c) => (c.empty ? checker : `linear-gradient(${toCss(c)}, ${toCss(c)}), ${checker}`);
+
+function colorRow(d) {
+  const c = colorOf(d);
+  const edited = S.edits.has(d.id) || (alphaPartner(S.decls, d) && S.edits.has(alphaPartner(S.decls, d).id));
+  const note = edited ? '<span class="edited">바꿈</span>' : c.empty ? '비어 있음' : c.a < 1 ? `투명도 ${Math.round((1 - c.a) * 100)}%` : '';
+  return `<div class="slot" data-id="${esc(d.id)}">
+    <button class="swatch" data-act="chart" style="background:${swatchBg(c)}" title="색표 열기"></button>
+    <div class="info"><div class="t">${esc(colorLabel(d))}</div><div class="s">${note}</div></div>
+    <div class="acts"><input class="hex" value="${esc(c.empty ? '' : val(d))}" placeholder="#FFFFFF" spellcheck="false">
+    ${edited ? '<button class="btn-s" data-act="undoColor" title="원래대로">↺</button>' : ''}</div>
+  </div>`;
+}
+
+/** 색을 CSS에 쓴다. 원래 적힌 형식(#, rgba, # 8자리, 따로 적힌 투명도)을 따른다 */
+function setColor(d, c, rerender = true) {
+  const orig = parseColor(d.value);
+  const pa = alphaPartner(S.decls, d);
+  const a = Math.round(c.a * 100) / 100;
+  let v;
+  if (pa) {
+    v = orig && orig.fmt === 'rgba' ? formatColor({ ...c, a: 1, fmt: 'rgba' }) : formatColor({ ...c, fmt: 'hex', upper: orig ? orig.upper : true });
+    S.edits.set(pa.id, String(a));
+  } else if (a < 1) {
+    v = orig && orig.fmt === 'hex8' ? formatColor({ ...c, a, fmt: 'hex8', upper: orig.upper }) : formatColor({ ...c, a, fmt: 'rgba' });
+  } else {
+    v = orig && orig.fmt === 'rgba' ? formatColor({ ...c, a: 1, fmt: 'rgba' }) : formatColor({ ...c, a: 1, fmt: 'hex', upper: orig ? orig.upper : true });
+  }
+  S.edits.set(d.id, v);
+  renderPreview();
+  if (rerender) {
+    const row = document.querySelector(`#panelBody .slot[data-id="${CSS.escape(d.id)}"]`);
+    if (row) row.outerHTML = colorRow(d);
+  }
+}
+
+// 색표: 색 12가지 × 밝기 7단계 + 회색 줄
+const HUES = [0, 15, 30, 45, 60, 90, 140, 175, 200, 220, 260, 300];
+const LIGHT = [94, 86, 76, 64, 52, 40, 28];
+function hsl2rgb(h, s, l) {
+  s /= 100; l /= 100;
+  const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return { r: Math.round(f(0) * 255), g: Math.round(f(8) * 255), b: Math.round(f(4) * 255) };
+}
+const PALETTE = [
+  ...LIGHT.map((l) => HUES.map((h) => hsl2rgb(h, l > 80 ? 70 : l > 60 ? 60 : 55, l))),
+  [100, 92, 84, 74, 62, 50, 40, 30, 22, 14, 8, 0].map((l) => hsl2rgb(0, 0, l)),
+];
+let recent = [];
+let chartDecl = null, chartColor = null, chartStart = null;
+
+function swatchBtn(c, extra = '') {
+  return `<button type="button" class="cs" data-c="${c.r},${c.g},${c.b}" style="background:${toCss({ ...c, a: 1 })}" title="${toPicker(c).toUpperCase()}"${extra}></button>`;
+}
+function themeColors() {
+  const seen = new Map();
+  for (const d of S.decls) if (d.kind === 'color') { const c = parseColor(val(d)); if (c) seen.set(toPicker(c), c); }
+  return [...seen.values()];
+}
+function chartRender() {
+  const c = chartColor;
+  $('#ccNow').style.background = swatchBg(c);
+  $('#ccHex').value = toPicker(c).toUpperCase();
+  $('#ccPick').value = toPicker(c);
+  $('#ccAlpha').value = Math.round((1 - c.a) * 100);
+  $('#ccAlphaVal').textContent = `${Math.round((1 - c.a) * 100)}%`;
+  const cur = toPicker(c);
+  document.querySelectorAll('#colorDlg .cs').forEach((b) => b.classList.toggle('on', toPicker(parseColor(`rgb(${b.dataset.c})`)) === cur));
+}
+function openChart(d) {
+  chartDecl = d;
+  chartStart = colorOf(d);
+  chartColor = { ...chartStart, empty: false };
+  $('#ccTitle').textContent = colorLabel(d);
+  $('#ccTheme').innerHTML = themeColors().map((c) => swatchBtn(c)).join('');
+  $('#ccGrid').innerHTML = PALETTE.map((row) => `<div class="cc-row">${row.map((c) => swatchBtn(c)).join('')}</div>`).join('');
+  $('#ccRecentWrap').hidden = !recent.length;
+  $('#ccRecent').innerHTML = recent.map((c) => swatchBtn(c)).join('');
+  chartRender();
+  const dlg = $('#colorDlg');
+  dlg.onclose = () => {
+    if (dlg.returnValue === 'reset') {
+      S.edits.delete(d.id);
+      const pa = alphaPartner(S.decls, d);
+      if (pa) S.edits.delete(pa.id);
+      renderPreview();
+    } else if (!chartColor.empty) {
+      const key = toPicker(chartColor);
+      recent = [chartColor, ...recent.filter((x) => toPicker(x) !== key)].slice(0, 12);
+    }
+    renderPanel();
+  };
+  dlg.returnValue = '';
+  dlg.showModal();
+}
+function chartSet(c) {
+  chartColor = { ...chartColor, ...c, empty: false };
+  setColor(chartDecl, chartColor, false);
+  chartRender();
+}
+$('#colorDlg').addEventListener('click', (e) => {
+  const b = e.target.closest('.cs');
+  if (!b) return;
+  const [r, g, bl] = b.dataset.c.split(',').map(Number);
+  chartSet({ r, g, b: bl, a: chartColor.a === 0 ? 1 : chartColor.a });
+});
+$('#ccPick').oninput = (e) => { const c = parseColor(e.target.value); chartSet({ r: c.r, g: c.g, b: c.b }); };
+$('#ccHex').oninput = (e) => { const c = parseColor(e.target.value.trim()); if (c) chartSet({ r: c.r, g: c.g, b: c.b, ...(c.fmt === 'hex8' ? { a: c.a } : {}) }); };
+$('#ccAlpha').oninput = (e) => chartSet({ a: 1 - +e.target.value / 100 });
+$('#colorDlg').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
+
+// ---------------- 완성 ----------------
+$('#finishBtn').onclick = () => {
+  const dlg = $('#finishDlg');
+  const hasAnd = !!(S.tpl.androidUrl || S.tpl.androidBytes);
+  const andPick = $('#andPick');
+  andPick.classList.toggle('off', !hasAnd);
+  andPick.querySelector('input').disabled = !hasAnd;
+  if (!hasAnd) dlg.querySelector('input[value=ios]').checked = true;
+  $('#themeName').value ||= `나만의 ${manifestValue(S.decls, '-kakaotalk-theme-name') || S.tpl.name}`.slice(0, 30);
+  const note = () => {
+    const os = dlg.querySelector('input[name=os]:checked').value;
+    $('#finishNote').textContent = os === 'ios'
+      ? '받은 .ktheme 파일을 아이폰 파일 앱에서 열고 카카오톡으로 공유하면 적용돼요.'
+      : hasAnd ? '갤럭시용에는 바꾼 사진이 들어가요. 색과 테마 이름은 아직 템플릿 그대로예요. 받은 .apk를 설치한 뒤 카카오톡 설정 › 테마에서 골라요.'
+        : '이 템플릿은 아직 갤럭시 파일이 없어요.';
+  };
+  dlg.querySelectorAll('input[name=os]').forEach((r) => (r.onchange = note));
+  note();
+  dlg.returnValue = '';
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== 'ok') return;
+    const name = $('#themeName').value.trim();
+    const author = $('#themeAuthor').value.trim();
+    const os = dlg.querySelector('input[name=os]:checked').value;
+    try {
+      if (os === 'ios') await exportIos(name, author);
+      else await exportAndroid(name, author);
+    } catch (err) { console.error(err); toast('만들지 못했어요: ' + err.message, 5000); }
+  };
+  dlg.showModal();
+};
+
+function setManifest(edits, prop, value) {
+  const d = S.decls.find((x) => /^ManifestStyle/.test(x.selector) && x.prop === prop);
+  if (!d) return;
+  const q = d.value.trim().startsWith('"') ? '"' : "'";
+  edits.set(d.id, `${q}${value.replace(/['"\\;{}]/g, '')}${q}`);
+}
+
+async function shortHash(s) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+  return Array.from(h.subarray(0, 4), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function buildIos(name, author) {
+  const edits = new Map(S.edits);
+  setManifest(edits, '-kakaotalk-theme-name', name);
+  setManifest(edits, '-kakaotalk-author-name', author);
+  // 같은 테마 아이디끼리는 서로 덮어쓰므로, 만든 사람·이름마다 새 아이디를 준다
+  const oldId = manifestValue(S.decls, '-kakaotalk-theme-id') || 'com.katalkmaker.theme';
+  setManifest(edits, '-kakaotalk-theme-id', `${oldId.replace(/\.km[0-9a-f]{8}$/, '')}.km${await shortHash(name + '|' + author)}`);
+  const css = writeCss(S.css, S.decls, edits);
+  const out = [];
+  for (const [path, data] of S.files) {
+    let d = data;
+    if (path === S.cssPath) d = new TextEncoder().encode(css);
+    else if (S.replaced.has(path)) d = S.replaced.get(path).png;
+    out.push(await makeEntry(path, d));
+  }
+  return writeZip(out).bytes;
+}
+
+async function exportIos(name, author) {
+  toast('아이폰 테마를 만드는 중…');
+  await download(await buildIos(name, author), `${safeName(name)}.ktheme`, 'application/octet-stream');
+}
+
+async function exportAndroid(name, author) {
+  toast('갤럭시 테마를 만드는 중… 조금 걸려요', 8000);
+  const tpl = S.tpl.androidBytes || new Uint8Array(await (await fetch(S.tpl.androidUrl)).arrayBuffer());
+  const { bytes, report } = await bakeApk(tpl, S.sources, { seed: `${S.tpl.id}|${name}|${author}` });
+  await download(bytes, `${safeName(name)}.apk`, 'application/vnd.android.package-archive');
+  console.info('갤럭시 굽기 결과', report);
+  const miss = report.missing.length ? ` (갤럭시에 자리가 없어 빠진 그림 ${report.missing.length}개)` : '';
+  toast(`갤럭시 테마 파일을 받았어요. 바꾼 그림 ${report.replaced.length}개${miss}`, 5000);
+}
+
+const safeName = (s) => s.replace(/[\\/:*?"<>|]/g, '').trim() || 'theme';
+async function download(bytes, filename, type) {
+  // claude.ai 페이지 안에서는 downloads 기능으로 저장한다. 거기서는 .ktheme·.apk를 받을 수 없어 끝에 .zip을 붙인다
+  const dl = window.claude && (await Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(() => r(null), 3000))]));
+  if (dl) {
+    try {
+      await dl.save({ filename, data: new Blob([bytes]) });
+      return;
+    } catch (e) {
+      if (e && e.code === 'rejected_extension') {
+        try {
+          await dl.save({ filename: filename + '.zip', data: new Blob([bytes]) });
+          toast('여기서는 .zip이 붙어서 받아져요. 파일 앱에서 이름 끝의 .zip을 지우면 바로 쓸 수 있어요.', 7000);
+        } catch (e2) { if (e2 && e2.code !== 'declined') toast('파일을 저장하지 못했어요.'); }
+        return;
+      }
+      if (e && e.code === 'declined') return;
+    }
+  }
+  const url = URL.createObjectURL(new Blob([bytes], { type }));
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+// 시험용 손잡이
+window.__km = { get S() { return S; }, buildIos, openTheme };
+
+loadTemplates();
