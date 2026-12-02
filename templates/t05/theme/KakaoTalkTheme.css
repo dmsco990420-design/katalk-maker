@@ -19,7 +19,7 @@ ManifestStyle
  TabBarStyle-Main
  {
      /* 배경 이미지 */
-     background-color: ;
+     background-color: #ffffff;
      -ios-background-image: 'maintabBgImage.png';		/* 배경 이미지 top-center-crop */
      
      /* 친구탭 */
@@ -29,17 +29,9 @@ ManifestStyle
     -ios-chats-normal-icon-image: 'maintabIcoChats.png';
     -ios-chats-selected-icon-image: 'maintabIcoChatsSelected.png';
     /* 친구찾기 (글로벌) */
-    -ios-find-normal-icon-image: 'maintabIcoFind.png';
-    -ios-find-selected-icon-image: 'maintabIcoFindSelected.png';
     /* 채널탭 */
-    -ios-browse-normal-icon-image: 'maintabIcoBrowse.png';
-    -ios-browse-selected-icon-image: 'maintabIcoBrowseSelected.png';    
     /* 뷰탭 */
-    -ios-view-normal-icon-image: 'maintabIcoView.png';
-    -ios-view-selected-icon-image: 'maintabIcoViewSelected.png';
     /* 만화탭 (일본) */
-    -ios-piccoma-normal-icon-image: 'maintabIcoPiccoma.png';
-    -ios-piccoma-selected-icon-image: 'maintabIcoPiccomaSelected.png';
     /* 쇼핑탭 */
     -ios-shopping-normal-icon-image: 'maintabIcoShopping.png';
     -ios-shopping-selected-icon-image: 'maintabIcoShoppingSelected.png';
@@ -124,7 +116,7 @@ ButtonStyle-AddFriend
 DefaultProfileStyle
 {
     /* 프로필 */
-    -ios-profile-images: 'profileImg01@3x.png';
+    -ios-profile-images: 'profileImg01.png';
 }
 
 
@@ -135,7 +127,7 @@ DefaultProfileStyle
 BackgroundStyle-ChatRoom
 {
     background-color: #fff;
-    -ios-background-image: 'chatroomBgImage@3x.png';
+    -ios-background-image: 'chatroomBgImage.png';
 }
 
 InputBarStyle-Chat
@@ -207,20 +199,19 @@ LabelStyle-PasscodeTitle
 
 PasscodeStyle
 {
-    -ios-bullet-first-image: 'passcodeImgCode@3x.png';
-    -ios-bullet-second-image: 'passcodeImgCode@3x.png';
-    -ios-bullet-third-image: 'passcodeImgCode@3x.png';
-    -ios-bullet-fourth-image: 'passcodeImgCode@3x.png';
+    -ios-bullet-first-image: 'passcodeImgCode.png';
+    -ios-bullet-second-image: 'passcodeImgCode.png';
+    -ios-bullet-third-image: 'passcodeImgCode.png';
+    -ios-bullet-fourth-image: 'passcodeImgCode.png';
     
-    -ios-bullet-selected-first-image: 'passcodeImgCodeSelected@3x.png';
-    -ios-bullet-selected-second-image: 'passcodeImgCodeSelected@3x.png';
-    -ios-bullet-selected-third-image: 'passcodeImgCodeSelected@3x.png';
-    -ios-bullet-selected-fourth-image: 'passcodeImgCodeSelected@3x.png';
+    -ios-bullet-selected-first-image: 'passcodeImgCodeSelected.png';
+    -ios-bullet-selected-second-image: 'passcodeImgCodeSelected.png';
+    -ios-bullet-selected-third-image: 'passcodeImgCodeSelected.png';
+    -ios-bullet-selected-fourth-image: 'passcodeImgCodeSelected.png';
     
     -ios-keypad-background-color: #fdf7e6;
     -ios-keypad-text-normal-color: #555555;
         
-    -ios-keypad-number-highlighted-image : 'passcodeKeypadPressed.png';
 }
 
 

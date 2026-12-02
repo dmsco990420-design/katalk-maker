@@ -1530,14 +1530,31 @@ async function shortHash(s) {
   return Array.from(h.subarray(0, 4), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// 내보내기 전에 CSS 실수를 바로잡는다: 빈 색, ##색, 그림 이름의 @3x, 파일에 없는 그림
+function fixCss(css) {
+  const have = new Set([...S.files.keys()].map((p) => p.split('/').pop().replace(/(@\dx)?\.\w+$/, '')));
+  css = css.replace(/^([ \t]*)(background-color|-ios-[\w-]*color)\s*:\s*;/gm, (m, sp, prop) => (prop === 'background-color' ? `${sp}background-color: #ffffff;` : ''));
+  css = css.replace(/##([0-9a-fA-F]{3,8})/g, '#$1');
+  css = css.replace(/'([\w-]+)@\dx\.png'/g, "'$1.png'");
+  return css.split('\n').map((line) => {
+    const m = line.match(/'([\w-]+)\.png'/);
+    if (!m || have.has(m[1])) return line;
+    // 잠금화면 동그라미: 1~4번 그림이 없으면 기본 그림으로
+    const base = m[1].replace(/\d+$/, '');
+    if (base !== m[1] && have.has(base)) return line.replace(`'${m[1]}.png'`, `'${base}.png'`);
+    return null; // 없는 그림을 가리키는 줄은 뺀다
+  }).filter((l) => l !== null).join('\n');
+}
+
 export async function buildIos(name, author) {
   const edits = new Map(S.edits);
   setManifest(edits, '-kakaotalk-theme-name', name);
   setManifest(edits, '-kakaotalk-author-name', author);
   // 같은 테마 아이디끼리는 서로 덮어쓰므로, 만든 사람·이름마다 새 아이디를 준다
-  const oldId = manifestValue(S.decls, '-kakaotalk-theme-id') || 'com.katalkmaker.theme';
+  let oldId = manifestValue(S.decls, '-kakaotalk-theme-id') || 'com.katalkmaker.theme';
+  if (!/^[A-Za-z0-9._-]+$/.test(oldId)) oldId = 'com.katalkmaker.theme'; // 한글 등이 섞인 아이디는 설치가 안 될 수 있다
   setManifest(edits, '-kakaotalk-theme-id', `${oldId.replace(/\.km[0-9a-f]{8}$/, '')}.km${await shortHash(name + '|' + author)}`);
-  const css = writeCss(S.css, S.decls, edits);
+  const css = fixCss(writeCss(S.css, S.decls, edits));
   const out = [];
   for (const [path, data] of S.files) {
     let d = data;
