@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021805';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021808';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021805';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021805';
-import { bakeApk } from './apk.js?v=202612021805';
+} from './theme.js?v=202612021808';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021808';
+import { bakeApk } from './apk.js?v=202612021808';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -67,7 +67,7 @@ async function fetchTemplate(t) {
   if (!t.files) return new Uint8Array(await (await fetch(t.ios)).arrayBuffer());
   // 템플릿이 풀린 채로 올라가 있는 경우: 파일을 하나씩 받아 모은다
   const m = new Map();
-  await Promise.all(t.files.map(async (n) => { m.set(n, new Uint8Array(await (await fetch(t.dir + n)).arrayBuffer())); }));
+  await Promise.all(t.files.map(async (n) => { m.set(n, new Uint8Array(await (await fetch(t.dir + n + `?v=${TV}`)).arrayBuffer())); }));
   return m;
 }
 async function openTemplate(i) {
@@ -1069,6 +1069,8 @@ let pickColor = 'all';
 async function loadLib() {
   if (LIB) return LIB;
   try { LIB = await (await fetch('bubbles/index.json', { cache: 'no-cache' })).json(); } catch { LIB = { colors: [], bubbles: [] }; }
+  // 그림을 고쳐 올려도 예전 그림이 남지 않게
+  for (const b of LIB.bubbles) for (const k of ['file', 'thumb', 'ex', 'char', 'front', 'sel']) if (typeof b[k] === 'string') b[k] += `?v=${TV}`;
   return LIB;
 }
 function pickRender() {
