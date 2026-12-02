@@ -438,6 +438,45 @@
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
    ]
+  },
+  {
+   "id": "t15",
+   "name": "서 있는 캐릭터",
+   "thumb": "templates/t15/thumb.jpg",
+   "android": null,
+   "scale": 3,
+   "guides": {},
+   "dir": "templates/t15/theme/",
+   "files": [
+    "KakaoTalkTheme.css",
+    "Images/chatroomBgImage@3x.png",
+    "Images/chatroomBubbleReceive01@3x.png",
+    "Images/chatroomBubbleReceive01Selected@3x.png",
+    "Images/chatroomBubbleReceive02@3x.png",
+    "Images/chatroomBubbleReceive02Selected@3x.png",
+    "Images/chatroomBubbleSend01@3x.png",
+    "Images/chatroomBubbleSend01Selected@3x.png",
+    "Images/chatroomBubbleSend02@3x.png",
+    "Images/chatroomBubbleSend02Selected@3x.png",
+    "Images/commonIcoTheme.png",
+    "Images/findBtnAddFriend@3x.png",
+    "Images/mainBgImage@3x.png",
+    "Images/maintabBgImage@3x.png",
+    "Images/maintabIcoChats@3x.png",
+    "Images/maintabIcoChatsSelected@3x.png",
+    "Images/maintabIcoFriends@3x.png",
+    "Images/maintabIcoFriendsSelected@3x.png",
+    "Images/maintabIcoMore@3x.png",
+    "Images/maintabIcoMoreSelected@3x.png",
+    "Images/maintabIcoOpenChats@3x.png",
+    "Images/maintabIcoOpenChatsSelected@3x.png",
+    "Images/maintabIcoShopping@3x.png",
+    "Images/maintabIcoShoppingSelected@3x.png",
+    "Images/passcodeBgImage@3x.png",
+    "Images/passcodeImgCode@3x.png",
+    "Images/passcodeImgCodeSelected@3x.png",
+    "Images/profileImg01@3x.png"
+   ]
   }
  ]
 }
