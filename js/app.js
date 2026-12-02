@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021529';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021535';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021529';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021529';
-import { bakeApk } from './apk.js?v=202612021529';
+} from './theme.js?v=202612021535';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021535';
+import { bakeApk } from './apk.js?v=202612021535';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -540,10 +540,32 @@ async function libLayers(item) {
   body.name = `말풍선 · ${item.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, '')} · ${item.colorName}`;
   return [body];
 }
+// 예시 사진(예시 캐릭터 + 말풍선)을 통째로 흐리게 깔아 둔다. 결과 파일에는 안 들어간다
 async function libGuides(item) {
+  const urls = item.ex ? [item.ex] : [item.char, item.front].filter(Boolean);
   const out = [];
-  for (const u of [item.char, item.front]) if (u) out.push(await createImageBitmap(await (await fetch(u)).blob()));
+  for (const u of urls) out.push(await createImageBitmap(await (await fetch(u)).blob()));
   return out;
+}
+
+// 말풍선 그림을 판 위에서 옮기거나 키우면 글자 자리·늘어나는 곳도 같이 따라가게
+function bubbleMeta(item, iw, ih, k) {
+  return { st0: { x: item.st[0] * k, y: item.st[1] * k }, ins0: item.ins.map((v) => v * k), iw, ih };
+}
+function syncBubble() {
+  const l = BD.layers.find((x) => x.meta);
+  if (!l) return;
+  const key = [l.x, l.y, l.s, l.flip, BD.w, BD.h].join(',');
+  if (l.metaKey === key) return;
+  l.metaKey = key;
+  const k = S.tpl.scale || 3, m = l.meta;
+  const fx = (px) => (l.flip ? m.iw - px : px);
+  BD.st = { x: +((l.x + fx(m.st0.x) * l.s) / k).toFixed(2), y: +((l.y + m.st0.y * l.s) / k).toFixed(2) };
+  const [t, lf, b, r] = m.ins0;
+  const L = l.flip ? r : lf, R = l.flip ? lf : r;
+  BD.ins = [(l.y + t * l.s) / k, (l.x + L * l.s) / k, (BD.h - (l.y + (m.ih - b) * l.s)) / k, (BD.w - (l.x + (m.iw - R) * l.s)) / k].map((v) => +Math.max(0, v).toFixed(2));
+  $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
+  document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
 }
 
 async function newBodyLayer(png) {
@@ -607,7 +629,9 @@ async function composerCore(slot) {
     // 이 템플릿의 원래 말풍선(몸통 + 캐릭터 자리)을 말풍선 목록에서 찾아 두 장으로 나눠 깐다
     await loadLib();
     const item = libItem(slot, W ? W.color : 'orig');
-    BD.layers = item ? await libLayers(item) : [await newBodyLayer(orig)];
+    // 4단계 만들기: 판은 비워 두고 예시 사진만 흐리게. 말풍선·캐릭터는 직접 골라 올린다
+    if (W && /01$/.test(slot.stem)) BD.layers = [];
+    else BD.layers = item ? await libLayers(item) : [await newBodyLayer(orig)];
     BD.charGuides = item ? await libGuides(item) : [];
   }
   if (saved) BD.charGuides = saved.charGuides || [];
@@ -683,6 +707,7 @@ let bdRaf = 0;
 function bdDraw() {
   cancelAnimationFrame(bdRaf);
   bdRaf = requestAnimationFrame(() => {
+    syncBubble();
     drawLayers($('#bdCanvas').getContext('2d'), BD.D, true);
     if (BD.inline) { clearTimeout(BD.t); BD.t = setTimeout(() => { bdApply(true).then(renderPreview); }, 150); }
     bdPreview();
@@ -851,6 +876,7 @@ $('#pickChips').addEventListener('click', (e) => { const b = e.target.closest('b
 $('#pickGrid').addEventListener('click', async (e) => {
   const t = e.target.closest('.pick'); if (!t) return;
   const item = LIB.bubbles[+t.dataset.i];
+  if (W && BD.inline) { await placeBubble(item); $('#pickDlg').close(); return; }
   const bm = await createImageBitmap(await (await fetch(item.file)).blob());
   const k = S.tpl.scale || 3;
   BD.w = bm.width; BD.h = bm.height;
@@ -867,6 +893,32 @@ $('#pickGrid').addEventListener('click', async (e) => {
   bdCanvasSize(); bdLayersUi(); bdDraw();
   $('#pickDlg').close();
 });
+/** 고른 말풍선을 판 위에 올린다. 있던 말풍선은 빼고(하나만), 캐릭터는 그대로. 크기·자리는 직접 맞춘다 */
+async function placeBubble(item, ownBitmap = null, name = '') {
+  const k = S.tpl.scale || 3;
+  let layer;
+  if (ownBitmap) {
+    layer = { id: ++layerSeq, kind: 'lib', own: true, name: `내 말풍선 · ${name}`, src: ownBitmap, bw: ownBitmap.width, bh: ownBitmap.height, x: 0, y: 0, s: 1, flip: false };
+    const iw = ownBitmap.width, ih = ownBitmap.height;
+    layer.meta = { st0: { x: iw / 2, y: ih / 2 }, ins0: [ih * 0.15, iw * 0.15, ih * 0.15, iw * 0.15], iw, ih };
+  } else {
+    [layer] = await libLayers(item);
+    layer.item = item;
+    layer.meta = bubbleMeta(item, layer.bw, layer.bh, k);
+  }
+  // 처음 자리: 예시 사진의 말풍선 자리에 맞춰 (크기가 같으면 그대로, 다르면 판 안에 들어가게 아래쪽 가운데)
+  const ref = BD.item;
+  if (!ownBitmap && item && ref && item.w === BD.w && item.h === BD.h) { layer.x = 0; layer.y = 0; layer.s = 1; }
+  else {
+    layer.s = Math.min(BD.w / layer.bw, BD.h / layer.bh);
+    layer.x = (BD.w - layer.bw * layer.s) / 2; layer.y = BD.h - layer.bh * layer.s;
+  }
+  const chars = BD.layers.filter((l) => l.kind === 'image');
+  const behind = chars.filter((c) => BD.layers.indexOf(c) < BD.layers.findIndex((l) => l.meta));
+  BD.layers = [...behind, layer, ...chars.filter((c) => !behind.includes(c))];
+  BD.sel = BD.layers.indexOf(layer);
+  bdLayersUi(); bdDraw();
+}
 // 내 말풍선 그림 올리기: 템플릿 말풍선 대신 내 그림을 말풍선으로 쓴다 (캐릭터는 그대로)
 $('#bdOwnBubble').onclick = () => {
   const inp = document.createElement('input');
@@ -875,6 +927,7 @@ $('#bdOwnBubble').onclick = () => {
     const f = inp.files[0]; if (!f) return;
     let bm;
     try { bm = await createImageBitmap(f); } catch { toast('이 그림은 열 수 없어요.'); return; }
+    if (W && BD.inline) { await placeBubble(null, await trimTransparent(bm), f.name); return; }
     const k = S.tpl.scale || 3;
     const ow = BD.w, oh = BD.h;
     BD.w = bm.width; BD.h = bm.height;
@@ -949,6 +1002,7 @@ $('#bdPick').onclick = async () => {
 })();
 
 async function bdApply(quiet = false) {
+  syncBubble();
   const { slot, info } = BD;
   const comp = bdComposite();
   const png = await canvasToPng(comp);
@@ -1241,8 +1295,8 @@ function goWiz(n) {
   if (n !== 2) unmountComposer();
   if (n === 2) {
     $('#wzCharDesc').textContent = hasCharSlot()
-      ? '흐리게 보이는 예시 캐릭터는 자리 안내예요. 그 자리에 맞춰 내 캐릭터를 올리고 끌어서 맞춰 주세요. 예시는 테마에 들어가지 않아요.'
-      : '이 모양은 예시 캐릭터가 없는 말풍선이에요. 원하면 캐릭터를 올려 원하는 곳에 두세요.';
+      ? '흐리게 깔린 예시 사진을 보고 "말풍선 고르기"로 말풍선을, "캐릭터 올리기"로 캐릭터를 올린 뒤 끌어서 크기와 자리를 맞춰 주세요. 예시 사진은 테마에 들어가지 않아요.'
+      : '흐리게 깔린 예시 사진을 보고 "말풍선 고르기"로 말풍선을 올려 크기와 자리를 맞춰 주세요. 캐릭터도 원하면 올릴 수 있어요.';
     wzQueue(enterCharStep);
   }
   if (n === 3) renderColorChoices();
@@ -1255,8 +1309,17 @@ function goWiz(n) {
   window.scrollTo(0, 0);
 }
 $('#wzSteps').onclick = (e) => { const b = e.target.closest('button'); if (b && !b.disabled) goWiz(+b.dataset.s); };
-$('#wiz').addEventListener('click', (e) => {
+$('#wiz').addEventListener('click', async (e) => {
   const g = e.target.closest('[data-go]');
+  if (g && wzStep === 2 && +g.dataset.go === 3) {
+    clearTimeout(BD.t); await bdApply(true);
+    const miss = ['chatroomBubbleSend01', 'chatroomBubbleReceive01'].filter((x) => bubbleSlots().some((s) => s.stem === x) && !hasBubble(x));
+    if (miss.length) {
+      toast(`${miss.map((x) => (x.includes('Send') ? '내 말풍선' : '상대 말풍선')).join('·')}에 말풍선을 골라 주세요. "말풍선 고르기"나 "내 말풍선 그림 올리기"로 올릴 수 있어요.`, 5000);
+      await mountSide(miss[0]);
+      return;
+    }
+  }
   if (g) goWiz(+g.dataset.go);
   const v = e.target.closest('.wz-pv-tabs button');
   if (v) { wzView = v.dataset.v; renderPreview(); }
@@ -1321,6 +1384,25 @@ async function buildSlot(slot) {
   await bdApply(true);
 }
 
+/** 고른 말풍선은 자리·크기 그대로 두고 색만 바꾼다 */
+async function recolorSlot(slot) {
+  const saved = S.compose.get(slot.stem);
+  if (!saved) return;
+  BD.slot = slot; BD.info = bubbleInfo(slot.stem);
+  BD.w = saved.w; BD.h = saved.h; BD.st = { ...saved.st }; BD.ins = [...saved.ins];
+  BD.layers = saved.layers.map((l) => ({ ...l }));
+  BD.item = saved.item; BD.charGuides = saved.charGuides || [];
+  const l = BD.layers.find((x) => x.item && !x.own);
+  if (l) {
+    const it = l.item;
+    const v = LIB.bubbles.find((b) => b.tid === it.tid && b.side === it.side && b.group === it.group && (W.color === 'orig' ? b.original : !b.original && b.color === W.color));
+    if (v) { const [nb] = await libLayers(v); Object.assign(l, { src: nb.src, base: nb.base, fill0: nb.fill0, line0: nb.line0, fill: nb.fill, line: nb.line, kind: nb.kind, sel: nb.sel, item: v, recolored: false }); }
+  }
+  BD.sel = -1;
+  await bdApply(true);
+}
+const hasBubble = (stem) => (S.compose.get(stem)?.layers || []).some((l) => l.meta || l.kind === 'body' || l.kind === 'lib');
+
 let wzBusy = Promise.resolve();
 const wzQueue = (fn) => (wzBusy = wzBusy.then(fn).catch((err) => { console.error(err); toast('말풍선을 만들지 못했어요: ' + err.message, 4000); }));
 const BD_FORM = document.querySelector('#bubbleDlg form');
@@ -1329,7 +1411,11 @@ let wzSide = 'chatroomBubbleSend01';
 async function enterCharStep() {
   await loadLib();
   // 템플릿에 그려져 있던 예시 캐릭터는 실제 말풍선에서 빼고, 편집 화면에서만 흐리게 보여 준다
-  for (const slot of bubbleSlots()) if (!S.compose.has(slot.stem)) await buildSlot(slot);
+  for (const slot of bubbleSlots()) {
+    if (S.compose.has(slot.stem)) continue;
+    if (/01$/.test(slot.stem)) { await composerCore(slot); await bdApply(true); }
+    else await buildSlot(slot);
+  }
   await mountSide(wzSide);
   renderPreview();
 }
@@ -1394,7 +1480,7 @@ $('#wzBubbleColors').onclick = async (e) => {
   await wzQueue(async () => {
     // 그림을 먼저 한꺼번에 받아 두면 빠르다
     await Promise.all(bubbleSlots().map((x) => libItem(x, W.color)).filter(Boolean).map((it) => fetch(it.file).then((r) => r.blob())));
-    for (const slot of bubbleSlots()) await buildSlot(slot);
+    for (const slot of bubbleSlots()) { if (/01$/.test(slot.stem)) await recolorSlot(slot); else await buildSlot(slot); }
     for (const side of ['Send', 'Receive']) {
       const d = getDecl(`MessageCellStyle-${side}`, '-ios-text-color');
       if (!d) continue;
