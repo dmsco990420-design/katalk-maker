@@ -16,8 +16,7 @@ ManifestStyle
   TabBar Style
   */
  
- TabBarStyle-Main
- {
+ TabBarStyle-Main {
      /* 배경 이미지 */
      background-color: ;
      -ios-background-image: 'maintabBgImage.png';		/* 배경 이미지 top-center-crop */
@@ -56,48 +55,44 @@ ManifestStyle
  MainView Style
  */
 
-HeaderStyle-Main
-{
-    -ios-text-color: #2a2a2a;
+HeaderStyle-Main {
+    -ios-text-color: #000000;
 
-    -ios-tab-text-color: #2a2a2a;
-    -ios-tab-highlighted-text-color: #2a2a2a;
+    -ios-tab-text-color: #000000;
+    -ios-tab-highlighted-text-color: #000000;
 }
 
-MainViewStyle-Primary
-{
-    background-color: #ffffff;
+MainViewStyle-Primary {
+    background-color: #fff;
     -ios-background-image: 'mainBgImage.png';
 
-    /* 텍스트 스타일 */										/* 이름변경 */
-    -ios-text-color: #2a2a2a;                     		/* Title : 리스트 목록*/
-    -ios-highlighted-text-color: #000000;                   	/* Title Pressed */
+    /* 텍스트 스타일 */
+    -ios-text-color: #000000;                                       /* Title : 리스트 목록*/
+    -ios-highlighted-text-color: #000000;                     /* Title Pressed */
     
-    -ios-description-text-color: #2a2a2a;              	/* Description : 상태메세지 */
-    -ios-description-highlighted-text-color: #7b7979;   	/* Description Pressed */
+    -ios-description-text-color: #000000;                       /* Description : 상태메세지 */
+    -ios-description-highlighted-text-color: #000000;           /* Description Pressed */
 
-    -ios-paragraph-text-color: #2a2a2a;                    /* Paragraph : 라스트메세지 */ 
-    -ios-paragraph-highlighted-text-color: #7b7979;          /* Paragraph Pressed*/
+    -ios-paragraph-text-color: #000000;                         /* Paragraph : 라스트메세지 */ 
+    -ios-paragraph-highlighted-text-color: #000000;             /* Paragraph Pressed*/
 
     /* 셀 스타일 */
-    -ios-normal-background-color: #FFFFFF;                 /* Cell Background */
+    -ios-normal-background-color: #FFFFFF;                      /* Cell Background */
     -ios-normal-background-alpha: 0.0;
     
-    -ios-selected-background-color: #fbf0f3;             /* Cell Background Pressed */
-    -ios-selected-background-alpha: 1.0;
+    -ios-selected-background-color: #000000;                    /* Cell Background Pressed */
+    -ios-selected-background-alpha: 0.05;
 }
 
-MainViewStyle-Secondary
-{
-    background-color: #ffffff;
+MainViewStyle-Secondary {
+    background-color: #FFFFFF;
 }
 
-SectionTitleStyle-Main
-{    
-    border-color: #2a2a2a;
-    border-alpha: 0.09;
+SectionTitleStyle-Main {    
+    border-color: #FFFFFF;
+    border-alpha: 0.0;
     
-    -ios-text-color: #2a2a2a;
+    -ios-text-color: #000000; 
     -ios-text-alpha: 1.0;
 }
 
@@ -112,8 +107,7 @@ FeatureStyle-Primary                                       /* Primary : 버튼 �
 }
 
 
-ButtonStyle-AddFriend
-{
+ButtonStyle-AddFriend {
     -ios-image: 'findBtnAddFriend.png';
 }
 
@@ -122,10 +116,9 @@ ButtonStyle-AddFriend
  DefaultProfile Style
 */
 
-DefaultProfileStyle
-{
+DefaultProfileStyle {
     /* 프로필 */
-    -ios-profile-images: 'profileImg01.png';
+    -ios-profile-images: 'profileImg01@3x.png';
 }
 
 
@@ -190,20 +183,17 @@ MessageCellStyle-Send
  Passcode Style
  */
 
-BackgroundStyle-Passcode
-{
-    background-color: #ffffff;
-    -ios-background-image: 'passcodeBgImage@3x.png';
+BackgroundStyle-Passcode {
+    background-color: #FFFFFF;
+    -ios-background-image: 'passcodeBgImage.png';
 }
 
-LabelStyle-PasscodeTitle
-{
-    -ios-text-color: #000000;
+LabelStyle-PasscodeTitle {
+    -ios-text-color: #555555;
 }
 
 
-PasscodeStyle
-{
+PasscodeStyle {
     -ios-bullet-first-image: 'passcodeImgCode@3x.png';
     -ios-bullet-second-image: 'passcodeImgCode@3x.png';
     -ios-bullet-third-image: 'passcodeImgCode@3x.png';
@@ -214,10 +204,10 @@ PasscodeStyle
     -ios-bullet-selected-third-image: 'passcodeImgCodeSelected@3x.png';
     -ios-bullet-selected-fourth-image: 'passcodeImgCodeSelected@3x.png';
     
-    -ios-keypad-background-color: #f2dcbb;
-    -ios-keypad-text-normal-color: #000000;
+    -ios-keypad-background-color: #f8e9e5;
+    -ios-keypad-text-normal-color: #555555;
         
-    -ios-keypad-number-highlighted-image :'passcodeKeypadPressed.png';
+    -ios-keypad-number-highlighted-image : 'passcodeKeypadPressed.png';
 }
 
 

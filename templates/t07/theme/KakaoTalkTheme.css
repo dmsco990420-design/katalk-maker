@@ -16,10 +16,9 @@ ManifestStyle
   TabBar Style
   */
  
- TabBarStyle-Main
- {
+ TabBarStyle-Main {
      /* 배경 이미지 */
-     background-color: #FFFFFF;
+     background-color: ;
      -ios-background-image: 'maintabBgImage.png';		/* 배경 이미지 top-center-crop */
      
      /* 친구탭 */
@@ -56,48 +55,44 @@ ManifestStyle
  MainView Style
  */
 
- HeaderStyle-Main
- {
-     -ios-text-color: #4a4a4a;                    /* '채팅' 등 상단 제목 + 선택 안 된 흰 알약 글씨 (둘 다 보이도록 중간 톤) */
- 
-     -ios-tab-text-color: #ffffff;                /* 현재 카톡 버전에서는 적용 안 됨 */
-     -ios-tab-highlighted-text-color: #ffffff;    /* 현재 카톡 버전에서는 적용 안 됨 */
+ HeaderStyle-Main {
+    -ios-text-color: #000000;
+
+    -ios-tab-text-color: #000000;
+    -ios-tab-highlighted-text-color: #000000;
 }
 
-MainViewStyle-Primary
-{
-    background-color: #FFFFFF;
-     -ios-background-image: 'mainBgImage.png';
- 
-     /* 텍스트 스타일 */										/* 이름변경 */
-     -ios-text-color: #2b2b2b;                       		/* Title : 리스트 목록*/
-     -ios-highlighted-text-color: #2b2b2b;                  	/* Title Pressed */
-     
-     -ios-description-text-color: #8a8a8a;               	/* Description : 상태메세지 */
-     -ios-description-highlighted-text-color: #8a8a8a;   	/* Description Pressed */
- 
-     -ios-paragraph-text-color: #8a8a8a;                    /* Paragraph : 라스트메세지 */ 
-     -ios-paragraph-highlighted-text-color: #8a8a8a;          /* Paragraph Pressed*/
+MainViewStyle-Primary {
+    background-color: #fff;
+    -ios-background-image: 'mainBgImage.png';
+
+    /* 텍스트 스타일 */
+    -ios-text-color: #000000;                                       /* Title : 리스트 목록*/
+    -ios-highlighted-text-color: #000000;                     /* Title Pressed */
+    
+    -ios-description-text-color: #000000;                       /* Description : 상태메세지 */
+    -ios-description-highlighted-text-color: #000000;           /* Description Pressed */
+
+    -ios-paragraph-text-color: #000000;                         /* Paragraph : 라스트메세지 */ 
+    -ios-paragraph-highlighted-text-color: #000000;             /* Paragraph Pressed*/
 
     /* 셀 스타일 */
-    -ios-normal-background-color: #FFFFFF;               /* Cell Background */
+    -ios-normal-background-color: #FFFFFF;                      /* Cell Background */
     -ios-normal-background-alpha: 0.0;
     
-    -ios-selected-background-color: #000000;             /* Cell Background Pressed */
+    -ios-selected-background-color: #000000;                    /* Cell Background Pressed */
     -ios-selected-background-alpha: 0.05;
 }
 
-MainViewStyle-Secondary
-{
+MainViewStyle-Secondary {
     background-color: #FFFFFF;
 }
 
-SectionTitleStyle-Main
-{    
-    border-color: #000000;
-    border-alpha: 0.08;
-
-    -ios-text-color: #8a8a8a;                    /* 섹션 제목 (생일인 친구, 즐겨찾기, 친구 N 등) */
+SectionTitleStyle-Main {    
+    border-color: #FFFFFF;
+    border-alpha: 0.0;
+    
+    -ios-text-color: #000000; 
     -ios-text-alpha: 1.0;
 }
 
@@ -112,8 +107,7 @@ FeatureStyle-Primary                                       /* Primary : 버튼 �
 }
 
 
-ButtonStyle-AddFriend
-{
+ButtonStyle-AddFriend {
     -ios-image: 'findBtnAddFriend.png';
 }
 
@@ -122,10 +116,9 @@ ButtonStyle-AddFriend
  DefaultProfile Style
 */
 
-DefaultProfileStyle
-{
-    /* 기본 프로필 이미지 랜덤 표시 */
-    -ios-profile-images: 'profileImg01.png';
+DefaultProfileStyle {
+    /* 프로필 */
+    -ios-profile-images: 'profileImg01@3x.png';
 }
 
 
@@ -194,34 +187,31 @@ MessageCellStyle-Send
  Passcode Style
  */
 
-BackgroundStyle-Passcode
-{
+BackgroundStyle-Passcode {
     background-color: #FFFFFF;
     -ios-background-image: 'passcodeBgImage.png';
 }
 
-LabelStyle-PasscodeTitle
-{
-    -ios-text-color: #4a4a4a;
+LabelStyle-PasscodeTitle {
+    -ios-text-color: #555555;
 }
 
 
-PasscodeStyle
-{
-    -ios-bullet-first-image: 'passcodeImgCode1@3x.png';
-    -ios-bullet-second-image: 'passcodeImgCode2@3x.png';
-    -ios-bullet-third-image: 'passcodeImgCode3@3x.png';
-    -ios-bullet-fourth-image: 'passcodeImgCode4@3x.png';
+PasscodeStyle {
+    -ios-bullet-first-image: 'passcodeImgCode@3x.png';
+    -ios-bullet-second-image: 'passcodeImgCode@3x.png';
+    -ios-bullet-third-image: 'passcodeImgCode@3x.png';
+    -ios-bullet-fourth-image: 'passcodeImgCode@3x.png';
     
-    -ios-bullet-selected-first-image: 'passcodeImgCode1Selected@3x.png';
-    -ios-bullet-selected-second-image: 'passcodeImgCode2Selected@3x.png';
-    -ios-bullet-selected-third-image: 'passcodeImgCode3Selected@3x.png';
-    -ios-bullet-selected-fourth-image: 'passcodeImgCode4Selected@3x.png';
+    -ios-bullet-selected-first-image: 'passcodeImgCodeSelected@3x.png';
+    -ios-bullet-selected-second-image: 'passcodeImgCodeSelected@3x.png';
+    -ios-bullet-selected-third-image: 'passcodeImgCodeSelected@3x.png';
+    -ios-bullet-selected-fourth-image: 'passcodeImgCodeSelected@3x.png';
     
-    -ios-keypad-background-color: #FFFFFF;
-    -ios-keypad-text-normal-color: #4a4a4a;
+    -ios-keypad-background-color: #f8e9e5;
+    -ios-keypad-text-normal-color: #555555;
         
-    -ios-keypad-number-highlighted-image :'passcodeKeypadPressed.png';
+    -ios-keypad-number-highlighted-image : 'passcodeKeypadPressed.png';
 }
 
 

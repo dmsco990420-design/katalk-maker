@@ -278,14 +278,8 @@
     "Images/maintabIcoShopping@3x.png",
     "Images/maintabIcoShoppingSelected@3x.png",
     "Images/passcodeBgImage@3x.png",
-    "Images/passcodeImgCode1@3x.png",
-    "Images/passcodeImgCode1Selected@3x.png",
-    "Images/passcodeImgCode2@3x.png",
-    "Images/passcodeImgCode2Selected@3x.png",
-    "Images/passcodeImgCode3@3x.png",
-    "Images/passcodeImgCode3Selected@3x.png",
-    "Images/passcodeImgCode4@3x.png",
-    "Images/passcodeImgCode4Selected@3x.png",
+    "Images/passcodeImgCode@3x.png",
+    "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
    ]
   },
@@ -441,10 +435,7 @@
     "Images/maintabIcoShoppingSelected@3x.png",
     "Images/passcodeBgImage@3x.png",
     "Images/passcodeImgCode@3x.png",
-    "Images/passcodeImgCodeSelected1@3x.png",
-    "Images/passcodeImgCodeSelected2@3x.png",
-    "Images/passcodeImgCodeSelected3@3x.png",
-    "Images/passcodeImgCodeSelected4@3x.png",
+    "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
    ]
   }

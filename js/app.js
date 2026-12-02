@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021555';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021559';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021555';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021555';
-import { bakeApk } from './apk.js?v=202612021555';
+} from './theme.js?v=202612021559';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021559';
+import { bakeApk } from './apk.js?v=202612021559';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -464,6 +464,14 @@ function renderPreview() {
         <div class="gap"></div>
         <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${time(false)}</div>
         <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
+        <div class="pv-more">
+          <div class="gap"></div>
+          <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '오늘 점심 뭐 먹을까?', sendText)}</div>
+          <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '나는 떡볶이 먹고 싶어', sendText)}</div>
+          <div class="gap"></div>
+          <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '좋아! 12시에 만나', recvText)}${time(false)}</div>
+          <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', '늦지 마~', recvText)}${time(false)}</div>
+        </div>
       </div>
     </div>`;
 
@@ -485,6 +493,8 @@ function renderPreview() {
     const { w, h } = pngSize(S.replaced.get(p)?.png || S.files.get(p));
     return h / w < 1.6 ? 'background-size:100% auto;background-position:top center;' : '';
   };
+  const keyBg = color([['PasscodeStyle', '-ios-keypad-background-color']], 'transparent');
+  const keyColor = color([['PasscodeStyle', '-ios-keypad-text-normal-color']], lockTitle);
   const tabImg = declImg('TabBarStyle-Main', '-ios-background-image');
   const tabBg = color([['TabBarStyle-Main', 'background-color']], '#ffffff');
   const lock = `
@@ -495,12 +505,10 @@ function renderPreview() {
           <div class="tt" style="color:${lockTitle}">암호 입력</div>
           <div class="st" style="color:${lockTitle}">카카오톡 암호를 입력해 주세요.</div>
           <div class="bullets">${bullets}</div>
+          <div class="pv-keys" style="background:${keyBg};color:${keyColor}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k) => `<span>${k}</span>`).join('')}</div>
         </div>
-        <span class="pv-tag" style="top:46%">잠금화면</span>
       </div>
-      <div class="pv-tabbar" style="background-color:${tabBg};${tabImg ? `background-image:url('${tabImg}')` : ''}">${tabIcons()}
-        <span class="pv-tag" style="top:-22px">하단바</span>
-      </div>
+      <div class="pv-tabbar" style="background-color:${tabBg};${tabImg ? `background-image:url('${tabImg}')` : ''}">${tabIcons()}</div>
     </div>`;
 
   $('#phones').innerHTML = `<div class="phone-wrap">${cover}<div class="cap">말풍선·채팅방</div></div><div class="phone-wrap">${lock}<div class="cap">잠금화면·하단바</div></div>`;
@@ -1328,15 +1336,7 @@ function goWiz(n) {
 $('#wzSteps').onclick = (e) => { const b = e.target.closest('button'); if (b && !b.disabled) goWiz(+b.dataset.s); };
 $('#wiz').addEventListener('click', async (e) => {
   const g = e.target.closest('[data-go]');
-  if (g && wzStep === 2 && +g.dataset.go === 3) {
-    clearTimeout(BD.t); await bdApply(true);
-    const miss = ['chatroomBubbleSend01', 'chatroomBubbleSend02', 'chatroomBubbleReceive01', 'chatroomBubbleReceive02'].filter((x) => bubbleSlots().some((s) => s.stem === x) && !hasBubble(x));
-    if (miss.length) {
-      toast(`${miss.map((x) => (x.includes('Send') ? '내 ' : '상대 ') + (/01$/.test(x) ? '첫 말풍선' : '이어지는 말풍선')).join(', ')}에 말풍선을 골라 주세요. "말풍선 고르기"나 "내 말풍선 그림 올리기"로 올릴 수 있어요.`, 5000);
-      await mountSide(miss[0]);
-      return;
-    }
-  }
+  if (g && wzStep === 2) { clearTimeout(BD.t); await bdApply(true); }
   if (g) goWiz(+g.dataset.go);
   const v = e.target.closest('.wz-pv-tabs button');
   if (v) { wzView = v.dataset.v; renderPreview(); }

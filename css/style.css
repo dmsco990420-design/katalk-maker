@@ -356,3 +356,13 @@ button.swatch { cursor: pointer; }
 .wz-areas button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
 .wz-areas button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 #wzPanelHost .panel-body { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 4px 16px 12px; overflow: visible; }
+/* 미리보기: 키패드 보이게, 길게 */
+.pv-more { display: none; }
+.wz-prev .pv-more { display: contents; }
+.wz-prev .pv-cover { height: auto; min-height: 640px; padding-bottom: 24px; }
+.wz-prev .pv-lock { height: auto; padding-bottom: 20px; gap: 20px; }
+.wz-prev .pv-phone { height: 600px; border-bottom: 6px solid #ececec; border-radius: 40px; }
+.wz-prev .pv-screen { border-radius: 34px; padding-top: 90px; }
+.pv-keys { display: none; }
+.wz-prev .pv-keys { display: grid; position: absolute; left: 0; right: 0; bottom: 0; grid-template-columns: repeat(3, 1fr); row-gap: 6px; padding: 16px 24px 26px; font-size: 22px; text-align: center; }
+.wz-prev .pv-keys span { padding: 8px 0; }
