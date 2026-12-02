@@ -162,12 +162,12 @@ InputBarStyle-Chat
 
 MessageCellStyle-Send
 {
-    -ios-background-image: 'chatroomBubbleSend01.png' 18px 18px;
-    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 18px 18px;
-    -ios-group-background-image: 'chatroomBubbleSend02.png' 18px 18px;
-    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 18px 18px;
-    -ios-title-edgeinsets: 11px 12px 9px 17px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 11px 12px 9px 17px;
+    -ios-background-image: 'chatroomBubbleSend01.png' 17.33px 17.33px;
+    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 17.33px 17.33px;
+    -ios-group-background-image: 'chatroomBubbleSend02.png' 17.33px 17.33px;
+    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 17.33px 17.33px;
+    -ios-title-edgeinsets: 9.83px 11.83px 10.17px 17.17px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 9.83px 11.83px 10.17px 17.17px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
@@ -176,12 +176,12 @@ MessageCellStyle-Send
 
 MessageCellStyle-Receive
 {
-     -ios-background-image: 'chatroomBubbleReceive01.png' 21px 18px;
-     -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 21px 18px;
-     -ios-group-background-image: 'chatroomBubbleReceive02.png' 21px 18px;
-     -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 21px 18px;
-    -ios-title-edgeinsets: 11px 18px 9px 12px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 11px 18px 9px 12px;
+     -ios-background-image: 'chatroomBubbleReceive01.png' 22.67px 17.33px;
+     -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 22.67px 17.33px;
+     -ios-group-background-image: 'chatroomBubbleReceive02.png' 22.67px 17.33px;
+     -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 22.67px 17.33px;
+    -ios-title-edgeinsets: 9.83px 17.17px 10.17px 11.83px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 9.83px 17.17px 10.17px 11.83px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
