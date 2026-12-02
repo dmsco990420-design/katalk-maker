@@ -12,17 +12,7 @@ const stemOf = (f) => f.split('/').pop().replace(/(@\dx)?\.\w+$/, '');
 
 let S = null; // 편집 중인 테마
 let backArmed = 0;
-let tab = 'bubble';
-const STEPS = {
-  bubble: ['말풍선', '원래 테마 말풍선 위에 내 캐릭터를 올려요. 보내는 쪽·받는 쪽을 각각 만들어요.'],
-  chat: ['채팅방', '채팅방 배경과 입력창 그림을 바꿔요.'],
-  friends: ['친구목록·하단바', '친구목록 배경, 하단바와 아이콘, 기본 프로필을 바꿔요.'],
-  lock: ['잠금화면', '잠금화면 배경과 암호 동그라미를 바꿔요.'],
-  color: ['색', '글자와 배경의 색을 한곳에서 바꿔요. 네모를 누르면 색표가 열려요.'],
-  etc: ['기타', '알림창, 테마 아이콘 같은 나머지 그림이에요.'],
-  done: ['받기', '다 됐으면 휴대폰 종류를 골라 테마 파일을 받아요.'],
-};
-const STEP_ORDER = Object.keys(STEPS);
+let tab = 'friends';
 
 function toast(msg, ms = 2600) {
   const t = $('#toast');
@@ -44,28 +34,16 @@ async function loadTemplates() {
     return;
   }
   if (!templates.length) { grid.innerHTML = '<p class="muted">아직 올라온 템플릿이 없어요.</p>'; return; }
-  $('#hmCount').textContent = `${templates.length}개`;
   grid.innerHTML = templates.map((t, i) => `
-    <li><button class="tpl" data-i="${i}">
-      <span class="no">${String(i + 1).padStart(2, '0')}</span>
-      <span class="name">${esc(t.name)}</span>
-      <span class="os">${t.android ? '아이폰·갤럭시' : '아이폰'}</span>
-    </button></li>`).join('');
-  let cur = 0;
-  const show = (i) => {
-    cur = i;
-    const t = templates[i];
-    $('#hmImg').src = t.thumb || '';
-    $('#hmName').textContent = t.name;
-    $('#hmDesc').textContent = `${t.android ? '아이폰·갤럭시' : '아이폰'} · 말풍선 자리에 예시 캐릭터가 들어 있어요. 내 캐릭터로 바꿔 보세요.`;
-    $('#hmStart').disabled = false;
-    grid.querySelectorAll('.tpl').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
-  };
-  show(0);
-  grid.onmouseover = (e) => { const b = e.target.closest('.tpl'); if (b && matchMedia('(hover:hover)').matches) show(+b.dataset.i); };
-  $('#hmStart').onclick = () => open(cur);
-  const open = async (i) => {
-    const t = templates[i];
+    <button class="tpl" data-i="${i}">
+      <div class="thumb" style="background-image:url('${esc(t.thumb || '')}')"></div>
+      <div class="name">${esc(t.name)}</div>
+      <div class="os">${t.android ? '아이폰 · 갤럭시' : '아이폰'}</div>
+    </button>`).join('');
+  grid.onclick = async (e) => {
+    const b = e.target.closest('.tpl');
+    if (!b) return;
+    const t = templates[+b.dataset.i];
     try {
       toast('템플릿을 여는 중…');
       let ios;
@@ -76,13 +54,6 @@ async function loadTemplates() {
       } else ios = new Uint8Array(await (await fetch(t.ios)).arrayBuffer());
       await openTheme(ios, { name: t.name, id: t.id, androidUrl: t.android || null, scale: t.scale || 3, guides: t.guides || {} });
     } catch (err) { console.error(err); toast('템플릿을 열지 못했어요: ' + err.message, 4000); }
-  };
-  // 넓은 화면: 누르면 미리보기만, 한 번 더 누르면 시작 / 좁은 화면: 바로 시작
-  grid.onclick = (e) => {
-    const b = e.target.closest('.tpl');
-    if (!b) return;
-    const i = +b.dataset.i;
-    if (i === cur && !$('#hmStart').disabled || matchMedia('(max-width: 860px)').matches) open(i); else show(i);
   };
 }
 
@@ -118,7 +89,9 @@ async function openTheme(bytes, tpl) {
   $('#editor').hidden = false;
   $('#backBtn').hidden = false;
   $('#finishBtn').hidden = false;
-  goStep('bubble');
+  tab = 'friends';
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.g === tab));
+  renderPanel();
   renderPreview();
   window.scrollTo(0, 0);
   $('#toast').classList.remove('show');
@@ -189,24 +162,13 @@ function buildSlots() {
 }
 
 // ---------------- 오른쪽 패널 ----------------
-function goStep(g) {
-  tab = g;
-  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x.dataset.g === g));
-  $('#stepTitle').textContent = STEPS[g][0];
-  $('#stepDesc').textContent = STEPS[g][1];
-  const i = STEP_ORDER.indexOf(g);
-  $('#prevStep').hidden = i === 0;
-  $('#nextStep').hidden = g === 'done';
-  $('#nextStep').textContent = `다음 · ${STEPS[STEP_ORDER[i + 1]]?.[0] || ''} →`;
-  renderPanel();
-  $('#panelBody').scrollTop = 0;
-}
 document.querySelector('#tabs').onclick = (e) => {
   const b = e.target.closest('button');
-  if (b) goStep(b.dataset.g);
+  if (!b) return;
+  tab = b.dataset.g;
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  renderPanel();
 };
-$('#prevStep').onclick = () => goStep(STEP_ORDER[STEP_ORDER.indexOf(tab) - 1]);
-$('#nextStep').onclick = () => goStep(STEP_ORDER[STEP_ORDER.indexOf(tab) + 1]);
 
 // 말풍선 칸에 딸린 '글자 여백' 선언
 function insetDeclFor(slot) {
@@ -216,46 +178,39 @@ function insetDeclFor(slot) {
   return getDecl(d.selector, group ? '-ios-group-title-edgeinsets' : '-ios-title-edgeinsets');
 }
 
-const GROUP_NAME = { chat: '채팅방', friends: '친구목록·하단바', lock: '잠금화면', etc: '기타' };
-function tileHtml(s) {
-  const size = isPng(S.files.get(s.path)) ? pngSize(S.files.get(s.path)) : null;
-  const edited = S.replaced.has(s.path);
-  return `<div class="slot tile${edited ? ' is-edited' : ''}" data-slot="${S.slots.indexOf(s)}">
-    <div class="th"><img src="${pathUrl(s.path)}" alt=""></div>
-    <div class="t">${esc(s.label)}</div>
-    <div class="s">${edited ? '<span class="edited">바꿈</span> · ' : ''}${size ? `${size.w}×${size.h}` : ''}</div>
-    <div class="acts">
-      ${s.bubble ? '<button class="btn-s strong" data-act="compose">말풍선 만들기</button>' : '<button class="btn-s strong" data-act="pick">사진 바꾸기</button>'}
-      ${edited ? '<button class="btn-s" data-act="undo" title="원래대로">↺</button>' : ''}
-    </div>
-  </div>`;
-}
 function renderPanel() {
   const body = $('#panelBody');
+  const imgs = S.slots.filter((s) => s.group === tab);
+  const colors = S.decls.filter((d) => d.kind === 'color' && groupOf(d.selector) === tab);
   let html = '';
-  if (tab === 'color') {
-    for (const g of ['chat', 'friends', 'lock', 'etc']) {
-      const cs = S.decls.filter((d) => d.kind === 'color' && groupOf(d.selector) === g);
-      if (cs.length) html += `<details class="cgroup" ${g === 'chat' ? 'open' : ''}><summary>${GROUP_NAME[g]} <span class="muted small">${cs.length}개</span></summary>${cs.map((d) => colorRow(d)).join('')}</details>`;
-    }
-  } else if (tab === 'done') {
-    const n = S.replaced.size, c = S.edits.size;
-    html = `<div class="done">
-      <p class="done-n"><b>${n}</b>개 그림 · <b>${c}</b>개 설정을 바꿨어요</p>
-      <p class="muted small">왼쪽 단계로 돌아가 언제든 더 고칠 수 있어요.</p>
-      <button class="primary big" data-act="finish">테마 파일 받기</button>
-    </div>`;
-  } else {
-    const imgs = S.slots.filter((s) => (tab === 'bubble' ? s.bubble : s.group === tab && !s.bubble));
-    if (imgs.length) html = `<div class="tiles">${imgs.map(tileHtml).join('')}</div>`;
+  if (imgs.length) {
+    html += '<p class="group-title">이미지</p>';
+    html += imgs.map((s) => {
+      const size = isPng(S.files.get(s.path)) ? pngSize(S.files.get(s.path)) : null;
+      const edited = S.replaced.has(s.path);
+      return `<div class="slot" data-slot="${S.slots.indexOf(s)}">
+        <div class="th"><img src="${pathUrl(s.path)}" alt=""></div>
+        <div class="info">
+          <div class="t">${esc(s.label)}</div>
+          <div class="s">${edited ? '<span class="edited">바꿈</span> · ' : ''}${size ? `${size.w}×${size.h}` : ''}</div>
+        </div>
+        <div class="acts">
+          ${s.bubble ? '<button class="btn-s" data-act="compose">말풍선 만들기</button>' : '<button class="btn-s" data-act="pick">사진 바꾸기</button>'}
+          ${edited ? '<button class="btn-s" data-act="undo" title="원래대로">↺</button>' : ''}
+        </div>
+      </div>`;
+    }).join('');
   }
-  body.innerHTML = html || '<p class="empty">이 템플릿에는 이 단계에서 바꿀 그림이 없어요. 다음 단계로 넘어가세요.</p>';
+  if (colors.length) {
+    html += '<p class="group-title">색 <span class="muted small">· 네모를 누르면 색표가 열려요</span></p>';
+    html += colors.map((d) => colorRow(d)).join('');
+  }
+  body.innerHTML = html || '<p class="empty">이 템플릿에는 여기서 바꿀 항목이 없어요.</p>';
 }
 
 $('#panelBody').addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
-  if (b.dataset.act === 'finish') { $('#finishBtn').click(); return; }
   const el = b.closest('.slot');
   const slot = S.slots[+el.dataset.slot];
   if (b.dataset.act === 'pick') pickImage(slot);
