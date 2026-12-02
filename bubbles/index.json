@@ -8763,6 +8763,114 @@
 "front": null,
 "shape": "서 있는 캐릭터",
 "ex": "bubbles/t15-r2-orig.png"
+},
+{
+"file": "bubbles/t15-s1-orig.png",
+"thumb": "bubbles/th/t15-s1-orig.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true,
+"w": 200,
+"h": 220,
+"st": [
+12.5,
+62.5
+],
+"ins": [
+57.0,
+7.5,
+7.0,
+50.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t16",
+"char": "bubbles/t15-s1-char.png",
+"front": null,
+"shape": "서 있는 캐릭터",
+"ex": "bubbles/t15-s1-orig-ex.png",
+"hidden": true
+},
+{
+"file": "bubbles/t15-s1-orig.png",
+"thumb": "bubbles/th/t15-s1-orig.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true,
+"w": 200,
+"h": 220,
+"st": [
+12.5,
+62.5
+],
+"ins": [
+57.0,
+7.5,
+7.0,
+50.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t16",
+"char": "bubbles/t15-s1-char.png",
+"front": null,
+"shape": "서 있는 캐릭터",
+"ex": "bubbles/t15-s1-orig-ex.png",
+"hidden": true
+},
+{
+"file": "bubbles/t15-r1-orig.png",
+"thumb": "bubbles/th/t15-r1-orig.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true,
+"w": 200,
+"h": 220,
+"st": [
+55.0,
+62.5
+],
+"ins": [
+56.5,
+50.5,
+7.5,
+7.5
+],
+"side": "Receive",
+"group": "1",
+"tid": "t16",
+"char": "bubbles/t15-r1-char.png",
+"front": null,
+"shape": "서 있는 캐릭터",
+"ex": "bubbles/t15-r1-orig-ex.png",
+"hidden": true
+},
+{
+"file": "bubbles/t15-r1-orig.png",
+"thumb": "bubbles/th/t15-r1-orig.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true,
+"w": 200,
+"h": 220,
+"st": [
+55.0,
+62.5
+],
+"ins": [
+56.5,
+50.5,
+7.5,
+7.5
+],
+"side": "Receive",
+"group": "2",
+"tid": "t16",
+"char": "bubbles/t15-r1-char.png",
+"front": null,
+"shape": "서 있는 캐릭터",
+"ex": "bubbles/t15-r1-orig-ex.png",
+"hidden": true
 }
 ]
 }
