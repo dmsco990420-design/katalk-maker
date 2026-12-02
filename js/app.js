@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021630';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021631';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021630';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021630';
-import { bakeApk } from './apk.js?v=202612021630';
+} from './theme.js?v=202612021631';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021631';
+import { bakeApk } from './apk.js?v=202612021631';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1894,14 +1894,16 @@ function applyBgColors(bg) {
   }
   if (dark) darkMode(c);
 }
-// 다크 모드: 말풍선 속 글자를 뺀 모든 글자는 흰색 계열, 하단바·입력창·띠 배경은 배경보다 조금 밝은 어두운 색
+// 다크 모드: 모든 글자는 흰색 계열, 하단바·입력창·띠 배경은 배경보다 조금 밝은 어두운 색
 const DARK_BARS = /^(TabBarStyle-Main|InputBarStyle-Chat|MainViewStyle-Secondary|BackgroundStyle-DirectShareBar|BackgroundStyle-MessageNotificationBar|BottomBannerStyle|FeatureStyle-Primary)$/;
 function darkMode(c) {
   const up = (n) => ({ r: Math.min(255, c.r + n), g: Math.min(255, c.g + n), b: Math.min(255, c.b + n), a: 1 });
   const white = { r: 245, g: 245, b: 245, a: 1 }, sub = { r: 168, g: 171, b: 180, a: 1 };
   W.darkIds = new Set();
   for (const d of S.decls) {
-    if (d.kind !== 'color' || /^MessageCellStyle/.test(d.selector)) continue;
+    if (d.kind !== 'color') continue;
+    // 말풍선 속 글씨도 흰색 (읽음 숫자 등 다른 색은 그대로)
+    if (/^MessageCellStyle/.test(d.selector)) { if (/^-ios-(text|selected-text)-color$/.test(d.prop)) { setColor(d, { r: 255, g: 255, b: 255, a: 1 }, false); W.darkIds.add(d.id); } continue; }
     let v = null;
     if (/-ios-send-/.test(d.prop)) continue; // 보내기 버튼 색은 그대로
     if (/background-color$/.test(d.prop) && DARK_BARS.test(d.selector)) v = up(d.selector === 'InputBarStyle-Chat' ? 22 : 12);
