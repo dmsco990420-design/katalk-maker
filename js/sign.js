@@ -1,6 +1,6 @@
 // APK 서명 (APK Signature Scheme v2, ECDSA P-256 / SHA-256)
 // 서명 키와 인증서는 이 브라우저에 저장해 두고 계속 같은 키로 서명한다.
-import { concat } from './zip.js?v=202612021632';
+import { concat } from './zip.js?v=202612021745';
 
 const subtle = crypto.subtle;
 const STORE = 'katalk-maker-sign-key-v1';

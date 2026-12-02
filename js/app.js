@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021632';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021745';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021632';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021632';
-import { bakeApk } from './apk.js?v=202612021632';
+} from './theme.js?v=202612021745';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021745';
+import { bakeApk } from './apk.js?v=202612021745';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -843,8 +843,6 @@ function drawLayers(g, D, editor) {
   } else if (s) {
     g.setLineDash([3 * px, 3 * px]); g.lineWidth = 1 * px; g.strokeStyle = '#232321';
     g.strokeRect(s.x, s.y, s.bw * s.s, s.bh * s.s); g.setLineDash([]);
-    g.fillStyle = '#fff'; g.lineWidth = 1.5 * px;
-    for (const [x, y] of cornerPts(s)) { g.beginPath(); g.arc(x, y, 6 * px, 0, Math.PI * 2); g.fill(); g.stroke(); }
   }
 }
 
@@ -1218,8 +1216,6 @@ $('#bdPick').onclick = async () => {
     const p = pt(e);
     if (BD.erase) { cv.style.cursor = 'crosshair'; return; }
     if (BD.crop) { cv.style.cursor = 'move'; return; }
-    const sl = BD.layers[BD.sel];
-    if (sl) { const i = cornerPts(sl).findIndex(([x, y]) => Math.hypot(p.x - x, p.y - y) < tolPx() * 1.2); if (i >= 0) { cv.style.cursor = i === 0 || i === 3 ? 'nwse-resize' : 'nesw-resize'; return; } }
     cv.style.cursor = CUR[markHit(p)] || '';
   });
   const tolPx = () => 10 * BD.w / cv.getBoundingClientRect().width;
@@ -1241,16 +1237,6 @@ $('#bdPick').onclick = async () => {
       const before = srcCanvas(l); BD.erase.undo.push(before);
       const c = srcCanvas(l); floodClear(c, [[x, y]], +$('#bdTol').value); setSrc(l, c);
       return;
-    }
-    const sl = BD.layers[BD.sel];
-    if (sl) {
-      const t = tolPx(), pts = cornerPts(sl);
-      const i = pts.findIndex(([x, y]) => Math.hypot(p.x - x, p.y - y) < t * 1.2);
-      if (i >= 0) {
-        const [ox, oy] = pts[3 - i];
-        rdrag = { l: sl, ox, oy, d0: Math.hypot(pts[i][0] - ox, pts[i][1] - oy), s0: sl.s, i };
-        cv.setPointerCapture(e.pointerId); return;
-      }
     }
     const mh = markHit(p);
     if (mh) {
