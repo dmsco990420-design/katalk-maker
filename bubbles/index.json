@@ -60,7 +60,8 @@
 "shape": "아이메세지 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t01-r1-orig.png"
 },
 {
 "file": "bubbles/t01-r1-white.png",
@@ -84,7 +85,8 @@
 "shape": "아이메세지",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-white.png"
 },
 {
 "file": "bubbles/t01-r1-black.png",
@@ -108,7 +110,8 @@
 "shape": "아이메세지",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-black.png"
 },
 {
 "file": "bubbles/t01-r1-orange.png",
@@ -132,7 +135,8 @@
 "shape": "아이메세지",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-orange.png"
 },
 {
 "file": "bubbles/t01-r1-yellow.png",
@@ -156,7 +160,8 @@
 "shape": "아이메세지",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-yellow.png"
 },
 {
 "file": "bubbles/t01-r1-green.png",
@@ -180,7 +185,8 @@
 "shape": "아이메세지",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-green.png"
 },
 {
 "file": "bubbles/t01-r1-sky.png",
@@ -204,7 +210,8 @@
 "shape": "아이메세지",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-sky.png"
 },
 {
 "file": "bubbles/t01-r1-purple.png",
@@ -228,7 +235,8 @@
 "shape": "아이메세지",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r1-purple.png"
 },
 {
 "file": "bubbles/t01-r2-orig.png",
@@ -252,7 +260,8 @@
 "shape": "아이메세지 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t01-r2-orig.png"
 },
 {
 "file": "bubbles/t01-r2-white.png",
@@ -276,7 +285,8 @@
 "shape": "아이메세지",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-white.png"
 },
 {
 "file": "bubbles/t01-r2-black.png",
@@ -300,7 +310,8 @@
 "shape": "아이메세지",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-black.png"
 },
 {
 "file": "bubbles/t01-r2-orange.png",
@@ -324,7 +335,8 @@
 "shape": "아이메세지",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-orange.png"
 },
 {
 "file": "bubbles/t01-r2-yellow.png",
@@ -348,7 +360,8 @@
 "shape": "아이메세지",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-yellow.png"
 },
 {
 "file": "bubbles/t01-r2-green.png",
@@ -372,7 +385,8 @@
 "shape": "아이메세지",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-green.png"
 },
 {
 "file": "bubbles/t01-r2-sky.png",
@@ -396,7 +410,8 @@
 "shape": "아이메세지",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-sky.png"
 },
 {
 "file": "bubbles/t01-r2-purple.png",
@@ -420,7 +435,8 @@
 "shape": "아이메세지",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-r2-purple.png"
 },
 {
 "file": "bubbles/t01-s1-orig.png",
@@ -444,7 +460,8 @@
 "shape": "아이메세지 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t01-s1-orig.png"
 },
 {
 "file": "bubbles/t01-s1-white.png",
@@ -468,7 +485,8 @@
 "shape": "아이메세지",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s1-white.png"
 },
 {
 "file": "bubbles/t01-s1-black.png",
@@ -492,7 +510,8 @@
 "shape": "아이메세지",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s1-black.png"
 },
 {
 "file": "bubbles/t01-s1-orange.png",
@@ -516,7 +535,8 @@
 "shape": "아이메세지",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s1-orange.png"
 },
 {
 "file": "bubbles/t01-s1-yellow.png",
@@ -540,7 +560,8 @@
 "shape": "아이메세지",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s1-yellow.png"
 },
 {
 "file": "bubbles/t01-s1-purple.png",
@@ -564,7 +585,8 @@
 "shape": "아이메세지",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s1-purple.png"
 },
 {
 "file": "bubbles/t01-s2-orig.png",
@@ -588,7 +610,8 @@
 "shape": "아이메세지 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t01-s2-orig.png"
 },
 {
 "file": "bubbles/t01-s2-white.png",
@@ -612,7 +635,8 @@
 "shape": "아이메세지",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s2-white.png"
 },
 {
 "file": "bubbles/t01-s2-black.png",
@@ -636,7 +660,8 @@
 "shape": "아이메세지",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s2-black.png"
 },
 {
 "file": "bubbles/t01-s2-orange.png",
@@ -660,7 +685,8 @@
 "shape": "아이메세지",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s2-orange.png"
 },
 {
 "file": "bubbles/t01-s2-yellow.png",
@@ -684,7 +710,8 @@
 "shape": "아이메세지",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s2-yellow.png"
 },
 {
 "file": "bubbles/t01-s2-purple.png",
@@ -708,7 +735,8 @@
 "shape": "아이메세지",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t01-s2-purple.png"
 },
 {
 "file": "bubbles/t02-s1-orig.png",
@@ -732,7 +760,8 @@
 "shape": "아이메세지 블루",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t02-s1-orig.png"
 },
 {
 "file": "bubbles/t02-s2-orig.png",
@@ -756,7 +785,8 @@
 "shape": "아이메세지 블루",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t02-s2-orig.png"
 },
 {
 "file": "bubbles/t03-s1-orig.png",
@@ -780,7 +810,8 @@
 "shape": "아이메세지 그린",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t03-s1-orig.png"
 },
 {
 "file": "bubbles/t03-s2-orig.png",
@@ -804,7 +835,8 @@
 "shape": "아이메세지 그린",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t03-s2-orig.png"
 },
 {
 "file": "bubbles/t04-r1-orig.png",
@@ -828,7 +860,8 @@
 "shape": "윤슬 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t04-r1-orig.png"
 },
 {
 "file": "bubbles/t04-r1-white.png",
@@ -852,7 +885,8 @@
 "shape": "윤슬",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r1-white.png"
 },
 {
 "file": "bubbles/t04-r1-black.png",
@@ -876,7 +910,8 @@
 "shape": "윤슬",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r1-black.png"
 },
 {
 "file": "bubbles/t04-r1-orange.png",
@@ -900,7 +935,8 @@
 "shape": "윤슬",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r1-orange.png"
 },
 {
 "file": "bubbles/t04-r1-green.png",
@@ -924,7 +960,8 @@
 "shape": "윤슬",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r1-green.png"
 },
 {
 "file": "bubbles/t04-r1-sky.png",
@@ -948,7 +985,8 @@
 "shape": "윤슬",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r1-sky.png"
 },
 {
 "file": "bubbles/t04-r1-purple.png",
@@ -972,7 +1010,8 @@
 "shape": "윤슬",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r1-purple.png"
 },
 {
 "file": "bubbles/t04-r2-orig.png",
@@ -996,7 +1035,8 @@
 "shape": "윤슬 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t04-r2-orig.png"
 },
 {
 "file": "bubbles/t04-r2-white.png",
@@ -1020,7 +1060,8 @@
 "shape": "윤슬",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r2-white.png"
 },
 {
 "file": "bubbles/t04-r2-black.png",
@@ -1044,7 +1085,8 @@
 "shape": "윤슬",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r2-black.png"
 },
 {
 "file": "bubbles/t04-r2-orange.png",
@@ -1068,7 +1110,8 @@
 "shape": "윤슬",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r2-orange.png"
 },
 {
 "file": "bubbles/t04-r2-green.png",
@@ -1092,7 +1135,8 @@
 "shape": "윤슬",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r2-green.png"
 },
 {
 "file": "bubbles/t04-r2-sky.png",
@@ -1116,7 +1160,8 @@
 "shape": "윤슬",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r2-sky.png"
 },
 {
 "file": "bubbles/t04-r2-purple.png",
@@ -1140,7 +1185,8 @@
 "shape": "윤슬",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-r2-purple.png"
 },
 {
 "file": "bubbles/t04-s1-orig.png",
@@ -1164,7 +1210,8 @@
 "shape": "윤슬 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t04-s1-orig.png"
 },
 {
 "file": "bubbles/t04-s1-white.png",
@@ -1188,7 +1235,8 @@
 "shape": "윤슬",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s1-white.png"
 },
 {
 "file": "bubbles/t04-s1-black.png",
@@ -1212,7 +1260,8 @@
 "shape": "윤슬",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s1-black.png"
 },
 {
 "file": "bubbles/t04-s1-orange.png",
@@ -1236,7 +1285,8 @@
 "shape": "윤슬",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s1-orange.png"
 },
 {
 "file": "bubbles/t04-s1-green.png",
@@ -1260,7 +1310,8 @@
 "shape": "윤슬",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s1-green.png"
 },
 {
 "file": "bubbles/t04-s1-sky.png",
@@ -1284,7 +1335,8 @@
 "shape": "윤슬",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s1-sky.png"
 },
 {
 "file": "bubbles/t04-s1-purple.png",
@@ -1308,7 +1360,8 @@
 "shape": "윤슬",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s1-purple.png"
 },
 {
 "file": "bubbles/t04-s2-orig.png",
@@ -1332,7 +1385,8 @@
 "shape": "윤슬 핑크",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t04-s2-orig.png"
 },
 {
 "file": "bubbles/t04-s2-white.png",
@@ -1356,7 +1410,8 @@
 "shape": "윤슬",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s2-white.png"
 },
 {
 "file": "bubbles/t04-s2-black.png",
@@ -1380,7 +1435,8 @@
 "shape": "윤슬",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s2-black.png"
 },
 {
 "file": "bubbles/t04-s2-orange.png",
@@ -1404,7 +1460,8 @@
 "shape": "윤슬",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s2-orange.png"
 },
 {
 "file": "bubbles/t04-s2-green.png",
@@ -1428,7 +1485,8 @@
 "shape": "윤슬",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s2-green.png"
 },
 {
 "file": "bubbles/t04-s2-sky.png",
@@ -1452,7 +1510,8 @@
 "shape": "윤슬",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s2-sky.png"
 },
 {
 "file": "bubbles/t04-s2-purple.png",
@@ -1476,7 +1535,8 @@
 "shape": "윤슬",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t04-s2-purple.png"
 },
 {
 "file": "bubbles/t05-r1-orig.png",
@@ -1500,7 +1560,8 @@
 "shape": "윤슬 옐로우",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t05-r1-orig.png"
 },
 {
 "file": "bubbles/t05-r2-orig.png",
@@ -1524,7 +1585,8 @@
 "shape": "윤슬 옐로우",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t05-r2-orig.png"
 },
 {
 "file": "bubbles/t05-s1-orig.png",
@@ -1548,7 +1610,8 @@
 "shape": "윤슬 옐로우",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t05-s1-orig.png"
 },
 {
 "file": "bubbles/t05-s2-orig.png",
@@ -1572,7 +1635,8 @@
 "shape": "윤슬 옐로우",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t05-s2-orig.png"
 },
 {
 "file": "bubbles/t06-r1-orig.png",
@@ -1596,7 +1660,8 @@
 "shape": "메신저 창",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t06-r1-orig.png"
 },
 {
 "file": "bubbles/t06-r1-black.png",
@@ -1620,7 +1685,8 @@
 "shape": "메신저 창",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-black.png"
 },
 {
 "file": "bubbles/t06-r1-pink.png",
@@ -1644,7 +1710,8 @@
 "shape": "메신저 창",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-pink.png"
 },
 {
 "file": "bubbles/t06-r1-orange.png",
@@ -1668,7 +1735,8 @@
 "shape": "메신저 창",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-orange.png"
 },
 {
 "file": "bubbles/t06-r1-yellow.png",
@@ -1692,7 +1760,8 @@
 "shape": "메신저 창",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-yellow.png"
 },
 {
 "file": "bubbles/t06-r1-green.png",
@@ -1716,7 +1785,8 @@
 "shape": "메신저 창",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-green.png"
 },
 {
 "file": "bubbles/t06-r1-sky.png",
@@ -1740,7 +1810,8 @@
 "shape": "메신저 창",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-sky.png"
 },
 {
 "file": "bubbles/t06-r1-purple.png",
@@ -1764,7 +1835,8 @@
 "shape": "메신저 창",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r1-purple.png"
 },
 {
 "file": "bubbles/t06-r2-orig.png",
@@ -1788,7 +1860,8 @@
 "shape": "메신저 창",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t06-r2-orig.png"
 },
 {
 "file": "bubbles/t06-r2-black.png",
@@ -1812,7 +1885,8 @@
 "shape": "메신저 창",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-black.png"
 },
 {
 "file": "bubbles/t06-r2-pink.png",
@@ -1836,7 +1910,8 @@
 "shape": "메신저 창",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-pink.png"
 },
 {
 "file": "bubbles/t06-r2-orange.png",
@@ -1860,7 +1935,8 @@
 "shape": "메신저 창",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-orange.png"
 },
 {
 "file": "bubbles/t06-r2-yellow.png",
@@ -1884,7 +1960,8 @@
 "shape": "메신저 창",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-yellow.png"
 },
 {
 "file": "bubbles/t06-r2-green.png",
@@ -1908,7 +1985,8 @@
 "shape": "메신저 창",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-green.png"
 },
 {
 "file": "bubbles/t06-r2-sky.png",
@@ -1932,7 +2010,8 @@
 "shape": "메신저 창",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-sky.png"
 },
 {
 "file": "bubbles/t06-r2-purple.png",
@@ -1956,7 +2035,8 @@
 "shape": "메신저 창",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-r2-purple.png"
 },
 {
 "file": "bubbles/t06-s1-orig.png",
@@ -1980,7 +2060,8 @@
 "shape": "메신저 창",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t06-s1-orig.png"
 },
 {
 "file": "bubbles/t06-s1-black.png",
@@ -2004,7 +2085,8 @@
 "shape": "메신저 창",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-black.png"
 },
 {
 "file": "bubbles/t06-s1-pink.png",
@@ -2028,7 +2110,8 @@
 "shape": "메신저 창",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-pink.png"
 },
 {
 "file": "bubbles/t06-s1-orange.png",
@@ -2052,7 +2135,8 @@
 "shape": "메신저 창",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-orange.png"
 },
 {
 "file": "bubbles/t06-s1-yellow.png",
@@ -2076,7 +2160,8 @@
 "shape": "메신저 창",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-yellow.png"
 },
 {
 "file": "bubbles/t06-s1-green.png",
@@ -2100,7 +2185,8 @@
 "shape": "메신저 창",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-green.png"
 },
 {
 "file": "bubbles/t06-s1-sky.png",
@@ -2124,7 +2210,8 @@
 "shape": "메신저 창",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-sky.png"
 },
 {
 "file": "bubbles/t06-s1-purple.png",
@@ -2148,7 +2235,8 @@
 "shape": "메신저 창",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s1-purple.png"
 },
 {
 "file": "bubbles/t06-s2-orig.png",
@@ -2172,7 +2260,8 @@
 "shape": "메신저 창",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t06-s2-orig.png"
 },
 {
 "file": "bubbles/t06-s2-black.png",
@@ -2196,7 +2285,8 @@
 "shape": "메신저 창",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-black.png"
 },
 {
 "file": "bubbles/t06-s2-pink.png",
@@ -2220,7 +2310,8 @@
 "shape": "메신저 창",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-pink.png"
 },
 {
 "file": "bubbles/t06-s2-orange.png",
@@ -2244,7 +2335,8 @@
 "shape": "메신저 창",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-orange.png"
 },
 {
 "file": "bubbles/t06-s2-yellow.png",
@@ -2268,7 +2360,8 @@
 "shape": "메신저 창",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-yellow.png"
 },
 {
 "file": "bubbles/t06-s2-green.png",
@@ -2292,7 +2385,8 @@
 "shape": "메신저 창",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-green.png"
 },
 {
 "file": "bubbles/t06-s2-sky.png",
@@ -2316,7 +2410,8 @@
 "shape": "메신저 창",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-sky.png"
 },
 {
 "file": "bubbles/t06-s2-purple.png",
@@ -2340,7 +2435,8 @@
 "shape": "메신저 창",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t06-s2-purple.png"
 },
 {
 "file": "bubbles/t08-r1-orig.png",
@@ -2364,7 +2460,8 @@
 "shape": "네임택",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t08-r1-orig.png"
 },
 {
 "file": "bubbles/t08-r1-black.png",
@@ -2388,7 +2485,8 @@
 "shape": "네임택",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-black.png"
 },
 {
 "file": "bubbles/t08-r1-pink.png",
@@ -2412,7 +2510,8 @@
 "shape": "네임택",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-pink.png"
 },
 {
 "file": "bubbles/t08-r1-orange.png",
@@ -2436,7 +2535,8 @@
 "shape": "네임택",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-orange.png"
 },
 {
 "file": "bubbles/t08-r1-yellow.png",
@@ -2460,7 +2560,8 @@
 "shape": "네임택",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-yellow.png"
 },
 {
 "file": "bubbles/t08-r1-green.png",
@@ -2484,7 +2585,8 @@
 "shape": "네임택",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-green.png"
 },
 {
 "file": "bubbles/t08-r1-sky.png",
@@ -2508,7 +2610,8 @@
 "shape": "네임택",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-sky.png"
 },
 {
 "file": "bubbles/t08-r1-purple.png",
@@ -2532,7 +2635,8 @@
 "shape": "네임택",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r1-purple.png"
 },
 {
 "file": "bubbles/t08-r2-orig.png",
@@ -2556,7 +2660,8 @@
 "shape": "네임택",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t08-r2-orig.png"
 },
 {
 "file": "bubbles/t08-r2-black.png",
@@ -2580,7 +2685,8 @@
 "shape": "네임택",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-black.png"
 },
 {
 "file": "bubbles/t08-r2-pink.png",
@@ -2604,7 +2710,8 @@
 "shape": "네임택",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-pink.png"
 },
 {
 "file": "bubbles/t08-r2-orange.png",
@@ -2628,7 +2735,8 @@
 "shape": "네임택",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-orange.png"
 },
 {
 "file": "bubbles/t08-r2-yellow.png",
@@ -2652,7 +2760,8 @@
 "shape": "네임택",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-yellow.png"
 },
 {
 "file": "bubbles/t08-r2-green.png",
@@ -2676,7 +2785,8 @@
 "shape": "네임택",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-green.png"
 },
 {
 "file": "bubbles/t08-r2-sky.png",
@@ -2700,7 +2810,8 @@
 "shape": "네임택",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-sky.png"
 },
 {
 "file": "bubbles/t08-r2-purple.png",
@@ -2724,7 +2835,8 @@
 "shape": "네임택",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-r2-purple.png"
 },
 {
 "file": "bubbles/t08-s1-orig.png",
@@ -2748,7 +2860,8 @@
 "shape": "네임택",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t08-s1-orig.png"
 },
 {
 "file": "bubbles/t08-s1-black.png",
@@ -2772,7 +2885,8 @@
 "shape": "네임택",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-black.png"
 },
 {
 "file": "bubbles/t08-s1-pink.png",
@@ -2796,7 +2910,8 @@
 "shape": "네임택",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-pink.png"
 },
 {
 "file": "bubbles/t08-s1-orange.png",
@@ -2820,7 +2935,8 @@
 "shape": "네임택",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-orange.png"
 },
 {
 "file": "bubbles/t08-s1-yellow.png",
@@ -2844,7 +2960,8 @@
 "shape": "네임택",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-yellow.png"
 },
 {
 "file": "bubbles/t08-s1-green.png",
@@ -2868,7 +2985,8 @@
 "shape": "네임택",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-green.png"
 },
 {
 "file": "bubbles/t08-s1-sky.png",
@@ -2892,7 +3010,8 @@
 "shape": "네임택",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-sky.png"
 },
 {
 "file": "bubbles/t08-s1-purple.png",
@@ -2916,7 +3035,8 @@
 "shape": "네임택",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s1-purple.png"
 },
 {
 "file": "bubbles/t08-s2-orig.png",
@@ -2940,7 +3060,8 @@
 "shape": "네임택",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t08-s2-orig.png"
 },
 {
 "file": "bubbles/t08-s2-black.png",
@@ -2964,7 +3085,8 @@
 "shape": "네임택",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-black.png"
 },
 {
 "file": "bubbles/t08-s2-pink.png",
@@ -2988,7 +3110,8 @@
 "shape": "네임택",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-pink.png"
 },
 {
 "file": "bubbles/t08-s2-orange.png",
@@ -3012,7 +3135,8 @@
 "shape": "네임택",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-orange.png"
 },
 {
 "file": "bubbles/t08-s2-yellow.png",
@@ -3036,7 +3160,8 @@
 "shape": "네임택",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-yellow.png"
 },
 {
 "file": "bubbles/t08-s2-green.png",
@@ -3060,7 +3185,8 @@
 "shape": "네임택",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-green.png"
 },
 {
 "file": "bubbles/t08-s2-sky.png",
@@ -3084,7 +3210,8 @@
 "shape": "네임택",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-sky.png"
 },
 {
 "file": "bubbles/t08-s2-purple.png",
@@ -3108,7 +3235,8 @@
 "shape": "네임택",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t08-s2-purple.png"
 },
 {
 "file": "bubbles/t12-r1-orig.png",
@@ -3132,7 +3260,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t12-r1-orig.png"
 },
 {
 "file": "bubbles/t12-r1-black.png",
@@ -3156,7 +3285,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-black.png"
 },
 {
 "file": "bubbles/t12-r1-pink.png",
@@ -3180,7 +3310,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-pink.png"
 },
 {
 "file": "bubbles/t12-r1-orange.png",
@@ -3204,7 +3335,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-orange.png"
 },
 {
 "file": "bubbles/t12-r1-yellow.png",
@@ -3228,7 +3360,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-yellow.png"
 },
 {
 "file": "bubbles/t12-r1-green.png",
@@ -3252,7 +3385,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-green.png"
 },
 {
 "file": "bubbles/t12-r1-sky.png",
@@ -3276,7 +3410,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-sky.png"
 },
 {
 "file": "bubbles/t12-r1-purple.png",
@@ -3300,7 +3435,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r1-purple.png"
 },
 {
 "file": "bubbles/t12-r2-orig.png",
@@ -3324,7 +3460,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t12-r2-orig.png"
 },
 {
 "file": "bubbles/t12-r2-black.png",
@@ -3348,7 +3485,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-black.png"
 },
 {
 "file": "bubbles/t12-r2-pink.png",
@@ -3372,7 +3510,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-pink.png"
 },
 {
 "file": "bubbles/t12-r2-orange.png",
@@ -3396,7 +3535,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-orange.png"
 },
 {
 "file": "bubbles/t12-r2-yellow.png",
@@ -3420,7 +3560,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-yellow.png"
 },
 {
 "file": "bubbles/t12-r2-green.png",
@@ -3444,7 +3585,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-green.png"
 },
 {
 "file": "bubbles/t12-r2-sky.png",
@@ -3468,7 +3610,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-sky.png"
 },
 {
 "file": "bubbles/t12-r2-purple.png",
@@ -3492,7 +3635,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-r2-purple.png"
 },
 {
 "file": "bubbles/t12-s1-orig.png",
@@ -3516,7 +3660,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t12-s1-orig.png"
 },
 {
 "file": "bubbles/t12-s1-black.png",
@@ -3540,7 +3685,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-black.png"
 },
 {
 "file": "bubbles/t12-s1-pink.png",
@@ -3564,7 +3710,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-pink.png"
 },
 {
 "file": "bubbles/t12-s1-orange.png",
@@ -3588,7 +3735,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-orange.png"
 },
 {
 "file": "bubbles/t12-s1-yellow.png",
@@ -3612,7 +3760,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-yellow.png"
 },
 {
 "file": "bubbles/t12-s1-green.png",
@@ -3636,7 +3785,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-green.png"
 },
 {
 "file": "bubbles/t12-s1-sky.png",
@@ -3660,7 +3810,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-sky.png"
 },
 {
 "file": "bubbles/t12-s1-purple.png",
@@ -3684,7 +3835,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s1-purple.png"
 },
 {
 "file": "bubbles/t12-s2-orig.png",
@@ -3708,7 +3860,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t12-s2-orig.png"
 },
 {
 "file": "bubbles/t12-s2-black.png",
@@ -3732,7 +3885,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-black.png"
 },
 {
 "file": "bubbles/t12-s2-pink.png",
@@ -3756,7 +3910,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-pink.png"
 },
 {
 "file": "bubbles/t12-s2-orange.png",
@@ -3780,7 +3935,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-orange.png"
 },
 {
 "file": "bubbles/t12-s2-yellow.png",
@@ -3804,7 +3960,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-yellow.png"
 },
 {
 "file": "bubbles/t12-s2-green.png",
@@ -3828,7 +3985,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-green.png"
 },
 {
 "file": "bubbles/t12-s2-sky.png",
@@ -3852,7 +4010,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-sky.png"
 },
 {
 "file": "bubbles/t12-s2-purple.png",
@@ -3876,7 +4035,8 @@
 "shape": "동글 말풍선과 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t12-s2-purple.png"
 },
 {
 "file": "bubbles/t13-r1-orig.png",
@@ -3900,7 +4060,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t13-r1-orig.png"
 },
 {
 "file": "bubbles/t13-r1-white.png",
@@ -3924,7 +4085,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-white.png"
 },
 {
 "file": "bubbles/t13-r1-black.png",
@@ -3948,7 +4110,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-black.png"
 },
 {
 "file": "bubbles/t13-r1-pink.png",
@@ -3972,7 +4135,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-pink.png"
 },
 {
 "file": "bubbles/t13-r1-orange.png",
@@ -3996,7 +4160,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-orange.png"
 },
 {
 "file": "bubbles/t13-r1-yellow.png",
@@ -4020,7 +4185,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-yellow.png"
 },
 {
 "file": "bubbles/t13-r1-green.png",
@@ -4044,7 +4210,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-green.png"
 },
 {
 "file": "bubbles/t13-r1-sky.png",
@@ -4068,7 +4235,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-sky.png"
 },
 {
 "file": "bubbles/t13-r1-purple.png",
@@ -4092,7 +4260,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r1-purple.png"
 },
 {
 "file": "bubbles/t13-r2-orig.png",
@@ -4116,7 +4285,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t13-r2-orig.png"
 },
 {
 "file": "bubbles/t13-r2-white.png",
@@ -4140,7 +4310,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-white.png"
 },
 {
 "file": "bubbles/t13-r2-black.png",
@@ -4164,7 +4335,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-black.png"
 },
 {
 "file": "bubbles/t13-r2-pink.png",
@@ -4188,7 +4360,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-pink.png"
 },
 {
 "file": "bubbles/t13-r2-orange.png",
@@ -4212,7 +4385,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-orange.png"
 },
 {
 "file": "bubbles/t13-r2-yellow.png",
@@ -4236,7 +4410,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-yellow.png"
 },
 {
 "file": "bubbles/t13-r2-green.png",
@@ -4260,7 +4435,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-green.png"
 },
 {
 "file": "bubbles/t13-r2-sky.png",
@@ -4284,7 +4460,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-sky.png"
 },
 {
 "file": "bubbles/t13-r2-purple.png",
@@ -4308,7 +4485,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-r2-purple.png"
 },
 {
 "file": "bubbles/t13-s1-orig.png",
@@ -4332,7 +4510,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t13-s1-orig.png"
 },
 {
 "file": "bubbles/t13-s1-white.png",
@@ -4356,7 +4535,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-white.png"
 },
 {
 "file": "bubbles/t13-s1-black.png",
@@ -4380,7 +4560,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-black.png"
 },
 {
 "file": "bubbles/t13-s1-pink.png",
@@ -4404,7 +4585,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-pink.png"
 },
 {
 "file": "bubbles/t13-s1-orange.png",
@@ -4428,7 +4610,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-orange.png"
 },
 {
 "file": "bubbles/t13-s1-yellow.png",
@@ -4452,7 +4635,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-yellow.png"
 },
 {
 "file": "bubbles/t13-s1-green.png",
@@ -4476,7 +4660,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-green.png"
 },
 {
 "file": "bubbles/t13-s1-sky.png",
@@ -4500,7 +4685,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-sky.png"
 },
 {
 "file": "bubbles/t13-s1-purple.png",
@@ -4524,7 +4710,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s1-purple.png"
 },
 {
 "file": "bubbles/t13-s2-orig.png",
@@ -4548,7 +4735,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t13-s2-orig.png"
 },
 {
 "file": "bubbles/t13-s2-white.png",
@@ -4572,7 +4760,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-white.png"
 },
 {
 "file": "bubbles/t13-s2-black.png",
@@ -4596,7 +4785,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-black.png"
 },
 {
 "file": "bubbles/t13-s2-pink.png",
@@ -4620,7 +4810,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-pink.png"
 },
 {
 "file": "bubbles/t13-s2-orange.png",
@@ -4644,7 +4835,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-orange.png"
 },
 {
 "file": "bubbles/t13-s2-yellow.png",
@@ -4668,7 +4860,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-yellow.png"
 },
 {
 "file": "bubbles/t13-s2-green.png",
@@ -4692,7 +4885,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-green.png"
 },
 {
 "file": "bubbles/t13-s2-sky.png",
@@ -4716,7 +4910,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-sky.png"
 },
 {
 "file": "bubbles/t13-s2-purple.png",
@@ -4740,7 +4935,8 @@
 "shape": "캐릭터 옆 말풍선",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t13-s2-purple.png"
 },
 {
 "file": "bubbles/t14-r1-orig.png",
@@ -4764,7 +4960,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t14-r1-orig.png"
 },
 {
 "file": "bubbles/t14-r1-white.png",
@@ -4788,7 +4985,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-white.png"
 },
 {
 "file": "bubbles/t14-r1-black.png",
@@ -4812,7 +5010,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-black.png"
 },
 {
 "file": "bubbles/t14-r1-pink.png",
@@ -4836,7 +5035,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-pink.png"
 },
 {
 "file": "bubbles/t14-r1-orange.png",
@@ -4860,7 +5060,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-orange.png"
 },
 {
 "file": "bubbles/t14-r1-yellow.png",
@@ -4884,7 +5085,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-yellow.png"
 },
 {
 "file": "bubbles/t14-r1-green.png",
@@ -4908,7 +5110,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-green.png"
 },
 {
 "file": "bubbles/t14-r1-sky.png",
@@ -4932,7 +5135,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-sky.png"
 },
 {
 "file": "bubbles/t14-r1-purple.png",
@@ -4956,7 +5160,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r1-purple.png"
 },
 {
 "file": "bubbles/t14-r2-orig.png",
@@ -4980,7 +5185,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t14-r2-orig.png"
 },
 {
 "file": "bubbles/t14-r2-white.png",
@@ -5004,7 +5210,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-white.png"
 },
 {
 "file": "bubbles/t14-r2-black.png",
@@ -5028,7 +5235,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-black.png"
 },
 {
 "file": "bubbles/t14-r2-pink.png",
@@ -5052,7 +5260,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-pink.png"
 },
 {
 "file": "bubbles/t14-r2-orange.png",
@@ -5076,7 +5285,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-orange.png"
 },
 {
 "file": "bubbles/t14-r2-yellow.png",
@@ -5100,7 +5310,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-yellow.png"
 },
 {
 "file": "bubbles/t14-r2-green.png",
@@ -5124,7 +5335,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-green.png"
 },
 {
 "file": "bubbles/t14-r2-sky.png",
@@ -5148,7 +5360,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-sky.png"
 },
 {
 "file": "bubbles/t14-r2-purple.png",
@@ -5172,7 +5385,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-r2-purple.png"
 },
 {
 "file": "bubbles/t14-s1-orig.png",
@@ -5196,7 +5410,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t14-s1-orig.png"
 },
 {
 "file": "bubbles/t14-s1-white.png",
@@ -5220,7 +5435,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-white.png"
 },
 {
 "file": "bubbles/t14-s1-black.png",
@@ -5244,7 +5460,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-black.png"
 },
 {
 "file": "bubbles/t14-s1-pink.png",
@@ -5268,7 +5485,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-pink.png"
 },
 {
 "file": "bubbles/t14-s1-orange.png",
@@ -5292,7 +5510,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-orange.png"
 },
 {
 "file": "bubbles/t14-s1-yellow.png",
@@ -5316,7 +5535,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-yellow.png"
 },
 {
 "file": "bubbles/t14-s1-green.png",
@@ -5340,7 +5560,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-green.png"
 },
 {
 "file": "bubbles/t14-s1-sky.png",
@@ -5364,7 +5585,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-sky.png"
 },
 {
 "file": "bubbles/t14-s1-purple.png",
@@ -5388,7 +5610,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s1-purple.png"
 },
 {
 "file": "bubbles/t14-s2-orig.png",
@@ -5412,7 +5635,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t14-s2-orig.png"
 },
 {
 "file": "bubbles/t14-s2-white.png",
@@ -5436,7 +5660,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-white.png"
 },
 {
 "file": "bubbles/t14-s2-black.png",
@@ -5460,7 +5685,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-black.png"
 },
 {
 "file": "bubbles/t14-s2-pink.png",
@@ -5484,7 +5710,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-pink.png"
 },
 {
 "file": "bubbles/t14-s2-orange.png",
@@ -5508,7 +5735,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-orange.png"
 },
 {
 "file": "bubbles/t14-s2-yellow.png",
@@ -5532,7 +5760,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-yellow.png"
 },
 {
 "file": "bubbles/t14-s2-green.png",
@@ -5556,7 +5785,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-green.png"
 },
 {
 "file": "bubbles/t14-s2-sky.png",
@@ -5580,7 +5810,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-sky.png"
 },
 {
 "file": "bubbles/t14-s2-purple.png",
@@ -5604,7 +5835,8 @@
 "shape": "팻말 든 캐릭터",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t14-s2-purple.png"
 },
 {
 "file": "bubbles/t09-s1-orig.png",
@@ -5628,7 +5860,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t09-s1-orig.png"
 },
 {
 "file": "bubbles/t09-s2-orig.png",
@@ -5652,7 +5885,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t09-s2-orig.png"
 },
 {
 "file": "bubbles/t09-r1-orig.png",
@@ -5676,7 +5910,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t09-r1-orig.png"
 },
 {
 "file": "bubbles/t09-r2-orig.png",
@@ -5700,7 +5935,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t09-r2-orig.png"
 },
 {
 "file": "bubbles/t09-s1-sky.png",
@@ -5724,7 +5960,8 @@
 "shape": "자격증 카드",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s1-sky.png"
 },
 {
 "file": "bubbles/t09-s2-sky.png",
@@ -5748,7 +5985,8 @@
 "shape": "자격증 카드",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s2-sky.png"
 },
 {
 "file": "bubbles/t09-r1-sky.png",
@@ -5772,7 +6010,8 @@
 "shape": "자격증 카드",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r1-sky.png"
 },
 {
 "file": "bubbles/t09-r2-sky.png",
@@ -5796,7 +6035,8 @@
 "shape": "자격증 카드",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r2-sky.png"
 },
 {
 "w": 224,
@@ -5821,7 +6061,8 @@
 "sel": "bubbles/t07-s1-orig-sel.png",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t07-s1-orig.png"
 },
 {
 "w": 224,
@@ -5846,7 +6087,8 @@
 "sel": "bubbles/t07-s1-white-sel.png",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-white.png"
 },
 {
 "w": 224,
@@ -5871,7 +6113,8 @@
 "sel": "bubbles/t07-s1-black-sel.png",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-black.png"
 },
 {
 "w": 224,
@@ -5896,7 +6139,8 @@
 "sel": "bubbles/t07-s1-pink-sel.png",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-pink.png"
 },
 {
 "w": 224,
@@ -5921,7 +6165,8 @@
 "sel": "bubbles/t07-s1-orange-sel.png",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-orange.png"
 },
 {
 "w": 224,
@@ -5946,7 +6191,8 @@
 "sel": "bubbles/t07-s1-yellow-sel.png",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-yellow.png"
 },
 {
 "w": 224,
@@ -5971,7 +6217,8 @@
 "sel": "bubbles/t07-s1-green-sel.png",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-green.png"
 },
 {
 "w": 224,
@@ -5996,7 +6243,8 @@
 "sel": "bubbles/t07-s1-sky-sel.png",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-sky.png"
 },
 {
 "w": 224,
@@ -6021,7 +6269,8 @@
 "sel": "bubbles/t07-s1-purple-sel.png",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s1-purple.png"
 },
 {
 "w": 224,
@@ -6046,7 +6295,8 @@
 "sel": "bubbles/t07-s2-orig-sel.png",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t07-s2-orig.png"
 },
 {
 "w": 224,
@@ -6071,7 +6321,8 @@
 "sel": "bubbles/t07-s2-white-sel.png",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-white.png"
 },
 {
 "w": 224,
@@ -6096,7 +6347,8 @@
 "sel": "bubbles/t07-s2-black-sel.png",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-black.png"
 },
 {
 "w": 224,
@@ -6121,7 +6373,8 @@
 "sel": "bubbles/t07-s2-pink-sel.png",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-pink.png"
 },
 {
 "w": 224,
@@ -6146,7 +6399,8 @@
 "sel": "bubbles/t07-s2-orange-sel.png",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-orange.png"
 },
 {
 "w": 224,
@@ -6171,7 +6425,8 @@
 "sel": "bubbles/t07-s2-yellow-sel.png",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-yellow.png"
 },
 {
 "w": 224,
@@ -6196,7 +6451,8 @@
 "sel": "bubbles/t07-s2-green-sel.png",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-green.png"
 },
 {
 "w": 224,
@@ -6221,7 +6477,8 @@
 "sel": "bubbles/t07-s2-sky-sel.png",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-sky.png"
 },
 {
 "w": 224,
@@ -6246,7 +6503,8 @@
 "sel": "bubbles/t07-s2-purple-sel.png",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-s2-purple.png"
 },
 {
 "w": 224,
@@ -6271,7 +6529,8 @@
 "sel": "bubbles/t07-r1-orig-sel.png",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t07-r1-orig.png"
 },
 {
 "w": 224,
@@ -6296,7 +6555,8 @@
 "sel": "bubbles/t07-r1-white-sel.png",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-white.png"
 },
 {
 "w": 224,
@@ -6321,7 +6581,8 @@
 "sel": "bubbles/t07-r1-black-sel.png",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-black.png"
 },
 {
 "w": 224,
@@ -6346,7 +6607,8 @@
 "sel": "bubbles/t07-r1-pink-sel.png",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-pink.png"
 },
 {
 "w": 224,
@@ -6371,7 +6633,8 @@
 "sel": "bubbles/t07-r1-orange-sel.png",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-orange.png"
 },
 {
 "w": 224,
@@ -6396,7 +6659,8 @@
 "sel": "bubbles/t07-r1-yellow-sel.png",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-yellow.png"
 },
 {
 "w": 224,
@@ -6421,7 +6685,8 @@
 "sel": "bubbles/t07-r1-green-sel.png",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-green.png"
 },
 {
 "w": 224,
@@ -6446,7 +6711,8 @@
 "sel": "bubbles/t07-r1-sky-sel.png",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-sky.png"
 },
 {
 "w": 224,
@@ -6471,7 +6737,8 @@
 "sel": "bubbles/t07-r1-purple-sel.png",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r1-purple.png"
 },
 {
 "w": 224,
@@ -6496,7 +6763,8 @@
 "sel": "bubbles/t07-r2-orig-sel.png",
 "color": "white",
 "colorName": "원래 색",
-"original": true
+"original": true,
+"thumb": "bubbles/th/t07-r2-orig.png"
 },
 {
 "w": 224,
@@ -6521,7 +6789,8 @@
 "sel": "bubbles/t07-r2-white-sel.png",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-white.png"
 },
 {
 "w": 224,
@@ -6546,7 +6815,8 @@
 "sel": "bubbles/t07-r2-black-sel.png",
 "color": "black",
 "colorName": "검정",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-black.png"
 },
 {
 "w": 224,
@@ -6571,7 +6841,8 @@
 "sel": "bubbles/t07-r2-pink-sel.png",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-pink.png"
 },
 {
 "w": 224,
@@ -6596,7 +6867,8 @@
 "sel": "bubbles/t07-r2-orange-sel.png",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-orange.png"
 },
 {
 "w": 224,
@@ -6621,7 +6893,8 @@
 "sel": "bubbles/t07-r2-yellow-sel.png",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-yellow.png"
 },
 {
 "w": 224,
@@ -6646,7 +6919,8 @@
 "sel": "bubbles/t07-r2-green-sel.png",
 "color": "green",
 "colorName": "연두",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-green.png"
 },
 {
 "w": 224,
@@ -6671,7 +6945,8 @@
 "sel": "bubbles/t07-r2-sky-sel.png",
 "color": "sky",
 "colorName": "하늘",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-sky.png"
 },
 {
 "w": 224,
@@ -6696,7 +6971,8 @@
 "sel": "bubbles/t07-r2-purple-sel.png",
 "color": "purple",
 "colorName": "보라",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t07-r2-purple.png"
 },
 {
 "file": "bubbles/t09-s1-white.png",
@@ -6720,7 +6996,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s1-white.png"
 },
 {
 "file": "bubbles/t09-s2-white.png",
@@ -6744,7 +7021,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s2-white.png"
 },
 {
 "file": "bubbles/t09-r1-white.png",
@@ -6768,7 +7046,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r1-white.png"
 },
 {
 "file": "bubbles/t09-r2-white.png",
@@ -6792,7 +7071,8 @@
 "shape": "자격증 카드",
 "color": "white",
 "colorName": "하양",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r2-white.png"
 },
 {
 "file": "bubbles/t09-s1-yellow.png",
@@ -6816,7 +7096,8 @@
 "shape": "자격증 카드",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s1-yellow.png"
 },
 {
 "file": "bubbles/t09-s2-yellow.png",
@@ -6840,7 +7121,8 @@
 "shape": "자격증 카드",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s2-yellow.png"
 },
 {
 "file": "bubbles/t09-r1-yellow.png",
@@ -6864,7 +7146,8 @@
 "shape": "자격증 카드",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r1-yellow.png"
 },
 {
 "file": "bubbles/t09-r2-yellow.png",
@@ -6888,7 +7171,8 @@
 "shape": "자격증 카드",
 "color": "yellow",
 "colorName": "노랑",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r2-yellow.png"
 },
 {
 "file": "bubbles/t09-s1-orange.png",
@@ -6912,7 +7196,8 @@
 "shape": "자격증 카드",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s1-orange.png"
 },
 {
 "file": "bubbles/t09-s2-orange.png",
@@ -6936,7 +7221,8 @@
 "shape": "자격증 카드",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s2-orange.png"
 },
 {
 "file": "bubbles/t09-r1-orange.png",
@@ -6960,7 +7246,8 @@
 "shape": "자격증 카드",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r1-orange.png"
 },
 {
 "file": "bubbles/t09-r2-orange.png",
@@ -6984,7 +7271,8 @@
 "shape": "자격증 카드",
 "color": "orange",
 "colorName": "주황",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r2-orange.png"
 },
 {
 "file": "bubbles/t09-s1-pink.png",
@@ -7008,7 +7296,8 @@
 "shape": "자격증 카드",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s1-pink.png"
 },
 {
 "file": "bubbles/t09-s2-pink.png",
@@ -7032,7 +7321,8 @@
 "shape": "자격증 카드",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s2-pink.png"
 },
 {
 "file": "bubbles/t09-r1-pink.png",
@@ -7056,7 +7346,8 @@
 "shape": "자격증 카드",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r1-pink.png"
 },
 {
 "file": "bubbles/t09-r2-pink.png",
@@ -7080,7 +7371,8 @@
 "shape": "자격증 카드",
 "color": "pink",
 "colorName": "핑크",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r2-pink.png"
 },
 {
 "file": "bubbles/t09-s1-gray.png",
@@ -7104,7 +7396,8 @@
 "shape": "자격증 카드",
 "color": "gray",
 "colorName": "회색",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s1-gray.png"
 },
 {
 "file": "bubbles/t09-s2-gray.png",
@@ -7128,7 +7421,8 @@
 "shape": "자격증 카드",
 "color": "gray",
 "colorName": "회색",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-s2-gray.png"
 },
 {
 "file": "bubbles/t09-r1-gray.png",
@@ -7152,7 +7446,8 @@
 "shape": "자격증 카드",
 "color": "gray",
 "colorName": "회색",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r1-gray.png"
 },
 {
 "file": "bubbles/t09-r2-gray.png",
@@ -7176,7 +7471,8 @@
 "shape": "자격증 카드",
 "color": "gray",
 "colorName": "회색",
-"original": false
+"original": false,
+"thumb": "bubbles/th/t09-r2-gray.png"
 }
 ]
 }

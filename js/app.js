@@ -844,7 +844,7 @@ function pickRender() {
   const mine = S.tpl.id;
   const keys = [...rows.keys()].sort((x, y) => (rows.get(y).some(({ b }) => b.tid === mine) ? 1 : 0) - (rows.get(x).some(({ b }) => b.tid === mine) ? 1 : 0));
   $('#pickGrid').innerHTML = keys.map((k) => `<div class="pick-row"><p class="pick-name">${esc(k)}</p><div class="pick-line">${rows.get(k).sort((x, y) => rank(x) - rank(y)).map(({ b, i }) =>
-    `<button type="button" class="pick" data-i="${i}" title="${esc(k)} · ${esc(b.colorName)}"><span class="im"><img src="${b.file}" alt="" loading="lazy"></span><span class="sub">${esc(b.original ? (b.shape.match(VAR)?.[1] || '원래 색') : b.colorName)}</span></button>`).join('')}</div></div>`).join('')
+    `<button type="button" class="pick" data-i="${i}" title="${esc(k)} · ${esc(b.colorName)}"><span class="im"><img src="${b.thumb || b.file}" alt="" loading="lazy"></span><span class="sub">${esc(b.original ? (b.shape.match(VAR)?.[1] || '원래 색') : b.colorName)}</span></button>`).join('')}</div></div>`).join('')
     || '<p class="muted">이 색의 말풍선이 아직 없어요.</p>';
 }
 $('#pickChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickColor = b.dataset.c; pickRender(); });
@@ -1380,8 +1380,8 @@ const BG_COLORS = [['orig', '원래대로', ''], ['#ffffff', '하양', '#ffffff'
 function renderColorChoices() {
   const avail = new Set(LIB.bubbles.filter((b) => b.tid === S.tpl.id && !b.original).map((b) => b.color));
   const send1 = bubbleSlots().find((x) => /Send01$/.test(x.stem)) || bubbleSlots()[0];
-  const opts = [{ id: 'orig', name: '원래 색', file: libItem(send1, 'orig')?.file }, ...LIB.colors.filter((c) => avail.has(c.id))
-    .map((c) => ({ ...c, file: LIB.bubbles.find((b) => b.tid === S.tpl.id && !b.original && b.color === c.id && b.group === '1' && b.side === 'Send')?.file }))];
+  const opts = [{ id: 'orig', name: '원래 색', file: libItem(send1, 'orig')?.thumb || libItem(send1, 'orig')?.file }, ...LIB.colors.filter((c) => avail.has(c.id))
+    .map((c) => ({ ...c, file: LIB.bubbles.find((b) => b.tid === S.tpl.id && !b.original && b.color === c.id && b.group === '1' && b.side === 'Send')?.thumb }))];
   $('#wzBubbleColors').innerHTML = opts.map((o) => `<button type="button" data-c="${o.id}" class="${W.color === o.id ? 'on' : ''}">
     <span class="im">${o.file ? `<img src="${o.file}" alt="">` : ''}</span><span>${esc(o.name)}</span></button>`).join('')
     || '<p class="muted small">이 모양은 색을 바꿀 수 없어요.</p>';
