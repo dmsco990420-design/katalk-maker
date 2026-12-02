@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021554';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021555';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021554';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021554';
-import { bakeApk } from './apk.js?v=202612021554';
+} from './theme.js?v=202612021555';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021555';
+import { bakeApk } from './apk.js?v=202612021555';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -665,7 +665,7 @@ function bdCanvasSize() {
   const cv = $('#bdCanvas');
   const dpr = window.devicePixelRatio || 1;
   const maxW = Math.min(520, window.innerWidth - 120), maxH = 380;
-  const view = Math.min(maxW / BD.w, maxH / BD.h, 4);
+  const view = Math.min(maxW / BD.w, maxH / BD.h, 2.5);
   cv.style.width = `${BD.w * view}px`; cv.style.height = `${BD.h * view}px`;
   cv.width = Math.round(BD.w * view * dpr); cv.height = Math.round(BD.h * view * dpr);
   BD.D = view * dpr;
@@ -679,6 +679,7 @@ function bdComposite(withMarks = false) {
 
 function drawLayers(g, D, editor) {
   g.setTransform(D, 0, 0, D, 0, 0);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.clearRect(0, 0, BD.w, BD.h);
   if (editor && $('#bdShowGuide').checked && BD.guideImg && BD.w === BD.gw && BD.h === BD.gh) g.drawImage(BD.guideImg, 0, 0, BD.w, BD.h);
   for (const l of BD.layers) {
