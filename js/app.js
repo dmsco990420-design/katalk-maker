@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021609';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021620';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021609';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021609';
-import { bakeApk } from './apk.js?v=202612021609';
+} from './theme.js?v=202612021620';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021620';
+import { bakeApk } from './apk.js?v=202612021620';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -459,14 +459,15 @@ function renderPreview() {
   const sendBg = color([['InputBarStyle-Chat', '-ios-send-normal-background-color']], '#fee500');
   const sendFg = color([['InputBarStyle-Chat', '-ios-send-normal-foreground-color']], '#191919');
   const inBtn = color([['InputBarStyle-Chat', '-ios-button-normal-foreground-color']], '#555555');
-  const time = () => `<div class="meta" style="color:${meta}">10:31</div>`;
+  const time = (_, t = '10:21') => `<div class="meta" style="color:${meta}">${t}</div>`;
+  const nt = '<div class="meta"></div>';
   const cover = `
     <div class="pv pv-cover" style="background-color:${chatBg};${chatImg ? `background-image:url('${chatImg}')` : ''}">
       <div class="pv-title"><small>(iOS/AND) 아이폰/갤럭시 카톡테마</small><b>${esc(name)}</b><b>카카오톡 테마</b></div>
       <div class="pv-chathead" style="color:${headText}">
         <div class="pv-ch-top">
           <span class="pv-ch-pill">‹ 355</span>
-          <span class="pv-ch-name"><b>BITNALHEE</b><small><i></i>보통 · 안해 응답</small></span>
+          <span class="pv-ch-name"><b>BITNALHEE</b><small><i></i>보통 – 안에 응답 · 응답률 -% ⌄</small></span>
           <span class="pv-ch-pill">⌕ ☰</span>
         </div>
         <div class="pv-ch-notice">서비스 품질 관리를 위한 <u>대화내역 보관안내</u></div>
@@ -480,8 +481,8 @@ function renderPreview() {
         <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
         <div class="pv-more">
           <div class="gap"></div>
-          <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '오늘 점심 뭐 먹을까?', sendText)}</div>
-          <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '나는 떡볶이 먹고 싶어', sendText)}</div>
+          <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기 종료', sendText)}</div>
+          <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy Theme Preview End', sendText)}</div>
         </div>
       </div>
       <div class="pv-input" style="background:${inBg}">
@@ -535,18 +536,20 @@ function renderPreview() {
   // ---- 4단계 만들기 미리보기: 휴대폰 모양 세 화면 ----
   const ph = (inner, style, cls = '') => `<div class="ph ${cls}"><div class="ph-screen" style="${style}">${inner}<div class="ph-island"></div></div></div>`;
   const bgOf = (c, img) => `background-color:${c};${img ? `background-image:url('${img}')` : ''}`;
+  const who = `<div class="ph-who"><span class="ph-av">Ch</span><span style="color:${meta}">BITNALHEE</span></div>`;
   const rows = `
-    <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
+    <div class="row me">${nt}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
     <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>
     <div class="gap"></div>
-    <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${time(false)}</div>
-    <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
+    ${who}
+    <div class="row ph-in">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${nt}</div>
+    <div class="row ph-in">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
     <div class="gap"></div>
-    <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '오늘 점심 뭐 먹을까?', sendText)}</div>
-    <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '나는 떡볶이 먹고 싶어', sendText)}</div>`;
+    <div class="row me">${nt}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기 종료', sendText)}</div>
+    <div class="row me">${time(true, '10:22')}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy Theme Preview End', sendText)}</div>`;
   const chatView = ph(`
     <div class="pv-chathead" style="color:${headText}">
-      <div class="pv-ch-top"><span class="pv-ch-pill">‹ 355</span><span class="pv-ch-name"><b>BITNALHEE</b><small><i></i>보통 · 안해 응답</small></span><span class="pv-ch-pill">⌕ ☰</span></div>
+      <div class="pv-ch-top"><span class="pv-ch-pill">‹ 355</span><span class="pv-ch-name"><b>BITNALHEE</b><small><i></i>보통 – 안에 응답 · 응답률 -% ⌄</small></span><span class="pv-ch-pill">⌕ ☰</span></div>
       <div class="pv-ch-notice">서비스 품질 관리를 위한 <u>대화내역 보관안내</u></div>
       <div class="pv-ch-date">2026년 11월 10일 화요일 ›</div>
     </div>
@@ -598,6 +601,7 @@ function renderPreview() {
 // 그림 크기 그대로(픽셀)인 판 위에 그림 여러 장을 올려 하나로 합친다.
 // 회색 가이드(원래 말풍선 모양), 글자 자리, 늘어나는 곳은 편집할 때만 보이고 결과에는 들어가지 않는다.
 const BD = { slot: null, w: 0, h: 0, layers: [], sel: -1, st: null, ins: null, guideImg: null, D: 1 };
+window.__bd = { get BD() { return BD; }, get S() { return S; } };
 let layerSeq = 0;
 
 function shapeCanvas(w, h, ins, fill, line) {
@@ -642,9 +646,26 @@ async function libGuides(item) {
   const urls = item.ex ? [item.ex] : [item.char, item.front].filter(Boolean);
   const out = [];
   for (const u of urls) out.push(await createImageBitmap(await (await fetch(u)).blob()));
+  // 원래 그림이 반투명한 말풍선(윤슬 등)은 예시를 더 진하게
+  out.alpha = item.exAlpha || 0.35;
   return out;
 }
 
+// 글자 자리·늘어나는 곳: 원래 자리(흐리게, 고정)와 내가 옮긴 자리(진하게, 실제 적용)
+function marksFresh(saved) {
+  BD.ref = saved?.ref ? { st: { ...saved.ref.st }, ins: [...saved.ref.ins] } : null;
+  BD.dSt = saved?.dSt ? { ...saved.dSt } : { x: 0, y: 0 };
+  BD.dIns = saved?.dIns ? [...saved.dIns] : [0, 0, 0, 0];
+}
+function marksDelta() {
+  if (!BD.ref) return;
+  BD.dSt = { x: BD.st.x - BD.ref.st.x, y: BD.st.y - BD.ref.st.y };
+  BD.dIns = BD.ins.map((v, i) => v - BD.ref.ins[i]);
+}
+function marksInputs() {
+  $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
+  document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
+}
 // 말풍선 그림을 판 위에서 옮기거나 키우면 글자 자리·늘어나는 곳도 같이 따라가게
 function bubbleMeta(item, iw, ih, k) {
   return { st0: { x: item.st[0] * k, y: item.st[1] * k }, ins0: item.ins.map((v) => v * k), iw, ih };
@@ -657,12 +678,15 @@ function syncBubble() {
   l.metaKey = key;
   const k = S.tpl.scale || 3, m = l.meta;
   const fx = (px) => (l.flip ? m.iw - px : px);
-  BD.st = { x: +((l.x + fx(m.st0.x) * l.s) / k).toFixed(2), y: +((l.y + m.st0.y * l.s) / k).toFixed(2) };
+  const st = { x: +((l.x + fx(m.st0.x) * l.s) / k).toFixed(2), y: +((l.y + m.st0.y * l.s) / k).toFixed(2) };
   const [t, lf, b, r] = m.ins0;
   const L = l.flip ? r : lf, R = l.flip ? lf : r;
-  BD.ins = [(l.y + t * l.s) / k, (l.x + L * l.s) / k, (BD.h - (l.y + (m.ih - b) * l.s)) / k, (BD.w - (l.x + (m.iw - R) * l.s)) / k].map((v) => +Math.max(0, v).toFixed(2));
-  $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
-  document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
+  const ins = [(l.y + t * l.s) / k, (l.x + L * l.s) / k, (BD.h - (l.y + (m.ih - b) * l.s)) / k, (BD.w - (l.x + (m.iw - R) * l.s)) / k].map((v) => +Math.max(0, v).toFixed(2));
+  BD.ref = { st, ins };
+  if (!BD.dSt) marksFresh();
+  BD.st = { x: +(st.x + BD.dSt.x).toFixed(2), y: +(st.y + BD.dSt.y).toFixed(2) };
+  BD.ins = ins.map((v, i) => +Math.max(0, v + BD.dIns[i]).toFixed(2));
+  marksInputs();
 }
 
 async function newBodyLayer(png) {
@@ -720,6 +744,7 @@ async function composerCore(slot) {
   BD.st = stretchOf(imgExtra(info.imgDecl)) || { x: w / k / 2, y: h / k / 2 };
   BD.ins = (info.insDecl && insetsOf(val(info.insDecl))) || [9, 12, 9, 12];
   const saved = S.compose.get(slot.stem);
+  marksFresh(saved);
   if (saved) {
     BD.layers = saved.layers.map((l) => ({ ...l }));
   } else {
@@ -777,7 +802,7 @@ function drawLayers(g, D, editor) {
   }
   // 예시 캐릭터 자리: 편집할 때만, 흐리게 (결과 파일에는 안 들어감)
   if (editor && $('#bdShowChar').checked && BD.charGuides?.length) {
-    g.save(); g.globalAlpha = 0.35;
+    g.save(); g.globalAlpha = BD.charGuides.alpha || 0.35;
     for (const c of BD.charGuides) g.drawImage(c, 0, 0, BD.w, BD.h);
     g.restore();
   }
@@ -785,19 +810,41 @@ function drawLayers(g, D, editor) {
   const k = S.tpl.scale || 3;
   const px = 1 / D;
   if ($('#bdShowMarks').checked) {
+    if (!BD.ref) { BD.ref = { st: { ...BD.st }, ins: [...BD.ins] }; marksDelta(); }
+    const marks = (st, ins, blue, red, lw) => {
+      const [t, l, b, r] = ins;
+      g.setLineDash([4 * px, 3 * px]); g.lineWidth = lw * px; g.strokeStyle = blue;
+      g.strokeRect(l * k, t * k, BD.w - (l + r) * k, BD.h - (t + b) * k);
+      g.setLineDash([]); g.strokeStyle = red;
+      g.beginPath();
+      g.moveTo(st.x * k, 0); g.lineTo(st.x * k, BD.h);
+      g.moveTo(0, st.y * k); g.lineTo(BD.w, st.y * k);
+      g.stroke();
+    };
+    // 원래 자리: 흐리게 고정
+    g.save(); g.globalAlpha = 0.3; marks(BD.ref.st, BD.ref.ins, '#3b82c4', '#e0565b', 1.5); g.restore();
+    // 내가 정하는 자리: 진하게, 끌어서 옮길 수 있음
+    marks(BD.st, BD.ins, '#1d5fa3', '#c62f36', 2.2);
     const [t, l, b, r] = BD.ins;
-    g.setLineDash([4 * px, 3 * px]); g.lineWidth = 1.5 * px; g.strokeStyle = '#3b82c4';
-    g.strokeRect(l * k, t * k, BD.w - (l + r) * k, BD.h - (t + b) * k);
-    g.setLineDash([]); g.strokeStyle = '#e0565b'; g.lineWidth = 1.5 * px;
-    g.beginPath();
-    g.moveTo(BD.st.x * k, 0); g.lineTo(BD.st.x * k, BD.h);
-    g.moveTo(0, BD.st.y * k); g.lineTo(BD.w, BD.st.y * k);
-    g.stroke();
+    const x0 = l * k, y0 = t * k, x1 = BD.w - r * k, y1 = BD.h - b * k, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    g.fillStyle = '#fff'; g.lineWidth = 1.5 * px; g.strokeStyle = '#1d5fa3';
+    for (const [x, y] of [[mx, y0], [mx, y1], [x0, my], [x1, my]]) { g.fillRect(x - 4 * px, y - 4 * px, 8 * px, 8 * px); g.strokeRect(x - 4 * px, y - 4 * px, 8 * px, 8 * px); }
+    g.strokeStyle = '#c62f36'; g.beginPath(); g.arc(BD.st.x * k, BD.st.y * k, 5 * px, 0, Math.PI * 2); g.fill(); g.stroke();
   }
   const s = BD.layers[BD.sel];
-  if (s) {
+  if (BD.crop) {
+    const c = BD.crop;
+    g.save(); g.fillStyle = 'rgba(0,0,0,.45)';
+    g.beginPath(); g.rect(0, 0, BD.w, BD.h); g.rect(c.x0, c.y0, c.x1 - c.x0, c.y1 - c.y0); g.fill('evenodd');
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5 * px; g.strokeRect(c.x0, c.y0, c.x1 - c.x0, c.y1 - c.y0);
+    g.fillStyle = '#fff'; g.strokeStyle = '#232321';
+    for (const [x, y] of cropPts(c)) { g.fillRect(x - 5 * px, y - 5 * px, 10 * px, 10 * px); g.strokeRect(x - 5 * px, y - 5 * px, 10 * px, 10 * px); }
+    g.restore();
+  } else if (s) {
     g.setLineDash([3 * px, 3 * px]); g.lineWidth = 1 * px; g.strokeStyle = '#232321';
     g.strokeRect(s.x, s.y, s.bw * s.s, s.bh * s.s); g.setLineDash([]);
+    g.fillStyle = '#fff'; g.lineWidth = 1.5 * px;
+    for (const [x, y] of cornerPts(s)) { g.beginPath(); g.arc(x, y, 6 * px, 0, Math.PI * 2); g.fill(); g.stroke(); }
   }
 }
 
@@ -812,10 +859,13 @@ function bdDraw() {
     bdWarn();
     const l = BD.layers[BD.sel];
     $('#bdLayerCtl').hidden = !l;
+    $('#bdCropBar').hidden = !BD.crop; $('#bdEraseBar').hidden = !BD.erase;
     if (l) {
       $('#bdScale').value = Math.round(l.s * 100);
       $('#bdScaleVal').textContent = `${Math.round(l.s * 100)}%`;
       $('#bdShapeCtl').hidden = l.kind !== 'shape' && l.kind !== 'body';
+      $('#bdCutCtl').hidden = !cuttable(l) || !!BD.crop || !!BD.erase;
+      $('#bdRestore').hidden = !l.src0;
       if (l.kind === 'shape' || l.kind === 'body') { $('#bdFill').value = l.fill; $('#bdLine').value = l.line; }
     }
   });
@@ -907,6 +957,89 @@ if ($('#bdAddShape')) $('#bdAddShape').onclick = () => {
   BD.sel = 0; bdLayersUi(); bdDraw();
 };
 
+// ---- 사진 자르기 · 누끼 · 모서리로 크기 ----
+const cuttable = (l) => l && (l.kind === 'image' || (l.kind === 'lib' && l.own));
+const cornerPts = (l) => { const x1 = l.x + l.bw * l.s, y1 = l.y + l.bh * l.s; return [[l.x, l.y], [x1, l.y], [l.x, y1], [x1, y1]]; };
+const cropPts = (c) => { const mx = (c.x0 + c.x1) / 2, my = (c.y0 + c.y1) / 2; return [[c.x0, c.y0], [mx, c.y0], [c.x1, c.y0], [c.x0, my], [c.x1, my], [c.x0, c.y1], [mx, c.y1], [c.x1, c.y1]]; };
+function srcCanvas(l) {
+  const c = document.createElement('canvas'); c.width = l.bw; c.height = l.bh;
+  c.getContext('2d').drawImage(l.src, 0, 0); return c;
+}
+function keepOrig(l) { if (!l.src0) l.src0 = { src: l.src, bw: l.bw, bh: l.bh, x: l.x, y: l.y }; }
+// 판 위의 점 → 그림 안의 점(뒤집기 반영)
+function toLocal(l, p) {
+  let x = (p.x - l.x) / l.s; const y = (p.y - l.y) / l.s;
+  if (l.flip) x = l.bw - x;
+  return { x, y };
+}
+// 비슷한 색이 이어진 곳을 투명하게 (seeds: 시작점들)
+function floodClear(c, seeds, tol) {
+  const g = c.getContext('2d'), W2 = c.width, H2 = c.height;
+  const img = g.getImageData(0, 0, W2, H2), d = img.data;
+  const ref = [];
+  for (const [x, y] of seeds) { const i = (y * W2 + x) * 4; if (d[i + 3] > 20) ref.push([d[i], d[i + 1], d[i + 2]]); }
+  const near = (i) => {
+    if (d[i + 3] < 20) return 0;
+    let m = 1e9;
+    for (const [r, gg, b] of ref) { const v = Math.abs(d[i] - r) + Math.abs(d[i + 1] - gg) + Math.abs(d[i + 2] - b); if (v < m) m = v; }
+    return m;
+  };
+  const seen = new Uint8Array(W2 * H2), q = [];
+  for (const [x, y] of seeds) { const k2 = y * W2 + x; if (!seen[k2] && near(k2 * 4) < tol * 3) { seen[k2] = 1; q.push(k2); } }
+  const edge = [];
+  while (q.length) {
+    const k2 = q.pop(), x = k2 % W2, y = (k2 / W2) | 0;
+    d[k2 * 4 + 3] = 0;
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+      if (nx < 0 || ny < 0 || nx >= W2 || ny >= H2) continue;
+      const n = ny * W2 + nx; if (seen[n]) continue;
+      const v = near(n * 4);
+      if (v < tol * 3) { seen[n] = 1; q.push(n); } else if (v < tol * 4.5) { seen[n] = 1; edge.push([n, v]); }
+    }
+  }
+  // 경계는 살짝 투명하게 해서 계단이 덜 보이게
+  for (const [n, v] of edge) d[n * 4 + 3] = Math.round(d[n * 4 + 3] * Math.min(1, (v - tol * 3) / (tol * 1.5)));
+  g.putImageData(img, 0, 0);
+}
+function setSrc(l, c) { l.src = c; l.bw = c.width; l.bh = c.height; l.metaKey = null; bdLayersUi(); bdDraw(); }
+$('#bdCrop').onclick = () => {
+  const l = BD.layers[BD.sel]; if (!cuttable(l)) return;
+  BD.crop = { x0: l.x, y0: l.y, x1: l.x + l.bw * l.s, y1: l.y + l.bh * l.s };
+  bdDraw();
+};
+$('#bdCropNo').onclick = () => { BD.crop = null; bdDraw(); };
+$('#bdCropOk').onclick = async () => {
+  const l = BD.layers[BD.sel], c = BD.crop; BD.crop = null;
+  if (!l || !c) return bdDraw();
+  const a = toLocal(l, { x: c.x0, y: c.y0 }), b = toLocal(l, { x: c.x1, y: c.y1 });
+  const sx0 = Math.max(0, Math.floor(Math.min(a.x, b.x))), sx1 = Math.min(l.bw, Math.ceil(Math.max(a.x, b.x)));
+  const sy0 = Math.max(0, Math.floor(Math.min(a.y, b.y))), sy1 = Math.min(l.bh, Math.ceil(Math.max(a.y, b.y)));
+  if (sx1 - sx0 < 2 || sy1 - sy0 < 2) return bdDraw();
+  keepOrig(l);
+  const out = document.createElement('canvas'); out.width = sx1 - sx0; out.height = sy1 - sy0;
+  out.getContext('2d').drawImage(l.src, -sx0, -sy0);
+  l.x += (l.flip ? l.bw - sx1 : sx0) * l.s; l.y += sy0 * l.s;
+  setSrc(l, out);
+};
+$('#bdNukki').onclick = () => {
+  const l = BD.layers[BD.sel]; if (!cuttable(l)) return;
+  keepOrig(l);
+  const c = srcCanvas(l), W2 = c.width, H2 = c.height, seeds = [];
+  const step = Math.max(1, Math.round(Math.min(W2, H2) / 60));
+  for (let x = 0; x < W2; x += step) seeds.push([x, 0], [x, H2 - 1]);
+  for (let y = 0; y < H2; y += step) seeds.push([0, y], [W2 - 1, y]);
+  floodClear(c, seeds, +$('#bdTol').value);
+  setSrc(l, c);
+  toast('바깥 배경을 지웠어요. 안쪽에 남은 배경은 "눌러서 지우기"로 지워요.');
+};
+$('#bdErase').onclick = () => { const l = BD.layers[BD.sel]; if (!cuttable(l)) return; keepOrig(l); BD.erase = { undo: [] }; bdDraw(); };
+$('#bdEraseOk').onclick = () => { BD.erase = null; bdDraw(); };
+$('#bdUndo').onclick = () => { const l = BD.layers[BD.sel], u = BD.erase?.undo.pop(); if (l && u) setSrc(l, u); };
+$('#bdRestore').onclick = () => {
+  const l = BD.layers[BD.sel]; if (!l?.src0) return;
+  Object.assign(l, l.src0); l.src0 = null; BD.crop = null; BD.erase = null;
+  setSrc(l, l.src);
+};
 function scaleAbout(l, ns, cx, cy) {
   ns = Math.max(0.02, Math.min(8, ns));
   l.x = cx - (cx - l.x) * (ns / l.s); l.y = cy - (cy - l.y) * (ns / l.s); l.s = ns;
@@ -928,9 +1061,9 @@ const reshape = () => {
 };
 $('#bdFill').oninput = reshape; $('#bdLine').oninput = reshape;
 $('#bdShowGuide').onchange = bdDraw; $('#bdShowChar').onchange = bdDraw; $('#bdShowMarks').onchange = bdDraw;
-$('#bdStX').oninput = (e) => { BD.st.x = +e.target.value || 0; bdDraw(); };
-$('#bdStY').oninput = (e) => { BD.st.y = +e.target.value || 0; bdDraw(); };
-document.querySelectorAll('[data-bdins]').forEach((i) => (i.oninput = () => { BD.ins[+i.dataset.bdins] = +i.value || 0; bdDraw(); }));
+$('#bdStX').oninput = (e) => { BD.st.x = +e.target.value || 0; marksDelta(); bdDraw(); };
+$('#bdStY').oninput = (e) => { BD.st.y = +e.target.value || 0; marksDelta(); bdDraw(); };
+document.querySelectorAll('[data-bdins]').forEach((i) => (i.oninput = () => { BD.ins[+i.dataset.bdins] = +i.value || 0; marksDelta(); bdDraw(); }));
 
 // ---- 말풍선 고르기 ----
 let LIB = null;
@@ -980,6 +1113,7 @@ $('#pickGrid').addEventListener('click', async (e) => {
   BD.w = bm.width; BD.h = bm.height;
   BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
   BD.ins = [...item.ins];
+  marksFresh();
   const fresh = await libLayers(item);
   const keep = BD.layers.filter((l) => l.kind === 'image');
   BD.layers = [...fresh, ...keep];
@@ -1033,6 +1167,7 @@ $('#bdOwnBubble').onclick = () => {
     BD.st = { x: +(BD.w / k / 2).toFixed(1), y: +(BD.h / k / 2).toFixed(1) };
     const mx = +(BD.w / k * 0.15).toFixed(1), my = +(BD.h / k * 0.15).toFixed(1);
     BD.ins = [my, mx, my, mx];
+    marksFresh();
     const chars = BD.layers.filter((l) => l.kind === 'image');
     if (ow && oh) for (const l of chars) { l.x *= BD.w / ow; l.y *= BD.h / oh; }
     const layer = { id: ++layerSeq, kind: 'lib', own: true, name: `내 말풍선 · ${f.name}`, src: bm, bw: bm.width, bh: bm.height, x: 0, y: 0, s: 1, flip: false };
@@ -1057,9 +1192,70 @@ $('#bdPick').onclick = async () => {
 (() => {
   const cv = $('#bdCanvas');
   const pt = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * BD.w / r.width, y: (e.clientY - r.top) * BD.h / r.height }; };
-  let drag = null;
+  let drag = null, mdrag = null;
+  // 진한 글자 자리·늘어나는 곳 잡기 (선 가까이 누르면 그 선만 움직인다)
+  const markHit = (p) => {
+    if (!$('#bdShowMarks').checked || !BD.ins) return null;
+    const k = S.tpl.scale || 3, tol = 9 * BD.w / cv.getBoundingClientRect().width;
+    const [t, l, b, r] = BD.ins;
+    const x0 = l * k, y0 = t * k, x1 = BD.w - r * k, y1 = BD.h - b * k;
+    const sx = BD.st.x * k, sy = BD.st.y * k;
+    if (Math.abs(p.x - sx) < tol * 1.3 && Math.abs(p.y - sy) < tol * 1.3) return 'st';
+    const inY = p.y > y0 - tol && p.y < y1 + tol, inX = p.x > x0 - tol && p.x < x1 + tol;
+    if (inX && Math.abs(p.y - y0) < tol) return 'i0';
+    if (inX && Math.abs(p.y - y1) < tol) return 'i2';
+    if (inY && Math.abs(p.x - x0) < tol) return 'i1';
+    if (inY && Math.abs(p.x - x1) < tol) return 'i3';
+    if (Math.abs(p.x - sx) < tol) return 'sx';
+    if (Math.abs(p.y - sy) < tol) return 'sy';
+    return null;
+  };
+  const CUR = { st: 'move', sx: 'ew-resize', sy: 'ns-resize', i0: 'ns-resize', i2: 'ns-resize', i1: 'ew-resize', i3: 'ew-resize' };
+  cv.addEventListener('pointermove', (e) => {
+    if (drag || mdrag || cdrag || rdrag) return;
+    const p = pt(e);
+    if (BD.erase) { cv.style.cursor = 'crosshair'; return; }
+    if (BD.crop) { cv.style.cursor = 'move'; return; }
+    const sl = BD.layers[BD.sel];
+    if (sl) { const i = cornerPts(sl).findIndex(([x, y]) => Math.hypot(p.x - x, p.y - y) < tolPx() * 1.2); if (i >= 0) { cv.style.cursor = i === 0 || i === 3 ? 'nwse-resize' : 'nesw-resize'; return; } }
+    cv.style.cursor = CUR[markHit(p)] || '';
+  });
+  const tolPx = () => 10 * BD.w / cv.getBoundingClientRect().width;
+  let cdrag = null, rdrag = null;
   cv.onpointerdown = (e) => {
     const p = pt(e);
+    if (BD.crop) {
+      const c = BD.crop, t = tolPx(), names = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
+      const i = cropPts(c).findIndex(([x, y]) => Math.abs(p.x - x) < t && Math.abs(p.y - y) < t);
+      const inside = p.x > c.x0 && p.x < c.x1 && p.y > c.y0 && p.y < c.y1;
+      if (i < 0 && !inside) return;
+      cdrag = { h: i < 0 ? 'move' : names[i], p, c: { ...c } };
+      cv.setPointerCapture(e.pointerId); return;
+    }
+    if (BD.erase) {
+      const l = BD.layers[BD.sel]; if (!l) return;
+      const q = toLocal(l, p), x = Math.floor(q.x), y = Math.floor(q.y);
+      if (x < 0 || y < 0 || x >= l.bw || y >= l.bh) return;
+      const before = srcCanvas(l); BD.erase.undo.push(before);
+      const c = srcCanvas(l); floodClear(c, [[x, y]], +$('#bdTol').value); setSrc(l, c);
+      return;
+    }
+    const sl = BD.layers[BD.sel];
+    if (sl) {
+      const t = tolPx(), pts = cornerPts(sl);
+      const i = pts.findIndex(([x, y]) => Math.hypot(p.x - x, p.y - y) < t * 1.2);
+      if (i >= 0) {
+        const [ox, oy] = pts[3 - i];
+        rdrag = { l: sl, ox, oy, d0: Math.hypot(pts[i][0] - ox, pts[i][1] - oy), s0: sl.s, i };
+        cv.setPointerCapture(e.pointerId); return;
+      }
+    }
+    const mh = markHit(p);
+    if (mh) {
+      mdrag = { h: mh, p, st: { ...BD.st }, ins: [...BD.ins] };
+      cv.setPointerCapture(e.pointerId);
+      return;
+    }
     let hit = -1;
     for (let i = BD.layers.length - 1; i >= 0; i--) {
       const l = BD.layers[i];
@@ -1074,12 +1270,47 @@ $('#bdPick').onclick = async () => {
     bdDraw();
   };
   cv.onpointermove = (e) => {
+    if (cdrag) {
+      const p = pt(e), dx = p.x - cdrag.p.x, dy = p.y - cdrag.p.y, c0 = cdrag.c, c = { ...c0 }, h = cdrag.h;
+      if (h === 'move') { c.x0 += dx; c.x1 += dx; c.y0 += dy; c.y1 += dy; }
+      if (h.includes('w')) c.x0 = Math.min(c0.x0 + dx, c0.x1 - 4);
+      if (h.includes('e')) c.x1 = Math.max(c0.x1 + dx, c0.x0 + 4);
+      if (h.includes('n')) c.y0 = Math.min(c0.y0 + dy, c0.y1 - 4);
+      if (h.includes('s')) c.y1 = Math.max(c0.y1 + dy, c0.y0 + 4);
+      BD.crop = c; bdDraw(); return;
+    }
+    if (rdrag) {
+      const p = pt(e), r = rdrag, l = r.l;
+      const d = Math.hypot(p.x - r.ox, p.y - r.oy);
+      const ns = Math.max(0.02, Math.min(8, r.s0 * d / Math.max(1, r.d0)));
+      // 반대쪽 모서리는 그대로 두고 키우고 줄인다
+      const w = l.bw * ns, h2 = l.bh * ns;
+      l.s = ns; l.x = r.i % 2 ? r.ox : r.ox - w; l.y = r.i > 1 ? r.oy : r.oy - h2;
+      bdDraw(); return;
+    }
+    if (mdrag) {
+      const k = S.tpl.scale || 3, p = pt(e), h = mdrag.h;
+      const dx = (p.x - mdrag.p.x) / k, dy = (p.y - mdrag.p.y) / k, W3 = BD.w / k, H3 = BD.h / k;
+      const r2 = (v) => +v.toFixed(1);
+      if (h === 'st' || h === 'sx') BD.st.x = r2(Math.min(W3 - 1, Math.max(1, mdrag.st.x + dx)));
+      if (h === 'st' || h === 'sy') BD.st.y = r2(Math.min(H3 - 1, Math.max(1, mdrag.st.y + dy)));
+      if (h[0] === 'i') {
+        const ins = [...mdrag.ins];
+        if (h === 'i0') ins[0] = Math.max(0, Math.min(ins[0] + dy, H3 - ins[2] - 4));
+        if (h === 'i2') ins[2] = Math.max(0, Math.min(ins[2] - dy, H3 - ins[0] - 4));
+        if (h === 'i1') ins[1] = Math.max(0, Math.min(ins[1] + dx, W3 - ins[3] - 4));
+        if (h === 'i3') ins[3] = Math.max(0, Math.min(ins[3] - dx, W3 - ins[1] - 4));
+        BD.ins = ins.map(r2);
+      }
+      marksDelta(); marksInputs(); bdDraw();
+      return;
+    }
     if (!drag) return;
     const p = pt(e); const l = BD.layers[BD.sel];
     l.x = drag.x + (p.x - drag.p.x); l.y = drag.y + (p.y - drag.p.y);
     bdDraw();
   };
-  cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  cv.onpointerup = cv.onpointercancel = () => { drag = null; mdrag = null; cdrag = null; rdrag = null; };
   cv.addEventListener('wheel', (e) => {
     const l = BD.layers[BD.sel]; if (!l) return;
     e.preventDefault();
@@ -1126,7 +1357,7 @@ async function bdApply(quiet = false) {
   const r = (n) => +(+n).toFixed(2);
   for (const d of [info.imgDecl, info.selDecl]) if (d) S.edits.set(d.id, imageValue(d, d.file, `${r(BD.st.x)}px ${r(BD.st.y)}px`));
   if (info.insDecl) S.edits.set(info.insDecl.id, BD.ins.map((n) => `${r(n)}px`).join(' '));
-  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides, item: BD.item, w: BD.w, h: BD.h, st: { ...BD.st }, ins: [...BD.ins] });
+  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides, item: BD.item, w: BD.w, h: BD.h, st: { ...BD.st }, ins: [...BD.ins], ref: BD.ref, dSt: BD.dSt, dIns: BD.dIns });
   if (quiet) return;
   renderPanel(); renderPreview();
   toast('말풍선을 적용했어요.');
@@ -1466,6 +1697,7 @@ async function buildSlot(slot) {
   BD.slot = slot; BD.info = bubbleInfo(slot.stem); BD.w = bm.width; BD.h = bm.height;
   BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
   BD.ins = [...item.ins];
+  marksFresh();
   const hasOwn = keep.some((l) => l.own);
   const body = hasOwn ? [] : await libLayers(item);
   for (const l of body) { l.item = item; l.meta = bubbleMeta(item, l.bw, l.bh, k); }
@@ -1473,7 +1705,7 @@ async function buildSlot(slot) {
   const bi = saved ? saved.layers.findIndex((l) => l.kind === 'body' || l.kind === 'lib') : -1;
   const before = bi > 0 ? saved.layers.slice(0, bi).filter((l) => keep.includes(l)) : [];
   BD.layers = [...before, ...body, ...keep.filter((l) => !before.includes(l))];
-  if (hasOwn && saved) { BD.w = saved.w || BD.w; BD.h = saved.h || BD.h; BD.st = saved.st || BD.st; BD.ins = saved.ins || BD.ins; }
+  if (hasOwn && saved) { BD.w = saved.w || BD.w; BD.h = saved.h || BD.h; BD.st = saved.st || BD.st; BD.ins = saved.ins || BD.ins; marksFresh(saved); }
   BD.charGuides = await libGuides(item);
   BD.item = item;
   BD.sel = -1;
@@ -1485,7 +1717,7 @@ async function recolorSlot(slot) {
   const saved = S.compose.get(slot.stem);
   if (!saved) return;
   BD.slot = slot; BD.info = bubbleInfo(slot.stem);
-  BD.w = saved.w; BD.h = saved.h; BD.st = { ...saved.st }; BD.ins = [...saved.ins];
+  BD.w = saved.w; BD.h = saved.h; BD.st = { ...saved.st }; BD.ins = [...saved.ins]; marksFresh(saved);
   BD.layers = saved.layers.map((l) => ({ ...l }));
   BD.item = saved.item; BD.charGuides = saved.charGuides || [];
   const l = BD.layers.find((x) => x.item && !x.own);
@@ -1515,6 +1747,7 @@ async function enterCharStep() {
   renderPreview();
 }
 async function mountSide(stem) {
+  BD.crop = null; BD.erase = null;
   wzSide = stem;
   document.querySelectorAll('#wzSides button').forEach((b) => b.classList.toggle('on', b.dataset.stem === stem));
   const slot = bubbleSlots().find((x) => x.stem === stem) || bubbleSlots()[0];
@@ -1531,7 +1764,7 @@ function unmountComposer() {
   if (!BD.inline) return;
   clearTimeout(BD.t);
   BD.inline = false;
-  wzQueue(() => bdApply(true));
+  wzQueue(() => bdApply(true).then(renderPreview));
   const form = BD_FORM;
   form.classList.remove('inline');
   $('#bubbleDlg').appendChild(form);
@@ -1560,7 +1793,7 @@ $('#wzCopySide').onclick = async () => {
 
 // ---- 3단계: 색 ----
 const BG_COLORS = [['orig', '원래대로', ''], ['#ffffff', '하양', '#ffffff'], ['#f6f1e9', '크림', '#f6f1e9'], ['#f8eef1', '연분홍', '#f8eef1'],
-  ['#eef4ea', '연두', '#eef4ea'], ['#edf2f8', '하늘', '#edf2f8'], ['#efecf6', '연보라', '#efecf6'], ['#2b2b2e', '어두운 색', '#2b2b2e']];
+  ['#eef4ea', '연두', '#eef4ea'], ['#edf2f8', '하늘', '#edf2f8'], ['#efecf6', '연보라', '#efecf6'], ['#1f2230', '다크 모드', '#1f2230']];
 function renderColorChoices() {
   const avail = new Set(LIB.bubbles.filter((b) => b.tid === S.tpl.id && !b.original).map((b) => b.color));
   const send1 = bubbleSlots().find((x) => /Send01$/.test(x.stem)) || bubbleSlots()[0];
@@ -1605,6 +1838,23 @@ $('#wzBgColors').onclick = async (e) => {
     S.replaced.set(p, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
     S.sources.set(stemOf(p), { bitmap: c, fit: 'cover' });
   }
+  {
+    // 다크 모드면 하단바 그림도 어두운 색으로, 아니면 원래대로
+    const td = getDecl('TabBarStyle-Main', '-ios-background-image'), tp = td && findPath(td.file);
+    if (tp) {
+      if (S.replaced.has(tp)) { URL.revokeObjectURL(S.replaced.get(tp).url); S.replaced.delete(tp); }
+      S.sources.delete(stemOf(tp));
+      const c0 = W.bg !== 'orig' && parseColor(W.bg);
+      if (c0 && c0.r * 0.299 + c0.g * 0.587 + c0.b * 0.114 < 110) {
+        const { w, h } = pngSize(S.files.get(tp));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d'); g.fillStyle = `rgb(${c0.r + 12},${c0.g + 12},${c0.b + 12})`; g.fillRect(0, 0, w, h);
+        const png = await canvasToPng(c);
+        S.replaced.set(tp, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
+        S.sources.set(stemOf(tp), { bitmap: c, fit: 'cover' });
+      }
+    }
+  }
   applyBgColors(W.bg);
   renderPreview();
   if (wzStep === 3) renderPanel();
@@ -1622,6 +1872,7 @@ function shade(hex, amt) {
   return { r: f(c.r), g: f(c.g), b: f(c.b), a: 1 };
 }
 function applyBgColors(bg) {
+  clearDark();
   const decl = (sel, prop) => getDecl(sel, prop);
   const keyD = decl('PasscodeStyle', '-ios-keypad-background-color');
   const all = [...BG_DECLS, ...LIGHT_TEXT].map(([a, b]) => decl(a, b)).concat(keyD).filter(Boolean);
@@ -1635,6 +1886,30 @@ function applyBgColors(bg) {
     const d = decl(a, b); if (!d) continue;
     if (dark) setColor(d, { r: 245, g: 245, b: 245, a: 1 }, false); else { S.edits.delete(d.id); const pa = alphaPartner(S.decls, d); if (pa) S.edits.delete(pa.id); }
   }
+  if (dark) darkMode(c);
+}
+// 다크 모드: 말풍선 속 글자를 뺀 모든 글자는 흰색 계열, 하단바·입력창·띠 배경은 배경보다 조금 밝은 어두운 색
+const DARK_BARS = /^(TabBarStyle-Main|InputBarStyle-Chat|MainViewStyle-Secondary|BackgroundStyle-DirectShareBar|BackgroundStyle-MessageNotificationBar|BottomBannerStyle|FeatureStyle-Primary)$/;
+function darkMode(c) {
+  const up = (n) => ({ r: Math.min(255, c.r + n), g: Math.min(255, c.g + n), b: Math.min(255, c.b + n), a: 1 });
+  const white = { r: 245, g: 245, b: 245, a: 1 }, sub = { r: 168, g: 171, b: 180, a: 1 };
+  W.darkIds = new Set();
+  for (const d of S.decls) {
+    if (d.kind !== 'color' || /^MessageCellStyle/.test(d.selector)) continue;
+    let v = null;
+    if (/-ios-send-/.test(d.prop)) continue; // 보내기 버튼 색은 그대로
+    if (/background-color$/.test(d.prop) && DARK_BARS.test(d.selector)) v = up(d.selector === 'InputBarStyle-Chat' ? 22 : 12);
+    else if (/description|paragraph|unread|tab-text-color/.test(d.prop)) v = sub;
+    else if (/text(-normal)?-color$|tab-highlighted-text-color|button-normal-foreground-color/.test(d.prop)) v = white;
+    if (v) { setColor(d, v, false); W.darkIds.add(d.id); }
+  }
+}
+function clearDark() {
+  for (const id of W.darkIds || []) {
+    S.edits.delete(id);
+    const d = S.decls.find((x) => x.id === id); const pa = d && alphaPartner(S.decls, d); if (pa) S.edits.delete(pa.id);
+  }
+  W.darkIds = null;
 }
 
 // ---- 4단계: 받기 ----
@@ -1645,7 +1920,7 @@ const wzMeta = () => {
 };
 $('#wzIos').onclick = async () => { await wzBusy; try { await exportIos(...wzMeta()); } catch (err) { console.error(err); toast('만들지 못했어요: ' + err.message, 5000); } };
 $('#wzAnd').onclick = async () => { await wzBusy; try { await exportAndroid(...wzMeta()); } catch (err) { console.error(err); toast('만들지 못했어요: ' + err.message, 5000); } };
-$('#wzMore').onclick = async () => { await wzBusy; S.fromWizard = true; showEditor(); };
+if ($('#wzMore')) $('#wzMore').onclick = async () => { await wzBusy; S.fromWizard = true; showEditor(); };
 
 goWiz(1);
 loadTemplates();

@@ -162,12 +162,12 @@ InputBarStyle-Chat
 
 MessageCellStyle-Send
 {
-    -ios-background-image: 'chatroomBubbleSend01.png' 20px 17.5px;
-    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 20px 17.5px;
-    -ios-group-background-image: 'chatroomBubbleSend02.png' 20px 17.5px;
-    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 20px 17.5px;
-    -ios-title-edgeinsets: 11px 14.5px 9px 14.5px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 11px 14.5px 9px 14.5px;
+    -ios-background-image: 'chatroomBubbleSend01.png' 18px 18px;
+    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 18px 18px;
+    -ios-group-background-image: 'chatroomBubbleSend02.png' 18px 18px;
+    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 18px 18px;
+    -ios-title-edgeinsets: 11px 12px 9px 17px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 11px 12px 9px 17px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
@@ -176,12 +176,12 @@ MessageCellStyle-Send
 
 MessageCellStyle-Receive
 {
-     -ios-background-image: 'chatroomBubbleReceive01.png' 20px 17.5px;
-     -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 20px 17.5px;
-     -ios-group-background-image: 'chatroomBubbleReceive02.png' 20px 17.5px;
-     -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 20px 17.5px;
-    -ios-title-edgeinsets: 11px 14.5px 9px 14.5px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 11px 14.5px 9px 14.5px;
+     -ios-background-image: 'chatroomBubbleReceive01.png' 21px 18px;
+     -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 21px 18px;
+     -ios-group-background-image: 'chatroomBubbleReceive02.png' 21px 18px;
+     -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 21px 18px;
+    -ios-title-edgeinsets: 11px 18px 9px 12px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 11px 18px 9px 12px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
