@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021551';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021553';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021551';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021551';
-import { bakeApk } from './apk.js?v=202612021551';
+} from './theme.js?v=202612021553';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021553';
+import { bakeApk } from './apk.js?v=202612021553';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -118,7 +118,15 @@ async function openTheme(bytes, tpl, mode = 'editor') {
   if (mode === 'wizard') return;
   showEditor();
 }
+$('#wzAreas').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#wzAreas button').forEach((x) => x.classList.toggle('on', x === b));
+  tab = b.dataset.g; renderPanel();
+  // 잠금화면·하단바를 고치면 오른쪽 미리보기도 그 화면으로
+  wzView = tab === 'chat' ? 'chat' : 'lock'; renderPreview();
+};
 function showEditor() {
+  document.querySelector('#editor .panel').appendChild($('#panelBody'));
   $('#wiz').hidden = true;
   $('#wzSteps').hidden = true;
   $('#editor').hidden = false;
@@ -222,7 +230,9 @@ function insetDeclFor(slot) {
 
 function renderPanel() {
   const body = $('#panelBody');
-  const imgs = S.slots.filter((s) => s.group === tab);
+  // 4단계 만들기 안에서는 말풍선은 ②단계에서 고르므로 빼고 보여 준다
+  const inWiz = $('#wzPanelHost').contains($('#panelBody'));
+  const imgs = S.slots.filter((s) => s.group === tab && !(inWiz && s.bubble));
   const colors = S.decls.filter((d) => d.kind === 'color' && groupOf(d.selector) === tab);
   let html = '';
   if (imgs.length) {
@@ -1300,7 +1310,12 @@ function goWiz(n) {
       : '흐리게 깔린 예시 사진을 보고 "말풍선 고르기"로 말풍선을 올려 크기와 자리를 맞춰 주세요. 캐릭터도 원하면 올릴 수 있어요.';
     wzQueue(enterCharStep);
   }
-  if (n === 3) renderColorChoices();
+  if (n === 3) {
+    renderColorChoices();
+    $('#wzPanelHost').appendChild($('#panelBody'));
+    tab = document.querySelector('#wzAreas button.on')?.dataset.g || 'chat';
+    renderPanel();
+  }
   if (n === 4) {
     const hasAnd = !!(S.tpl.androidUrl || S.tpl.androidBytes);
     $('#wzAnd').disabled = !hasAnd;
