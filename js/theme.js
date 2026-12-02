@@ -160,7 +160,7 @@ export function imageLabel(file, decls = []) {
   if (b === 'maintabBgImage') return '하단탭 바 배경';
   if (b === 'chatroomBgImage') return '채팅방 배경';
   if (b === 'passcodeBgImage') return '잠금화면 배경';
-  if (/^profileImg/.test(b)) return '프사 없을 때';
+  if (/^profileImg/.test(b)) return '기본 프로필 (프사를 안 정한 친구에게 보이는 그림)';
   if (b === 'commonIcoTheme') return '테마 아이콘';
   if (b === 'findBtnAddFriend') return '친구 추가 버튼';
   if (b === 'passcodeKeypadPressed') return '키패드 눌렀을 때';
