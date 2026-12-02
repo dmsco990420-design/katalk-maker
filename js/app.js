@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021849';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021850';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021849';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021849';
-import { bakeApk } from './apk.js?v=202612021849';
+} from './theme.js?v=202612021850';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021850';
+import { bakeApk } from './apk.js?v=202612021850';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1077,19 +1077,22 @@ function pickRender() {
   const side = BD.info.side;
   const chips = [{ id: 'all', name: '전체' }, { id: 'orig', name: '원래 색' }, ...LIB.colors];
   $('#pickChips').innerHTML = chips.map((c) => `<button type="button" data-c="${c.id}" class="${c.id === pickColor ? 'on' : ''}">${esc(c.name)}</button>`).join('');
-  const list = LIB.bubbles.map((b, i) => ({ b, i })).filter(({ b }) => !b.hidden && b.side === side &&
+  const list = LIB.bubbles.map((b, i) => ({ b, i })).filter(({ b }) => !b.hidden &&
     (pickColor === 'all' || (pickColor === 'orig' ? b.original : !b.original && b.color === pickColor)));
-  // 색만 다른 템플릿에서 나온 같은 모양·같은 색 말풍선은 하나만
+  // 모든 말풍선을 어느 자리에서나 고를 수 있게: 같은 모양·같은 색은 하나만 보여주고,
+  // 지금 자리(내/상대 · 첫/이어지는)에 맞게 만든 것이 있으면 그걸 쓴다
   const norm = (b) => b.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, '');
-  const seen = new Set();
-  const uniq = list.filter(({ b }) => { const k = b.original ? b.file : `${norm(b)}|${b.group}|${b.color}`; if (seen.has(k)) return false; seen.add(k); return true; });
-  list.length = 0; list.push(...uniq);
-  // 지금 고치는 말풍선과 같은 종류(기본/연달아)만, 같은 모양끼리 한 줄로
   const g = /02$/.test(BD.slot.stem) ? '2' : '1';
   const VAR = / (핑크|블루|그린|옐로우|화이트|크림)$/;
-  const rows = new Map();
+  const fit = ({ b }) => (b.side === side ? 2 : 0) + (b.group === g ? 1 : 0);
+  const best = new Map();
   for (const it of list) {
-    if (it.b.group !== g) continue;
+    const k = `${norm(it.b)}|${it.b.original ? 'orig:' + it.b.shape : it.b.color}`;
+    const cur = best.get(k);
+    if (!cur || fit(it) > fit(cur)) best.set(k, it);
+  }
+  const rows = new Map();
+  for (const it of best.values()) {
     const k = norm(it.b);
     if (!rows.has(k)) rows.set(k, []);
     rows.get(k).push(it);
