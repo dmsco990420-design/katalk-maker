@@ -6,7 +6,7 @@
 <title>카톡제작 · 빛날희 테마로 나만의 카톡테마 만들기</title>
 <meta name="description" content="빛날희 카카오톡 테마를 바탕으로 사진과 색을 바꿔 나만의 카톡테마를 만들어요. 아이폰 ktheme, 갤럭시 apk 모두 만들 수 있어요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=202612021538">
+<link rel="stylesheet" href="css/style.css?v=202612021540">
 </head>
 <body>
 <header class="top">
@@ -55,10 +55,12 @@
         <p class="muted" id="wzCharDesc">흐리게 깔린 예시 사진을 보고 "말풍선 고르기"로 말풍선을, "캐릭터 올리기"로 캐릭터를 올린 뒤 끌어서 크기와 자리를 맞춰 주세요. 예시 사진은 테마에 들어가지 않아요.</p>
       </div>
       <div class="wz-sides" id="wzSides">
-        <button type="button" data-stem="chatroomBubbleSend01" class="on">내 말풍선</button>
-        <button type="button" data-stem="chatroomBubbleReceive01">상대 말풍선</button>
+        <button type="button" data-stem="chatroomBubbleSend01" class="on">내 말풍선<small>첫 말풍선</small></button>
+        <button type="button" data-stem="chatroomBubbleSend02">내 말풍선<small>이어지는 말풍선</small></button>
+        <button type="button" data-stem="chatroomBubbleReceive01">상대 말풍선<small>첫 말풍선</small></button>
+        <button type="button" data-stem="chatroomBubbleReceive02">상대 말풍선<small>이어지는 말풍선</small></button>
       </div>
-      <button type="button" class="btn-s" id="wzCopySide" hidden>내 말풍선 캐릭터를 좌우 뒤집어 가져오기</button>
+      <button type="button" class="btn-s" id="wzCopySide" hidden>내 말풍선 것을 좌우 뒤집어 가져오기</button>
       <div id="wzComposer"></div>
       <div class="wz-foot">
         <button class="ghost big" data-go="1">← 이전</button>
@@ -254,6 +256,6 @@
 </dialog>
 
 <div id="toast" role="status"></div>
-<script type="module" src="js/app.js?v=202612021538"></script>
+<script type="module" src="js/app.js?v=202612021540"></script>
 </body>
 </html>

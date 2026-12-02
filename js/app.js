@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021538';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021540';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021538';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021538';
-import { bakeApk } from './apk.js?v=202612021538';
+} from './theme.js?v=202612021540';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021540';
+import { bakeApk } from './apk.js?v=202612021540';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,6 +23,7 @@ function toast(msg, ms = 2600) {
 }
 
 // ---------------- 1단계: 모양 ----------------
+const TV = (new URL(import.meta.url)).searchParams.get('v') || '1';
 let templates = [];
 let fams = [];
 let pickedFam = -1;
@@ -47,7 +48,7 @@ async function loadTemplates() {
   grid.innerHTML = fams.map((f, fi) => {
     const t = templates[f.items[0]];
     return `<button class="tpl" data-f="${fi}">
-      <div class="thumb" style="background-image:url('${esc(t.thumb || '')}')"></div>
+      <div class="thumb" style="background-image:url('${esc(t.thumb || '')}?v=${TV}')"></div>
       <div class="name">${esc(f.name)}</div>
       <div class="os">${f.items.length > 1 ? `${f.items.length}가지 색 · ` : ''}${t.android ? '아이폰·갤럭시' : '아이폰'}</div>
     </button>`;
@@ -446,7 +447,7 @@ function renderPreview() {
   const time = () => `<div class="meta" style="color:${meta}">10:31</div>`;
   const cover = `
     <div class="pv pv-cover" style="background-color:${chatBg};${chatImg ? `background-image:url('${chatImg}')` : ''}">
-      <div class="pv-title"><small>(iOS/AND) 아이폰/갤럭시 카톡테마</small><b>${esc(name)}</b><b>카카오톡 테마 공유</b></div>
+      <div class="pv-title"><small>(iOS/AND) 아이폰/갤럭시 카톡테마</small><b>${esc(name)}</b><b>카카오톡 테마</b></div>
       <div class="pv-chat">
         <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
         <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>
@@ -1373,6 +1374,7 @@ async function buildSlot(slot) {
   BD.ins = [...item.ins];
   const hasOwn = keep.some((l) => l.own);
   const body = hasOwn ? [] : await libLayers(item);
+  for (const l of body) { l.item = item; l.meta = bubbleMeta(item, l.bw, l.bh, k); }
   // 원래 순서 유지: 말풍선보다 뒤에 있던 그림은 뒤에
   const bi = saved ? saved.layers.findIndex((l) => l.kind === 'body' || l.kind === 'lib') : -1;
   const before = bi > 0 ? saved.layers.slice(0, bi).filter((l) => keep.includes(l)) : [];
@@ -1430,7 +1432,7 @@ async function mountSide(stem) {
   await composerCore(slot);
   BD.inline = true;
   const other = stem.includes('Send') ? 'chatroomBubbleSend01' : 'chatroomBubbleReceive01';
-  $('#wzCopySide').hidden = !(stem.includes('Receive') && userLayers('chatroomBubbleSend01').some((l) => l.kind === 'image') && !userLayers(stem).some((l) => l.kind === 'image'));
+  $('#wzCopySide').hidden = !(stem.includes('Receive') && (S.compose.get(stem.replace('Receive', 'Send'))?.layers || []).length > 0);
 }
 function unmountComposer() {
   if (!BD.inline) return;
@@ -1448,12 +1450,15 @@ $('#wzSides').onclick = async (e) => {
 };
 // 상대 말풍선: 내 말풍선에 올린 캐릭터를 좌우 뒤집어 같은 자리에
 $('#wzCopySide').onclick = async () => {
-  const src = userLayers('chatroomBubbleSend01').filter((l) => l.kind === 'image');
-  const sendW = S.compose.get('chatroomBubbleSend01')?.layers.find((l) => l.kind === 'body' || l.kind === 'lib')?.bw || BD.w;
+  // 같은 종류(첫/이어지는)의 내 말풍선을 통째로(말풍선+캐릭터) 좌우 뒤집어 가져온다
+  const from = S.compose.get(wzSide.replace('Receive', 'Send'));
+  const src = (from?.layers || []).filter((l) => l.kind === 'image' || l.meta);
+  const fw = from?.w || BD.w;
+  BD.layers = BD.layers.filter((l) => !l.meta && !(src.some((x) => x.meta) && (l.kind === 'lib' || l.kind === 'body')));
   for (const l of src) {
-    const c = { ...l, id: ++layerSeq, flip: !l.flip };
-    c.x = BD.w - (l.x + l.bw * l.s) + (BD.w - sendW);
-    if (BD.item && BD.item.front) BD.layers.unshift(c); else BD.layers.push(c);
+    const c = { ...l, id: ++layerSeq, flip: !l.flip, metaKey: null };
+    c.x = fw - (l.x + l.bw * l.s) + (BD.w - fw);
+    BD.layers.push(c);
   }
   BD.sel = BD.layers.findIndex((l) => l.kind === 'image');
   $('#wzCopySide').hidden = true;
@@ -1480,7 +1485,7 @@ $('#wzBubbleColors').onclick = async (e) => {
   await wzQueue(async () => {
     // 그림을 먼저 한꺼번에 받아 두면 빠르다
     await Promise.all(bubbleSlots().map((x) => libItem(x, W.color)).filter(Boolean).map((it) => fetch(it.file).then((r) => r.blob())));
-    for (const slot of bubbleSlots()) { if (/01$/.test(slot.stem)) await recolorSlot(slot); else await buildSlot(slot); }
+    for (const slot of bubbleSlots()) { if (S.compose.has(slot.stem)) await recolorSlot(slot); else await buildSlot(slot); }
     for (const side of ['Send', 'Receive']) {
       const d = getDecl(`MessageCellStyle-${side}`, '-ios-text-color');
       if (!d) continue;

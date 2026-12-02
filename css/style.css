@@ -348,3 +348,5 @@ button.swatch { cursor: pointer; }
 .wz-page > .wz-foot, .wz-task > .wz-foot { order: -1; margin-top: 0; }
 .wz-task .wz-foot { margin-top: 0; }
 .wz-foot .big { padding: 10px 20px; font-size: 15px; }
+.wz-sides button { display: grid; line-height: 1.25; padding: 7px 14px; }
+.wz-sides button small { font-size: 11px; font-weight: 400; color: var(--sub); }
