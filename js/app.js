@@ -560,13 +560,25 @@ function renderPreview() {
   const secC = color([['SectionTitleStyle-Main', '-ios-text-color']], '#8a8a8a');
   const prof = declImg('DefaultProfileStyle', '-ios-profile-images');
   const av = (big) => `<span class="ph-av${big ? ' big' : ''}" style="${prof ? `background-image:url('${prof}')` : ''}"></span>`;
-  const friend = (n, d) => `<div class="ph-fr">${av()}<span><b style="color:${nameC}">${n}</b>${d ? `<small style="color:${descC}">${d}</small>` : ''}</span></div>`;
+  const tabTxt = color([['HeaderStyle-Main', '-ios-tab-text-color']], headText);
+  const tabOn = color([['HeaderStyle-Main', '-ios-tab-highlighted-text-color']], headText);
+  const sec = (t, extra = '') => `<div class="ph-sec2" style="color:${nameC}"><span>${t}</span>${extra}<i style="border-color:${descC}"></i></div>`;
   const homeView = ph(`
-    <div class="ph-home-head" style="color:${headText}"><b>친구</b><span>⌕ &nbsp;＋ &nbsp;⚙</span></div>
-    <div class="ph-me">${av(true)}<span><b style="color:${nameC}">빛날희</b><small style="color:${descC}">상태메시지를 입력해 주세요</small></span></div>
-    <div class="ph-sec" style="color:${secC}">친구 4</div>
-    ${friend('가나디', '오늘도 출근')}${friend('고냐니', '')}${friend('몽글이', '방구 조심')}${friend('윤슬', '반짝반짝')}
-    <div class="pv-tabbar ph-tab" style="background-color:${tabBg};${tabImg ? `background-image:url('${tabImg}')` : ''}">${tabIcons()}</div>`,
+    <div class="ph-home-top" style="color:${headText}">
+      ${av()}<b>빛날희</b>
+      <span class="ph-ico">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s5 1 6 2M18 13v6M15 16h6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 7c-1-3-6-3-6 0 0 2 3 3 6 5 3-2 6-3 6-5 0-3-5-3-6 0zM5 12v7h14v-7M12 12v7"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+      </span>
+    </div>
+    <div class="ph-pills"><span class="on" style="background:${tabOn};color:${mainBg}">친구</span><span style="color:${tabTxt}">소식 <em>N</em></span></div>
+    ${sec('업데이트 프로필 11', '<sup>●</sup>')}
+    ${sec('생일인 친구 3', `<sup>●</sup><span class="ph-avs">${av()}${av()}${av()}</span>`)}
+    ${sec('AI 1')}
+    ${sec('친구 658')}
+    <div class="pv-tabbar ph-tab" style="background-color:${tabBg};${tabImg ? `background-image:url('${tabImg}')` : ''}">${tabIcons()}<b class="ph-badge">355</b></div>`,
     `${bgOf(mainBg, mainImg)};background-size:cover;background-position:center`);
   const lockImg2 = declImg('BackgroundStyle-Passcode', '-ios-background-image') || declImg('PasscodeStyle', '-ios-background-image');
   const lockView = ph(`
