@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021603';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021606';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021603';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021603';
-import { bakeApk } from './apk.js?v=202612021603';
+} from './theme.js?v=202612021606';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021606';
+import { bakeApk } from './apk.js?v=202612021606';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -123,7 +123,7 @@ $('#wzAreas').onclick = (e) => {
   document.querySelectorAll('#wzAreas button').forEach((x) => x.classList.toggle('on', x === b));
   tab = b.dataset.g; renderPanel();
   // 잠금화면·하단바를 고치면 오른쪽 미리보기도 그 화면으로
-  wzView = tab === 'chat' ? 'chat' : 'lock'; renderPreview();
+  wzView = tab === 'lock' ? 'lock' : tab === 'friends' ? 'home' : 'chat'; renderPreview();
 };
 function showEditor() {
   document.querySelector('#editor .panel').appendChild($('#panelBody'));
@@ -531,7 +531,55 @@ function renderPreview() {
 
   $('#phones').innerHTML = `<div class="phone-wrap">${cover}<div class="cap">말풍선·채팅방</div></div><div class="phone-wrap">${lock}<div class="cap">잠금화면·하단바</div></div>`;
   const wp = document.querySelector('.wz-page:not([hidden]) .wz-prev');
-  if (wp) wp.innerHTML = `<div class="wz-pv-tabs"><button type="button" data-v="chat" class="${wzView === 'chat' ? 'on' : ''}">채팅방</button><button type="button" data-v="lock" class="${wzView === 'lock' ? 'on' : ''}">잠금화면 · 하단바</button></div>${wzView === 'lock' ? lock : cover}<p class="muted small">바로 이렇게 보여요</p>`;
+  if (!wp) return;
+  // ---- 4단계 만들기 미리보기: 휴대폰 모양 세 화면 ----
+  const ph = (inner, style, cls = '') => `<div class="ph ${cls}"><div class="ph-screen" style="${style}">${inner}<div class="ph-island"></div></div></div>`;
+  const bgOf = (c, img) => `background-color:${c};${img ? `background-image:url('${img}')` : ''}`;
+  const rows = `
+    <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
+    <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>
+    <div class="gap"></div>
+    <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${time(false)}</div>
+    <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
+    <div class="gap"></div>
+    <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '오늘 점심 뭐 먹을까?', sendText)}</div>
+    <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '나는 떡볶이 먹고 싶어', sendText)}</div>`;
+  const chatView = ph(`
+    <div class="pv-chathead" style="color:${headText}">
+      <div class="pv-ch-top"><span class="pv-ch-pill">‹ 355</span><span class="pv-ch-name"><b>BITNALHEE</b><small><i></i>보통 · 안해 응답</small></span><span class="pv-ch-pill">⌕ ☰</span></div>
+      <div class="pv-ch-notice">서비스 품질 관리를 위한 <u>대화내역 보관안내</u></div>
+      <div class="pv-ch-date">2026년 11월 10일 화요일 ›</div>
+    </div>
+    <div class="pv-chat ph-chat">${rows}</div>
+    <div class="pv-input ph-input" style="background:${inBg}"><span class="pv-plus" style="color:${inBtn}">＋</span><span class="pv-field">메시지 입력</span><span class="pv-send" style="background:${sendBg};color:${sendFg}">↑</span></div>`,
+    `${bgOf(chatBg, chatImg)};background-size:cover;background-position:center`);
+  const mainBg = color([['MainViewStyle-Primary', 'background-color'], ['BackgroundStyle-Main', 'background-color']], '#ffffff');
+  const mainImg = declImg('MainViewStyle-Primary', '-ios-background-image') || declImg('BackgroundStyle-Main', '-ios-background-image');
+  const nameC = color([['MainViewStyle-Primary', '-ios-text-color']], '#191919');
+  const descC = color([['MainViewStyle-Primary', '-ios-description-text-color']], '#8a8a8a');
+  const secC = color([['SectionTitleStyle-Main', '-ios-text-color']], '#8a8a8a');
+  const prof = declImg('DefaultProfileStyle', '-ios-profile-images');
+  const av = (big) => `<span class="ph-av${big ? ' big' : ''}" style="${prof ? `background-image:url('${prof}')` : ''}"></span>`;
+  const friend = (n, d) => `<div class="ph-fr">${av()}<span><b style="color:${nameC}">${n}</b>${d ? `<small style="color:${descC}">${d}</small>` : ''}</span></div>`;
+  const homeView = ph(`
+    <div class="ph-home-head" style="color:${headText}"><b>친구</b><span>⌕ &nbsp;＋ &nbsp;⚙</span></div>
+    <div class="ph-me">${av(true)}<span><b style="color:${nameC}">빛날희</b><small style="color:${descC}">상태메시지를 입력해 주세요</small></span></div>
+    <div class="ph-sec" style="color:${secC}">친구 4</div>
+    ${friend('가나디', '오늘도 출근')}${friend('고냐니', '')}${friend('몽글이', '방구 조심')}${friend('윤슬', '반짝반짝')}
+    <div class="pv-tabbar ph-tab" style="background-color:${tabBg};${tabImg ? `background-image:url('${tabImg}')` : ''}">${tabIcons()}</div>`,
+    `${bgOf(mainBg, mainImg)};background-size:cover;background-position:center`);
+  const lockImg2 = declImg('BackgroundStyle-Passcode', '-ios-background-image') || declImg('PasscodeStyle', '-ios-background-image');
+  const lockView = ph(`
+    <div class="ph-lock">
+      <div class="tt" style="color:${lockTitle}">암호 입력</div>
+      <div class="st" style="color:${lockTitle}">카카오톡 암호를 입력해 주세요.</div>
+      <div class="bullets">${bullets}</div>
+    </div>
+    <div class="pv-keys ph-keys" style="background:${keyBg};color:${keyColor}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k) => `<span>${k}</span>`).join('')}</div>`,
+    `${bgOf(lockBg, lockImg2)};background-size:cover;background-position:center top`);
+  const views = { chat: ['채팅방', chatView], home: ['친구목록 · 하단바', homeView], lock: ['잠금화면', lockView] };
+  if (!views[wzView]) wzView = 'chat';
+  wp.innerHTML = `<div class="wz-pv-tabs">${Object.entries(views).map(([k, [n]]) => `<button type="button" data-v="${k}" class="${wzView === k ? 'on' : ''}">${n}</button>`).join('')}</div>${views[wzView][1]}<p class="muted small">바로 이렇게 보여요</p>`;
 }
 
 // ---------------- 말풍선 만들기 ----------------
@@ -1545,8 +1593,36 @@ $('#wzBgColors').onclick = async (e) => {
     S.replaced.set(p, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
     S.sources.set(stemOf(p), { bitmap: c, fit: 'cover' });
   }
+  applyBgColors(W.bg);
   renderPreview();
+  if (wzStep === 3) renderPanel();
 };
+// 배경색을 고르면 CSS의 배경색·키패드색(배경보다 살짝 진하게)도 맞춰 넣는다. 어두운 배경이면 글자를 밝게
+const BG_DECLS = [['BackgroundStyle-ChatRoom', 'background-color'], ['MainViewStyle-Primary', 'background-color'], ['MainViewStyle-Secondary', 'background-color'],
+  ['BackgroundStyle-Main', 'background-color'], ['BackgroundStyle-Passcode', 'background-color'], ['PasscodeStyle', '-ios-background-color']];
+const LIGHT_TEXT = [['PasscodeStyle', '-ios-keypad-text-normal-color'], ['LabelStyle-PasscodeTitle', '-ios-text-color'], ['HeaderStyle-Main', '-ios-text-color'],
+  ['MainViewStyle-Primary', '-ios-text-color'], ['MainViewStyle-Primary', '-ios-description-text-color'], ['MainViewStyle-Primary', '-ios-paragraph-text-color'], ['SectionTitleStyle-Main', '-ios-text-color']];
+function shade(hex, amt) {
+  const c = parseColor(hex);
+  const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b);
+  // 무채색이면 회색으로, 색이 있으면 그 색 쪽으로 조금 더 진하게
+  const f = (v) => Math.max(0, Math.min(255, Math.round(v - amt * (mx - mn < 8 ? 1 : (255 - v) / (255 - mn + 1) + 0.6))));
+  return { r: f(c.r), g: f(c.g), b: f(c.b), a: 1 };
+}
+function applyBgColors(bg) {
+  const decl = (sel, prop) => getDecl(sel, prop);
+  const keyD = decl('PasscodeStyle', '-ios-keypad-background-color');
+  const all = [...BG_DECLS, ...LIGHT_TEXT].map(([a, b]) => decl(a, b)).concat(keyD).filter(Boolean);
+  if (bg === 'orig') { for (const d of all) { S.edits.delete(d.id); const pa = alphaPartner(S.decls, d); if (pa) S.edits.delete(pa.id); } return; }
+  const c = parseColor(bg);
+  for (const [a, b] of BG_DECLS) { const d = decl(a, b); if (d) setColor(d, { ...c, a: 1 }, false); }
+  const dark = (c.r * 0.299 + c.g * 0.587 + c.b * 0.114) < 110;
+  if (keyD) setColor(keyD, dark ? (() => { const x = parseColor(bg); return { r: Math.min(255, x.r + 22), g: Math.min(255, x.g + 22), b: Math.min(255, x.b + 24), a: 1 }; })() : shade(bg, 14), false);
+  for (const [a, b] of LIGHT_TEXT) {
+    const d = decl(a, b); if (!d) continue;
+    if (dark) setColor(d, { r: 245, g: 245, b: 245, a: 1 }, false); else { S.edits.delete(d.id); const pa = alphaPartner(S.decls, d); if (pa) S.edits.delete(pa.id); }
+  }
+}
 
 // ---- 4단계: 받기 ----
 const wzMeta = () => {
