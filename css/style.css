@@ -406,7 +406,7 @@ button.swatch { cursor: pointer; }
 .ph-av.big { width: 56px; height: 56px; border-radius: 21px; }
 .ph-sec { font-size: 12px; padding: 8px 18px 4px; border-top: 1px solid rgba(128,128,128,.15); margin: 0 0 2px; }
 .ph-tab { margin-top: auto; border-radius: 0 !important; height: 76px !important; padding-bottom: 18px; box-shadow: 0 -1px 0 rgba(0,0,0,.06) !important; }
-.ph-lock { flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 110px; }
+.ph-lock { flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 170px; }
 .ph-lock .tt { font-size: 19px; font-weight: 700; }
 .ph-lock .st { font-size: 12px; margin-top: 6px; opacity: .85; }
 .ph-lock .bullets { display: flex; gap: 8px; margin-top: 18px; }

@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021606';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021608';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021606';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021606';
-import { bakeApk } from './apk.js?v=202612021606';
+} from './theme.js?v=202612021608';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021608';
+import { bakeApk } from './apk.js?v=202612021608';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1597,7 +1597,7 @@ $('#wzBgColors').onclick = async (e) => {
   renderPreview();
   if (wzStep === 3) renderPanel();
 };
-// 배경색을 고르면 CSS의 배경색·키패드색(배경보다 살짝 진하게)도 맞춰 넣는다. 어두운 배경이면 글자를 밝게
+// 배경색을 고르면 CSS의 배경색·키패드색(배경과 같은 색)도 맞춰 넣는다. 어두운 배경이면 글자를 밝게
 const BG_DECLS = [['BackgroundStyle-ChatRoom', 'background-color'], ['MainViewStyle-Primary', 'background-color'], ['MainViewStyle-Secondary', 'background-color'],
   ['BackgroundStyle-Main', 'background-color'], ['BackgroundStyle-Passcode', 'background-color'], ['PasscodeStyle', '-ios-background-color']];
 const LIGHT_TEXT = [['PasscodeStyle', '-ios-keypad-text-normal-color'], ['LabelStyle-PasscodeTitle', '-ios-text-color'], ['HeaderStyle-Main', '-ios-text-color'],
@@ -1617,7 +1617,8 @@ function applyBgColors(bg) {
   const c = parseColor(bg);
   for (const [a, b] of BG_DECLS) { const d = decl(a, b); if (d) setColor(d, { ...c, a: 1 }, false); }
   const dark = (c.r * 0.299 + c.g * 0.587 + c.b * 0.114) < 110;
-  if (keyD) setColor(keyD, dark ? (() => { const x = parseColor(bg); return { r: Math.min(255, x.r + 22), g: Math.min(255, x.g + 22), b: Math.min(255, x.b + 24), a: 1 }; })() : shade(bg, 14), false);
+  // 키패드도 배경과 같은 색으로
+  if (keyD) setColor(keyD, { ...c, a: 1 }, false);
   for (const [a, b] of LIGHT_TEXT) {
     const d = decl(a, b); if (!d) continue;
     if (dark) setColor(d, { r: 245, g: 245, b: 245, a: 1 }, false); else { S.edits.delete(d.id); const pa = alphaPartner(S.decls, d); if (pa) S.edits.delete(pa.id); }
