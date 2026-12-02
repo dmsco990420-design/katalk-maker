@@ -344,3 +344,7 @@ button.swatch { cursor: pointer; }
 .pick-line { gap: 6px; }
 .pick-line .pick { width: 88px; padding: 6px; }
 .pick-line .pick .sub { font-size: 11px; }
+/* 이전·다음 버튼은 맨 위에 */
+.wz-page > .wz-foot, .wz-task > .wz-foot { order: -1; margin-top: 0; }
+.wz-task .wz-foot { margin-top: 0; }
+.wz-foot .big { padding: 10px 20px; font-size: 15px; }
