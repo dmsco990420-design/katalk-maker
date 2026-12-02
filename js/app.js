@@ -761,8 +761,9 @@ $('#bdAddPhoto').onclick = () => {
       let bm;
       try { bm = await createImageBitmap(f); } catch { toast(`${f.name}은 열 수 없어요.`); continue; }
       bm = await trimTransparent(bm);
-      let s = Math.min(BD.w / bm.width, BD.h / bm.height);
-      let x = (BD.w - bm.width * s) / 2, y = (BD.h - bm.height * s) / 2;
+      // 예시 자리가 없으면 말풍선의 40% 크기로 위쪽 가운데에 둔다
+      let s = Math.min(BD.w / bm.width, BD.h / bm.height) * 0.4;
+      let x = (BD.w - bm.width * s) / 2, y = 0;
       const it = BD.item;
       // 예시 캐릭터가 있으면 그 자리 크기에 맞춰 처음 놓는다 (그다음은 직접 끌어서 맞춘다)
       if (it && it.char) {
@@ -866,6 +867,35 @@ $('#pickGrid').addEventListener('click', async (e) => {
   bdCanvasSize(); bdLayersUi(); bdDraw();
   $('#pickDlg').close();
 });
+// 내 말풍선 그림 올리기: 템플릿 말풍선 대신 내 그림을 말풍선으로 쓴다 (캐릭터는 그대로)
+$('#bdOwnBubble').onclick = () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/png,image/*';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    let bm;
+    try { bm = await createImageBitmap(f); } catch { toast('이 그림은 열 수 없어요.'); return; }
+    const k = S.tpl.scale || 3;
+    const ow = BD.w, oh = BD.h;
+    BD.w = bm.width; BD.h = bm.height;
+    // 늘어나는 곳은 가운데, 글자 자리는 둘레 15%씩 비워 두고 시작 (숫자로 고칠 수 있어요)
+    BD.st = { x: +(BD.w / k / 2).toFixed(1), y: +(BD.h / k / 2).toFixed(1) };
+    const mx = +(BD.w / k * 0.15).toFixed(1), my = +(BD.h / k * 0.15).toFixed(1);
+    BD.ins = [my, mx, my, mx];
+    const chars = BD.layers.filter((l) => l.kind === 'image');
+    if (ow && oh) for (const l of chars) { l.x *= BD.w / ow; l.y *= BD.h / oh; }
+    const layer = { id: ++layerSeq, kind: 'lib', own: true, name: `내 말풍선 · ${f.name}`, src: bm, bw: bm.width, bh: bm.height, x: 0, y: 0, s: 1, flip: false };
+    BD.layers = [layer, ...chars];
+    BD.charGuides = [];
+    $('#bdGuideRow').hidden = true;
+    BD.sel = 0;
+    $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
+    document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
+    bdCanvasSize(); bdLayersUi(); bdDraw();
+    toast('내 말풍선을 넣었어요. 글자 자리와 늘어나는 곳은 아래 "숫자로 고치기"에서 맞출 수 있어요.', 5000);
+  };
+  inp.click();
+};
 $('#bdPick').onclick = async () => {
   await loadLib();
   pickRender();
@@ -944,7 +974,7 @@ async function bdApply(quiet = false) {
   const r = (n) => +(+n).toFixed(2);
   for (const d of [info.imgDecl, info.selDecl]) if (d) S.edits.set(d.id, imageValue(d, d.file, `${r(BD.st.x)}px ${r(BD.st.y)}px`));
   if (info.insDecl) S.edits.set(info.insDecl.id, BD.ins.map((n) => `${r(n)}px`).join(' '));
-  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides, item: BD.item });
+  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides, item: BD.item, w: BD.w, h: BD.h, st: { ...BD.st }, ins: [...BD.ins] });
   if (quiet) return;
   renderPanel(); renderPreview();
   toast('말풍선을 적용했어요.');
@@ -1266,7 +1296,7 @@ async function trimTransparent(bm) {
   return createImageBitmap(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
 }
 
-const userLayers = (stem) => (S.compose.get(stem)?.layers || []).filter((l) => l.kind === 'image');
+const userLayers = (stem) => (S.compose.get(stem)?.layers || []).filter((l) => l.kind === 'image' || l.own);
 /** 말풍선 하나를 고른 색의 말풍선 그림 + 사용자가 올린 그림으로 다시 만든다 (예시 캐릭터는 넣지 않는다) */
 async function buildSlot(slot) {
   const item = libItem(slot, W.color);
@@ -1278,11 +1308,13 @@ async function buildSlot(slot) {
   BD.slot = slot; BD.info = bubbleInfo(slot.stem); BD.w = bm.width; BD.h = bm.height;
   BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
   BD.ins = [...item.ins];
-  const body = await libLayers(item);
+  const hasOwn = keep.some((l) => l.own);
+  const body = hasOwn ? [] : await libLayers(item);
   // 원래 순서 유지: 말풍선보다 뒤에 있던 그림은 뒤에
   const bi = saved ? saved.layers.findIndex((l) => l.kind === 'body' || l.kind === 'lib') : -1;
   const before = bi > 0 ? saved.layers.slice(0, bi).filter((l) => keep.includes(l)) : [];
   BD.layers = [...before, ...body, ...keep.filter((l) => !before.includes(l))];
+  if (hasOwn && saved) { BD.w = saved.w || BD.w; BD.h = saved.h || BD.h; BD.st = saved.st || BD.st; BD.ins = saved.ins || BD.ins; }
   BD.charGuides = await libGuides(item);
   BD.item = item;
   BD.sel = -1;
