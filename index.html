@@ -17,42 +17,54 @@
   <button class="primary" id="finishBtn" hidden>테마 완성</button>
 </header>
 
-<!-- 처음 화면: 템플릿 고르기 -->
+<!-- 처음 화면: 왼쪽 큰 미리보기 + 오른쪽 목록 -->
 <main id="home">
-  <section class="intro">
-    <h1>마음에 드는 모양을 골라<br>내 사진을 올려 보세요</h1>
-    <p>빛날희 테마의 말풍선을 그대로 가져왔어요. 예시 캐릭터 자리에 내 캐릭터를 올리면 나만의 카톡테마가 완성돼요.</p>
-  </section>
-  <section>
-    <div class="section-head">
-      <h2>템플릿으로 시작하기</h2>
-    </div>
-    <div class="grid" id="templateGrid"><p class="muted">템플릿을 불러오는 중…</p></div>
-  </section>
-  <section class="own">
-    <h2>가지고 있는 테마 파일로 시작하기</h2>
-    <p class="muted">아이폰 테마(.ktheme)를 넣으면 바로 편집할 수 있어요. 같은 테마의 갤럭시 파일(.apk)도 넣으면 갤럭시용도 함께 만들어요.</p>
-    <div class="own-row">
-      <label class="file-btn">아이폰 .ktheme 고르기<input type="file" id="ownIos" accept=".ktheme,.zip" hidden></label>
-      <label class="file-btn ghost">갤럭시 .apk 고르기 (선택)<input type="file" id="ownApk" accept=".apk" hidden></label>
-      <span class="muted" id="ownApkName"></span>
+  <section class="hm-show">
+    <div class="hm-frame"><img id="hmImg" alt=""></div>
+    <div class="hm-meta">
+      <p class="hm-step">STEP 1 · 모양 고르기</p>
+      <h1 id="hmName">템플릿을 불러오는 중…</h1>
+      <p class="muted" id="hmDesc">오른쪽 목록에서 모양을 골라 보세요.</p>
+      <button class="primary big" id="hmStart" disabled>이 모양으로 만들기 →</button>
     </div>
   </section>
+  <aside class="hm-list">
+    <h2>모양 <span class="muted small" id="hmCount"></span></h2>
+    <ol id="templateGrid" class="hm-ol"></ol>
+    <div class="own">
+      <p class="own-t">가지고 있는 테마 파일로 시작</p>
+      <p class="muted small">아이폰 테마(.ktheme)를 넣으면 바로 편집할 수 있어요. 같은 테마의 갤럭시 파일(.apk)도 함께 넣으면 갤럭시용도 만들어요.</p>
+      <div class="own-row">
+        <label class="file-btn">.ktheme 고르기<input type="file" id="ownIos" accept=".ktheme,.zip" hidden></label>
+        <label class="file-btn ghost">.apk (선택)<input type="file" id="ownApk" accept=".apk" hidden></label>
+      </div>
+      <span class="muted small" id="ownApkName"></span>
+    </div>
+  </aside>
 </main>
 
-<!-- 편집 화면 -->
+<!-- 편집 화면: 왼쪽 단계 / 가운데 작업 / 오른쪽 미리보기 -->
 <main id="editor" hidden>
-  <div class="stage">
-    <div class="phones" id="phones"></div>
-  </div>
-  <aside class="panel">
-    <nav class="tabs" id="tabs">
-      <button data-g="friends" class="on">친구탭</button>
-      <button data-g="chat">채팅방</button>
-      <button data-g="lock">잠금화면</button>
-      <button data-g="etc">기타</button>
-    </nav>
+  <nav class="steps" id="tabs">
+    <button data-g="bubble" class="on"><b>1</b><span>말풍선</span></button>
+    <button data-g="chat"><b>2</b><span>채팅방</span></button>
+    <button data-g="friends"><b>3</b><span>친구목록·하단바</span></button>
+    <button data-g="lock"><b>4</b><span>잠금화면</span></button>
+    <button data-g="color"><b>5</b><span>색</span></button>
+    <button data-g="etc"><b>6</b><span>기타</span></button>
+    <button data-g="done"><b>✓</b><span>받기</span></button>
+  </nav>
+  <section class="work">
+    <header class="work-head"><h2 id="stepTitle"></h2><p class="muted small" id="stepDesc"></p></header>
     <div class="panel-body" id="panelBody"></div>
+    <footer class="work-foot">
+      <button class="ghost" id="prevStep">← 이전</button>
+      <button class="primary" id="nextStep">다음 →</button>
+    </footer>
+  </section>
+  <aside class="live">
+    <p class="live-t">실시간 미리보기</p>
+    <div class="phones" id="phones"></div>
   </aside>
 </main>
 
