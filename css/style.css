@@ -334,3 +334,10 @@ button.swatch { cursor: pointer; }
 .pick-line { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .pick-line .pick { flex: none; width: 104px; }
 .pick-line .pick .sub { text-align: center; }
+/* 말풍선 고르기: 모두 가운데 정렬 */
+#pickDlg .dlg { text-align: center; }
+#pickDlg .pick-head { justify-content: center; position: relative; }
+#pickDlg .pick-head .icon-btn { position: absolute; right: 0; }
+#pickDlg .chips { justify-content: center; }
+.pick-name { text-align: center; }
+.pick-line { justify-content: center; flex-wrap: wrap; overflow: visible; }
