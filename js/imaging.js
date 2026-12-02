@@ -72,7 +72,7 @@ export function pngChunks(u8) {
   return out;
 }
 
-import { crc32, concat } from './zip.js?v=202612021752';
+import { crc32, concat } from './zip.js?v=202612021753';
 
 function chunkBytes(type, data) {
   const head = new Uint8Array(8);
