@@ -827,11 +827,23 @@ function pickRender() {
   const seen = new Set();
   const uniq = list.filter(({ b }) => { const k = b.original ? b.file : `${norm(b)}|${b.group}|${b.color}`; if (seen.has(k)) return false; seen.add(k); return true; });
   list.length = 0; list.push(...uniq);
-  // 지금 고치는 말풍선과 같은 종류(기본/연달아)를 앞에
+  // 지금 고치는 말풍선과 같은 종류(기본/연달아)만, 같은 모양끼리 한 줄로
   const g = /02$/.test(BD.slot.stem) ? '2' : '1';
-  list.sort((x, y) => (x.b.group === g ? 0 : 1) - (y.b.group === g ? 0 : 1));
-  $('#pickGrid').innerHTML = list.map(({ b, i }) => `<button type="button" class="pick" data-i="${i}" title="${esc(b.shape)} · ${esc(b.colorName)}">
-      <span class="im"><img src="${b.file}" alt="" loading="lazy"></span><span class="nm">${esc(b.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, ''))}</span><span class="sub">${b.group === '1' ? '기본' : '연달아'} · ${esc(b.original ? (b.shape.match(/ (핑크|블루|그린|옐로우|화이트|크림)$/)?.[1] || '원래') + ' (원래 색)' : b.colorName)}</span></button>`).join('')
+  const VAR = / (핑크|블루|그린|옐로우|화이트|크림)$/;
+  const rows = new Map();
+  for (const it of list) {
+    if (it.b.group !== g) continue;
+    const k = norm(it.b);
+    if (!rows.has(k)) rows.set(k, []);
+    rows.get(k).push(it);
+  }
+  const corder = LIB.colors.map((c) => c.id);
+  const rank = ({ b }) => (b.original ? -1 : corder.indexOf(b.color));
+  // 지금 템플릿 모양이 맨 위
+  const mine = S.tpl.id;
+  const keys = [...rows.keys()].sort((x, y) => (rows.get(y).some(({ b }) => b.tid === mine) ? 1 : 0) - (rows.get(x).some(({ b }) => b.tid === mine) ? 1 : 0));
+  $('#pickGrid').innerHTML = keys.map((k) => `<div class="pick-row"><p class="pick-name">${esc(k)}</p><div class="pick-line">${rows.get(k).sort((x, y) => rank(x) - rank(y)).map(({ b, i }) =>
+    `<button type="button" class="pick" data-i="${i}" title="${esc(k)} · ${esc(b.colorName)}"><span class="im"><img src="${b.file}" alt="" loading="lazy"></span><span class="sub">${esc(b.original ? (b.shape.match(VAR)?.[1] || '원래 색') : b.colorName)}</span></button>`).join('')}</div></div>`).join('')
     || '<p class="muted">이 색의 말풍선이 아직 없어요.</p>';
 }
 $('#pickChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickColor = b.dataset.c; pickRender(); });

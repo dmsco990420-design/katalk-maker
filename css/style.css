@@ -326,3 +326,11 @@ button.swatch { cursor: pointer; }
 .dlg.inline .bd-add { order: -1; }
 .dlg.inline .bd-add button { flex: none; padding: 10px 16px; font-size: 14px; }
 .dlg.inline .bd-side { gap: 8px; }
+
+/* 말풍선 고르기: 같은 모양끼리 한 줄 */
+#pickGrid.pick-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.pick-row { display: grid; gap: 6px; }
+.pick-name { margin: 0; font-size: 13px; font-weight: 700; }
+.pick-line { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.pick-line .pick { flex: none; width: 104px; }
+.pick-line .pick .sub { text-align: center; }
