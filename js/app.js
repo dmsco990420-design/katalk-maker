@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021745';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021748';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021745';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021745';
-import { bakeApk } from './apk.js?v=202612021745';
+} from './theme.js?v=202612021748';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021748';
+import { bakeApk } from './apk.js?v=202612021748';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -828,7 +828,7 @@ function drawLayers(g, D, editor) {
     const [t, l, b, r] = BD.ins;
     const x0 = l * k, y0 = t * k, x1 = BD.w - r * k, y1 = BD.h - b * k, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     g.fillStyle = '#fff'; g.lineWidth = 1.5 * px; g.strokeStyle = '#1d5fa3';
-    for (const [x, y] of [[mx, y0], [mx, y1], [x0, my], [x1, my]]) { g.fillRect(x - 4 * px, y - 4 * px, 8 * px, 8 * px); g.strokeRect(x - 4 * px, y - 4 * px, 8 * px, 8 * px); }
+    for (const [x, y] of [[mx, y0], [mx, y1], [x0, my], [x1, my], [x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { g.fillRect(x - 4 * px, y - 4 * px, 8 * px, 8 * px); g.strokeRect(x - 4 * px, y - 4 * px, 8 * px, 8 * px); }
     g.strokeStyle = '#c62f36'; g.beginPath(); g.arc(BD.st.x * k, BD.st.y * k, 5 * px, 0, Math.PI * 2); g.fill(); g.stroke();
   }
   const s = BD.layers[BD.sel];
@@ -1200,6 +1200,12 @@ $('#bdPick').onclick = async () => {
     const sx = BD.st.x * k, sy = BD.st.y * k;
     if (Math.abs(p.x - sx) < tol * 1.3 && Math.abs(p.y - sy) < tol * 1.3) return 'st';
     const inY = p.y > y0 - tol && p.y < y1 + tol, inX = p.x > x0 - tol && p.x < x1 + tol;
+    // 꼭짓점: 두 변을 같이 (대각선으로)
+    const nx0 = Math.abs(p.x - x0) < tol, nx1 = Math.abs(p.x - x1) < tol, ny0 = Math.abs(p.y - y0) < tol, ny1 = Math.abs(p.y - y1) < tol;
+    if (nx0 && ny0) return 'i0,i1';
+    if (nx1 && ny0) return 'i0,i3';
+    if (nx0 && ny1) return 'i2,i1';
+    if (nx1 && ny1) return 'i2,i3';
     if (inX && Math.abs(p.y - y0) < tol) return 'i0';
     if (inX && Math.abs(p.y - y1) < tol) return 'i2';
     if (inY && Math.abs(p.x - x0) < tol) return 'i1';
@@ -1210,7 +1216,7 @@ $('#bdPick').onclick = async () => {
     if (p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1) return 'box';
     return null;
   };
-  const CUR = { box: 'move', st: 'move', sx: 'ew-resize', sy: 'ns-resize', i0: 'ns-resize', i2: 'ns-resize', i1: 'ew-resize', i3: 'ew-resize' };
+  const CUR = { 'i0,i1': 'nwse-resize', 'i2,i3': 'nwse-resize', 'i0,i3': 'nesw-resize', 'i2,i1': 'nesw-resize', box: 'move', st: 'move', sx: 'ew-resize', sy: 'ns-resize', i0: 'ns-resize', i2: 'ns-resize', i1: 'ew-resize', i3: 'ew-resize' };
   cv.addEventListener('pointermove', (e) => {
     if (drag || mdrag || cdrag || rdrag) return;
     const p = pt(e);
@@ -1284,10 +1290,11 @@ $('#bdPick').onclick = async () => {
       if (h === 'st' || h === 'sy') BD.st.y = r2(Math.min(H3 - 1, Math.max(1, mdrag.st.y + dy)));
       if (h[0] === 'i' || h === 'box') {
         const ins = [...mdrag.ins];
-        if (h === 'i0') ins[0] = Math.max(0, Math.min(ins[0] + dy, H3 - ins[2] - 4));
-        if (h === 'i2') ins[2] = Math.max(0, Math.min(ins[2] - dy, H3 - ins[0] - 4));
-        if (h === 'i1') ins[1] = Math.max(0, Math.min(ins[1] + dx, W3 - ins[3] - 4));
-        if (h === 'i3') ins[3] = Math.max(0, Math.min(ins[3] - dx, W3 - ins[1] - 4));
+        const hs = h.split(',');
+        if (hs.includes('i0')) ins[0] = Math.max(0, Math.min(ins[0] + dy, H3 - ins[2] - 4));
+        if (hs.includes('i2')) ins[2] = Math.max(0, Math.min(ins[2] - dy, H3 - ins[0] - 4));
+        if (hs.includes('i1')) ins[1] = Math.max(0, Math.min(ins[1] + dx, W3 - ins[3] - 4));
+        if (hs.includes('i3')) ins[3] = Math.max(0, Math.min(ins[3] - dx, W3 - ins[1] - 4));
         if (h === 'box') {
           const mx = Math.max(-ins[1], Math.min(dx, ins[3])), my = Math.max(-ins[0], Math.min(dy, ins[2]));
           ins[1] += mx; ins[3] -= mx; ins[0] += my; ins[2] -= my;
