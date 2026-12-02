@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021602';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021603';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021602';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021602';
-import { bakeApk } from './apk.js?v=202612021602';
+} from './theme.js?v=202612021603';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021603';
+import { bakeApk } from './apk.js?v=202612021603';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -454,6 +454,7 @@ function renderPreview() {
   const recvText = color([['MessageCellStyle-Receive', '-ios-text-color']], '#191919');
   const meta = color([['HeaderStyle-Main', '-ios-text-color']], '#8a8a8a');
   const R = 'MessageCellStyle-Receive', Sd = 'MessageCellStyle-Send';
+  const headText = color([['HeaderStyle-Main', '-ios-text-color']], '#191919');
   const inBg = color([['InputBarStyle-Chat', 'background-color']], '#ffffff');
   const sendBg = color([['InputBarStyle-Chat', '-ios-send-normal-background-color']], '#fee500');
   const sendFg = color([['InputBarStyle-Chat', '-ios-send-normal-foreground-color']], '#191919');
@@ -462,6 +463,15 @@ function renderPreview() {
   const cover = `
     <div class="pv pv-cover" style="background-color:${chatBg};${chatImg ? `background-image:url('${chatImg}')` : ''}">
       <div class="pv-title"><small>(iOS/AND) 아이폰/갤럭시 카톡테마</small><b>${esc(name)}</b><b>카카오톡 테마</b></div>
+      <div class="pv-chathead" style="color:${headText}">
+        <div class="pv-ch-top">
+          <span class="pv-ch-pill">‹ 355</span>
+          <span class="pv-ch-name"><b>BITNALHEE</b><small><i></i>보통 · 안해 응답</small></span>
+          <span class="pv-ch-pill">⌕ ☰</span>
+        </div>
+        <div class="pv-ch-notice">서비스 품질 관리를 위한 <u>대화내역 보관안내</u></div>
+        <div class="pv-ch-date">2026년 11월 10일 화요일 ›</div>
+      </div>
       <div class="pv-chat">
         <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
         <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>

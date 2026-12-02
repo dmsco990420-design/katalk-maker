@@ -373,3 +373,15 @@ button.swatch { cursor: pointer; }
 .pv-plus { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: rgba(0,0,0,.06); }
 .pv-field { flex: 1; font-size: 14px; color: #9a9a9a; }
 .pv-send { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 700; }
+/* 채팅방 위쪽 (이름·안내·날짜) — 친구목록 글자색(HeaderStyle-Main)을 따라 바뀜 */
+.pv-chathead { display: none; }
+.wz-prev .pv-cover .pv-title { display: none; }
+.wz-prev .pv-chathead { display: grid; gap: 10px; padding: 12px 12px 4px; justify-items: center; }
+.pv-ch-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.pv-ch-pill { border: 1px solid currentColor; opacity: .55; border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+.pv-ch-name { display: grid; justify-items: center; line-height: 1.25; }
+.pv-ch-name b { font-size: 14px; }
+.pv-ch-name small { font-size: 10px; opacity: .8; display: flex; align-items: center; gap: 4px; }
+.pv-ch-name small i { width: 6px; height: 6px; border-radius: 50%; background: #4cc26b; display: inline-block; }
+.pv-ch-notice { font-size: 11px; opacity: .85; }
+.pv-ch-date { font-size: 11px; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.12); }
