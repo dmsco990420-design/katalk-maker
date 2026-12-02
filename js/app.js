@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021540';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021545';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021540';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021540';
-import { bakeApk } from './apk.js?v=202612021540';
+} from './theme.js?v=202612021545';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021545';
+import { bakeApk } from './apk.js?v=202612021545';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -449,11 +449,11 @@ function renderPreview() {
     <div class="pv pv-cover" style="background-color:${chatBg};${chatImg ? `background-image:url('${chatImg}')` : ''}">
       <div class="pv-title"><small>(iOS/AND) 아이폰/갤럭시 카톡테마</small><b>${esc(name)}</b><b>카카오톡 테마</b></div>
       <div class="pv-chat">
-        <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
-        <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>
+        <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 카카오톡 테마', sendText)}</div>
+        <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy KakaoTalk Theme', sendText)}</div>
         <div class="gap"></div>
-        <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${time(false)}</div>
-        <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
+        <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '아이폰·갤럭시 테마 미리보기', recvText)}${time(false)}</div>
+        <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', 'iPhone·Galaxy theme preview', recvText)}${time(false)}</div>
       </div>
     </div>`;
 
@@ -631,7 +631,7 @@ async function composerCore(slot) {
     await loadLib();
     const item = libItem(slot, W ? W.color : 'orig');
     // 4단계 만들기: 판은 비워 두고 예시 사진만 흐리게. 말풍선·캐릭터는 직접 골라 올린다
-    if (W && /01$/.test(slot.stem)) BD.layers = [];
+    if (W) BD.layers = [];
     else BD.layers = item ? await libLayers(item) : [await newBodyLayer(orig)];
     BD.charGuides = item ? await libGuides(item) : [];
   }
@@ -799,7 +799,7 @@ $('#bdAddPhoto').onclick = () => {
       }
       const layer = { id: ++layerSeq, kind: 'image', name: f.name, src: bm, bw: bm.width, bh: bm.height, s, x, y, flip: false };
       // 손이 말풍선 앞에 오는 모양(책상·팻말)은 캐릭터를 말풍선 뒤에 둔다
-      if (it && it.front) { BD.layers.unshift(layer); BD.sel = 0; } else { BD.layers.push(layer); BD.sel = BD.layers.length - 1; }
+      if (it && (it.front || it.behind)) { BD.layers.unshift(layer); BD.sel = 0; } else { BD.layers.push(layer); BD.sel = BD.layers.length - 1; }
     }
     bdLayersUi(); bdDraw();
   };
@@ -1314,9 +1314,9 @@ $('#wiz').addEventListener('click', async (e) => {
   const g = e.target.closest('[data-go]');
   if (g && wzStep === 2 && +g.dataset.go === 3) {
     clearTimeout(BD.t); await bdApply(true);
-    const miss = ['chatroomBubbleSend01', 'chatroomBubbleReceive01'].filter((x) => bubbleSlots().some((s) => s.stem === x) && !hasBubble(x));
+    const miss = ['chatroomBubbleSend01', 'chatroomBubbleSend02', 'chatroomBubbleReceive01', 'chatroomBubbleReceive02'].filter((x) => bubbleSlots().some((s) => s.stem === x) && !hasBubble(x));
     if (miss.length) {
-      toast(`${miss.map((x) => (x.includes('Send') ? '내 말풍선' : '상대 말풍선')).join('·')}에 말풍선을 골라 주세요. "말풍선 고르기"나 "내 말풍선 그림 올리기"로 올릴 수 있어요.`, 5000);
+      toast(`${miss.map((x) => (x.includes('Send') ? '내 ' : '상대 ') + (/01$/.test(x) ? '첫 말풍선' : '이어지는 말풍선')).join(', ')}에 말풍선을 골라 주세요. "말풍선 고르기"나 "내 말풍선 그림 올리기"로 올릴 수 있어요.`, 5000);
       await mountSide(miss[0]);
       return;
     }
@@ -1415,8 +1415,7 @@ async function enterCharStep() {
   // 템플릿에 그려져 있던 예시 캐릭터는 실제 말풍선에서 빼고, 편집 화면에서만 흐리게 보여 준다
   for (const slot of bubbleSlots()) {
     if (S.compose.has(slot.stem)) continue;
-    if (/01$/.test(slot.stem)) { await composerCore(slot); await bdApply(true); }
-    else await buildSlot(slot);
+    await composerCore(slot); await bdApply(true);
   }
   await mountSide(wzSide);
   renderPreview();
