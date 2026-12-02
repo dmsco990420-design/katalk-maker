@@ -778,7 +778,7 @@ $('#bdAddPhoto').onclick = () => {
   };
   inp.click();
 };
-$('#bdAddShape').onclick = () => {
+if ($('#bdAddShape')) $('#bdAddShape').onclick = () => {
   BD.layers.unshift(newShapeLayer('#ffffff', '#d5d5d5'));
   BD.sel = 0; bdLayersUi(); bdDraw();
 };
@@ -856,7 +856,7 @@ $('#pickGrid').addEventListener('click', async (e) => {
   BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
   BD.ins = [...item.ins];
   const fresh = await libLayers(item);
-  const keep = BD.layers.filter((l) => l.kind !== 'body' && l.kind !== 'lib' && l.kind !== 'char');
+  const keep = BD.layers.filter((l) => l.kind === 'image');
   BD.layers = [...fresh, ...keep];
   BD.sel = 0;
   BD.charGuides = await libGuides(item);
@@ -1266,7 +1266,7 @@ async function trimTransparent(bm) {
   return createImageBitmap(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
 }
 
-const userLayers = (stem) => (S.compose.get(stem)?.layers || []).filter((l) => l.kind === 'image' || l.kind === 'shape');
+const userLayers = (stem) => (S.compose.get(stem)?.layers || []).filter((l) => l.kind === 'image');
 /** 말풍선 하나를 고른 색의 말풍선 그림 + 사용자가 올린 그림으로 다시 만든다 (예시 캐릭터는 넣지 않는다) */
 async function buildSlot(slot) {
   const item = libItem(slot, W.color);
