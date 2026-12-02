@@ -8785,10 +8785,10 @@
 "side": "Send",
 "group": "1",
 "tid": "t16",
-"char": "bubbles/t15-s1-char.png",
+"char": "bubbles/t16-s1-char.png",
 "front": null,
 "shape": "서 있는 캐릭터",
-"ex": "bubbles/t15-s1-orig-ex.png",
+"ex": "bubbles/t16-s1-ex.png",
 "hidden": true
 },
 {
@@ -8812,10 +8812,10 @@
 "side": "Send",
 "group": "2",
 "tid": "t16",
-"char": "bubbles/t15-s1-char.png",
+"char": "bubbles/t16-s2-char.png",
 "front": null,
 "shape": "서 있는 캐릭터",
-"ex": "bubbles/t15-s1-orig-ex.png",
+"ex": "bubbles/t16-s2-ex.png",
 "hidden": true
 },
 {
@@ -8839,10 +8839,10 @@
 "side": "Receive",
 "group": "1",
 "tid": "t16",
-"char": "bubbles/t15-r1-char.png",
+"char": "bubbles/t16-r1-char.png",
 "front": null,
 "shape": "서 있는 캐릭터",
-"ex": "bubbles/t15-r1-orig-ex.png",
+"ex": "bubbles/t16-r1-ex.png",
 "hidden": true
 },
 {
@@ -8866,10 +8866,10 @@
 "side": "Receive",
 "group": "2",
 "tid": "t16",
-"char": "bubbles/t15-r1-char.png",
+"char": "bubbles/t16-r2-char.png",
 "front": null,
 "shape": "서 있는 캐릭터",
-"ex": "bubbles/t15-r1-orig-ex.png",
+"ex": "bubbles/t16-r2-ex.png",
 "hidden": true
 }
 ]
