@@ -341,3 +341,6 @@ button.swatch { cursor: pointer; }
 #pickDlg .chips { justify-content: center; }
 .pick-name { text-align: center; }
 .pick-line { justify-content: center; flex-wrap: wrap; overflow: visible; }
+.pick-line { gap: 6px; }
+.pick-line .pick { width: 88px; padding: 6px; }
+.pick-line .pick .sub { font-size: 11px; }
