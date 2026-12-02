@@ -1740,17 +1740,17 @@
 },
 {
 "file": "bubbles/t06-r1-orig.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1766,17 +1766,17 @@
 },
 {
 "file": "bubbles/t06-r1-black.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1792,17 +1792,17 @@
 },
 {
 "file": "bubbles/t06-r1-pink.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1818,17 +1818,17 @@
 },
 {
 "file": "bubbles/t06-r1-orange.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1844,17 +1844,17 @@
 },
 {
 "file": "bubbles/t06-r1-yellow.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1870,17 +1870,17 @@
 },
 {
 "file": "bubbles/t06-r1-green.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1896,17 +1896,17 @@
 },
 {
 "file": "bubbles/t06-r1-sky.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -1922,17 +1922,17 @@
 },
 {
 "file": "bubbles/t06-r1-purple.png",
-"w": 189,
-"h": 169,
+"w": 185,
+"h": 177,
 "st": [
-41.0,
-18.5
+41.5,
+44.5
 ],
 "ins": [
-12.5,
+40.5,
 28.5,
-33.5,
-9.5
+9.5,
+7.5
 ],
 "side": "Receive",
 "group": "1",
@@ -2156,23 +2156,23 @@
 },
 {
 "file": "bubbles/t06-s1-orig.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "white",
 "colorName": "원래 색",
@@ -2182,23 +2182,23 @@
 },
 {
 "file": "bubbles/t06-s1-black.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "black",
 "colorName": "검정",
@@ -2208,23 +2208,23 @@
 },
 {
 "file": "bubbles/t06-s1-pink.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "pink",
 "colorName": "핑크",
@@ -2234,23 +2234,23 @@
 },
 {
 "file": "bubbles/t06-s1-orange.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "orange",
 "colorName": "주황",
@@ -2260,23 +2260,23 @@
 },
 {
 "file": "bubbles/t06-s1-yellow.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "yellow",
 "colorName": "노랑",
@@ -2286,23 +2286,23 @@
 },
 {
 "file": "bubbles/t06-s1-green.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "green",
 "colorName": "연두",
@@ -2312,23 +2312,23 @@
 },
 {
 "file": "bubbles/t06-s1-sky.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "sky",
 "colorName": "하늘",
@@ -2338,23 +2338,23 @@
 },
 {
 "file": "bubbles/t06-s1-purple.png",
-"w": 188,
-"h": 152,
+"w": 185,
+"h": 172,
 "st": [
-17.5,
-38.5
+23.5,
+44.5
 ],
 "ins": [
-32.5,
-7.5,
-6.5,
-23.0
+39.5,
+8.5,
+7.0,
+22.5
 ],
 "side": "Send",
 "group": "1",
 "tid": "t06",
 "char": "bubbles/t06-s1-char.png",
-"front": "bubbles/t06-s1-front.png",
+"front": null,
 "shape": "메신저 창",
 "color": "purple",
 "colorName": "보라",
