@@ -536,6 +536,7 @@ const darken = (hex, t) => { const c = parseColor(hex); return toPicker({ r: c.r
 // 말풍선은 말풍선만 깐다. 예시 캐릭터는 결과에 들어가지 않는 '자리 안내'로만 흐리게 보여 준다
 async function libLayers(item) {
   const body = await newBodyLayer(new Uint8Array(await (await fetch(item.file)).arrayBuffer()));
+  body.sel = item.sel || null;
   body.name = `말풍선 · ${item.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, '')} · ${item.colorName}`;
   return [body];
 }
@@ -797,7 +798,7 @@ $('#bdCenter').onclick = () => { const l = BD.layers[BD.sel]; if (!l) return; l.
 const reshape = () => {
   const l = BD.layers[BD.sel]; if (!l || (l.kind !== 'shape' && l.kind !== 'body')) return;
   l.fill = $('#bdFill').value; l.line = $('#bdLine').value;
-  if (l.kind === 'body') recolorBody(l);
+  if (l.kind === 'body') { recolorBody(l); l.recolored = true; }
   else l.src = shapeCanvas(BD.w, BD.h, BD.ins, l.fill, l.line);
   bdLayersUi(); bdDraw();
 };
@@ -909,16 +910,25 @@ async function bdApply(quiet = false) {
   const { slot, info } = BD;
   const comp = bdComposite();
   const png = await canvasToPng(comp);
-  const paths = [slot.path];
+  // 눌렀을 때 그림: 말풍선 그림에 '눌렀을 때' 판이 따로 있으면 그걸로 바꿔 끼워 만든다
+  let selComp = comp, selPng = png;
+  const bodyL = BD.layers.find((l) => (l.kind === 'body' || l.kind === 'lib') && l.sel && !l.recolored);
+  if (bodyL) {
+    const sb = await createImageBitmap(await (await fetch(bodyL.sel)).blob());
+    const keep = bodyL.src; bodyL.src = sb;
+    selComp = bdComposite(); bodyL.src = keep;
+    selPng = await canvasToPng(selComp);
+  }
   const selPath = info.selDecl && findPath(info.selDecl.file);
-  if (selPath) paths.push(selPath);
-  for (const p of paths) {
+  const put = (p, data) => {
     const old = S.replaced.get(p);
     if (old) URL.revokeObjectURL(old.url);
-    S.replaced.set(p, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
-  }
+    S.replaced.set(p, { png: data, url: URL.createObjectURL(new Blob([data], { type: 'image/png' })) });
+  };
+  put(slot.path, png);
+  if (selPath && selPath !== slot.path) put(selPath, selPng);
   S.sources.set(slot.stem, { bitmap: comp, fit: 'contain' });
-  S.sources.set(slot.stem + 'Selected', { bitmap: comp, fit: 'contain' });
+  S.sources.set(slot.stem + 'Selected', { bitmap: selComp, fit: 'contain' });
   const r = (n) => +(+n).toFixed(2);
   for (const d of [info.imgDecl, info.selDecl]) if (d) S.edits.set(d.id, imageValue(d, d.file, `${r(BD.st.x)}px ${r(BD.st.y)}px`));
   if (info.insDecl) S.edits.set(info.insDecl.id, BD.ins.map((n) => `${r(n)}px`).join(' '));

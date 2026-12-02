@@ -5,6 +5,10 @@
 "name": "하양"
 },
 {
+"id": "gray",
+"name": "회색"
+},
+{
 "id": "black",
 "name": "검정"
 },
@@ -2910,870 +2914,6 @@
 "char": null,
 "front": null,
 "shape": "메신저 창",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-orig.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t07-r1-white.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-black.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-pink.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-orange.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-yellow.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-green.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-sky.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t07-r1-purple.png",
-"w": 224,
-"h": 249,
-"st": [
-63.0,
-59.0
-],
-"ins": [
-54.65,
-16.5,
-15.55,
-11.6
-],
-"side": "Receive",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-r1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-orig.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t07-r2-white.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-black.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-pink.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-orange.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-yellow.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-green.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-sky.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t07-r2-purple.png",
-"w": 88,
-"h": 111,
-"st": [
-17.0,
-20.0
-],
-"ins": [
-15.32,
-17.75,
-8.88,
-12.42
-],
-"side": "Receive",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-orig.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t07-s1-white.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-black.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-pink.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-orange.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-yellow.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-green.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-sky.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t07-s1-purple.png",
-"w": 224,
-"h": 249,
-"st": [
-12.0,
-59.0
-],
-"ins": [
-54.65,
-11.71,
-15.55,
-16.38
-],
-"side": "Send",
-"group": "1",
-"tid": "t07",
-"char": "bubbles/t07-s1-char.png",
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-orig.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t07-s2-white.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-black.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-pink.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-orange.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-yellow.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-green.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-sky.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t07-s2-purple.png",
-"w": 88,
-"h": 111,
-"st": [
-12.0,
-20.0
-],
-"ins": [
-15.32,
-12.42,
-8.88,
-17.75
-],
-"side": "Send",
-"group": "2",
-"tid": "t07",
-"char": null,
-"front": null,
-"shape": "책상 앞 캐릭터",
 "color": "purple",
 "colorName": "보라",
 "original": false
@@ -7712,6 +6852,1098 @@
 "shape": "자격증 카드",
 "color": "pink",
 "colorName": "핑크",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-orig.png",
+"sel": "bubbles/t07-s1-orig-sel.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-white.png",
+"sel": "bubbles/t07-s1-white-sel.png",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-black.png",
+"sel": "bubbles/t07-s1-black-sel.png",
+"color": "black",
+"colorName": "검정",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-pink.png",
+"sel": "bubbles/t07-s1-pink-sel.png",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-orange.png",
+"sel": "bubbles/t07-s1-orange-sel.png",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-yellow.png",
+"sel": "bubbles/t07-s1-yellow-sel.png",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-green.png",
+"sel": "bubbles/t07-s1-green-sel.png",
+"color": "green",
+"colorName": "연두",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-sky.png",
+"sel": "bubbles/t07-s1-sky-sel.png",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+12.0,
+59.0
+],
+"ins": [
+54.65,
+11.71,
+15.55,
+16.38
+],
+"side": "Send",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-s1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s1-purple.png",
+"sel": "bubbles/t07-s1-purple-sel.png",
+"color": "purple",
+"colorName": "보라",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-orig.png",
+"sel": "bubbles/t07-s2-orig-sel.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-white.png",
+"sel": "bubbles/t07-s2-white-sel.png",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-black.png",
+"sel": "bubbles/t07-s2-black-sel.png",
+"color": "black",
+"colorName": "검정",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-pink.png",
+"sel": "bubbles/t07-s2-pink-sel.png",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-orange.png",
+"sel": "bubbles/t07-s2-orange-sel.png",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-yellow.png",
+"sel": "bubbles/t07-s2-yellow-sel.png",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-green.png",
+"sel": "bubbles/t07-s2-green-sel.png",
+"color": "green",
+"colorName": "연두",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-sky.png",
+"sel": "bubbles/t07-s2-sky-sel.png",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+12.0,
+23.0
+],
+"ins": [
+15.5,
+11.7,
+9.4,
+16.4
+],
+"side": "Send",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-s2-purple.png",
+"sel": "bubbles/t07-s2-purple-sel.png",
+"color": "purple",
+"colorName": "보라",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-orig.png",
+"sel": "bubbles/t07-r1-orig-sel.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-white.png",
+"sel": "bubbles/t07-r1-white-sel.png",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-black.png",
+"sel": "bubbles/t07-r1-black-sel.png",
+"color": "black",
+"colorName": "검정",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-pink.png",
+"sel": "bubbles/t07-r1-pink-sel.png",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-orange.png",
+"sel": "bubbles/t07-r1-orange-sel.png",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-yellow.png",
+"sel": "bubbles/t07-r1-yellow-sel.png",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-green.png",
+"sel": "bubbles/t07-r1-green-sel.png",
+"color": "green",
+"colorName": "연두",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-sky.png",
+"sel": "bubbles/t07-r1-sky-sel.png",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"w": 224,
+"h": 249,
+"st": [
+63.0,
+59.0
+],
+"ins": [
+54.65,
+16.5,
+15.55,
+11.6
+],
+"side": "Receive",
+"group": "1",
+"tid": "t07",
+"char": "bubbles/t07-r1-char.png",
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r1-purple.png",
+"sel": "bubbles/t07-r1-purple-sel.png",
+"color": "purple",
+"colorName": "보라",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-orig.png",
+"sel": "bubbles/t07-r2-orig-sel.png",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-white.png",
+"sel": "bubbles/t07-r2-white-sel.png",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-black.png",
+"sel": "bubbles/t07-r2-black-sel.png",
+"color": "black",
+"colorName": "검정",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-pink.png",
+"sel": "bubbles/t07-r2-pink-sel.png",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-orange.png",
+"sel": "bubbles/t07-r2-orange-sel.png",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-yellow.png",
+"sel": "bubbles/t07-r2-yellow-sel.png",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-green.png",
+"sel": "bubbles/t07-r2-green-sel.png",
+"color": "green",
+"colorName": "연두",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-sky.png",
+"sel": "bubbles/t07-r2-sky-sel.png",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"w": 224,
+"h": 111,
+"st": [
+63.0,
+23.0
+],
+"ins": [
+15.5,
+16.5,
+9.4,
+11.6
+],
+"side": "Receive",
+"group": "2",
+"tid": "t07",
+"char": null,
+"front": null,
+"shape": "직장인 가나디",
+"file": "bubbles/t07-r2-purple.png",
+"sel": "bubbles/t07-r2-purple-sel.png",
+"color": "purple",
+"colorName": "보라",
+"original": false
+},
+{
+"file": "bubbles/t09-s1-gray.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "gray",
+"colorName": "회색",
+"original": false
+},
+{
+"file": "bubbles/t09-s2-gray.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "gray",
+"colorName": "회색",
+"original": false
+},
+{
+"file": "bubbles/t09-r1-gray.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "gray",
+"colorName": "회색",
+"original": false
+},
+{
+"file": "bubbles/t09-r2-gray.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "gray",
+"colorName": "회색",
+"original": false
+},
+{
+"file": "bubbles/t09-s1-white.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"file": "bubbles/t09-s2-white.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"file": "bubbles/t09-r1-white.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "하양",
+"original": false
+},
+{
+"file": "bubbles/t09-r2-white.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "하양",
 "original": false
 }
 ]

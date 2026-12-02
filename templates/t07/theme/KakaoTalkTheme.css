@@ -4,7 +4,7 @@
 
 ManifestStyle
 {
-    -kakaotalk-theme-name: '책상 앞 캐릭터';
+    -kakaotalk-theme-name: '직장인 가나디';
     -kakaotalk-theme-version: '©bitnalhee';
     -kakaotalk-theme-url: 'https://blog.naver.com/eunnlog';
     -kakaotalk-author-name: 'bitnalhee';
@@ -165,10 +165,10 @@ MessageCellStyle-Receive
 {
     -ios-background-image: 'chatroomBubbleReceive01.png' 63px 59px;
     -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 63px 59px;
-    -ios-group-background-image: 'chatroomBubbleReceive02.png' 17px 20px;
-    -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 17px 20px;
+    -ios-group-background-image: 'chatroomBubbleReceive02.png' 63px 23px;
+    -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 63px 23px;
     -ios-title-edgeinsets: 54.65px 16.5px 15.55px 11.6px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 15.32px 17.75px 8.88px 12.42px;
+    -ios-group-title-edgeinsets: 15.5px 16.5px 9.4px 11.6px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
@@ -179,10 +179,10 @@ MessageCellStyle-Send
 {
     -ios-background-image: 'chatroomBubbleSend01.png' 12px 59px;
     -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 12px 59px;
-    -ios-group-background-image: 'chatroomBubbleSend02.png' 12px 20px;
-    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 12px 20px;
+    -ios-group-background-image: 'chatroomBubbleSend02.png' 12px 23px;
+    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 12px 23px;
     -ios-title-edgeinsets: 54.65px 11.71px 15.55px 16.38px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 15.32px 12.42px 8.88px 17.75px;
+    -ios-group-title-edgeinsets: 15.5px 11.7px 9.4px 16.4px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
