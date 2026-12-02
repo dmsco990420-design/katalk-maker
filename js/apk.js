@@ -1,7 +1,7 @@
 // 갤럭시 테마 APK 굽기: 템플릿 APK의 그림을 바꾸고, 패키지 이름을 새로 정하고, 다시 서명한다.
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021748';
-import { signApkV2, getSigningKey } from './sign.js?v=202612021748';
-import { renderSource, canvasToPng, pngSize, carryNinePatch, isPng } from './imaging.js?v=202612021748';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021752';
+import { signApkV2, getSigningKey } from './sign.js?v=202612021752';
+import { renderSource, canvasToPng, pngSize, carryNinePatch, isPng } from './imaging.js?v=202612021752';
 
 // 아이폰 그림 이름 → 안드로이드 그림 이름(여러 후보). fit을 따로 적으면 그 방식으로 그린다
 const TABS = ['friends', 'chats', 'now', 'local', 'piccoma', 'shopping', 'call', 'more'];

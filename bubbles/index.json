@@ -5,6 +5,10 @@
 "name": "하양"
 },
 {
+"id": "cream",
+"name": "크림"
+},
+{
 "id": "gray",
 "name": "회색"
 },
@@ -6987,6 +6991,1670 @@
 "original": false,
 "thumb": "bubbles/th/t09-r2-gray.png",
 "ex": "bubbles/t09-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-pink.png",
+"thumb": "bubbles/th/nt2-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-pink.png",
+"thumb": "bubbles/th/nt2r-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-orange.png",
+"thumb": "bubbles/th/nt2-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-orange.png",
+"thumb": "bubbles/th/nt2r-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-yellow.png",
+"thumb": "bubbles/th/nt2-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-yellow.png",
+"thumb": "bubbles/th/nt2r-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-green.png",
+"thumb": "bubbles/th/nt2-green.png",
+"w": 140,
+"h": 114,
+"st": [
+30.0,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-green.png",
+"thumb": "bubbles/th/nt2r-green.png",
+"w": 140,
+"h": 114,
+"st": [
+16.7,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-sky.png",
+"thumb": "bubbles/th/nt2-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-sky.png",
+"thumb": "bubbles/th/nt2r-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-purple.png",
+"thumb": "bubbles/th/nt2-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-purple.png",
+"thumb": "bubbles/th/nt2r-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-cream.png",
+"thumb": "bubbles/th/nt2-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-cream.png",
+"thumb": "bubbles/th/nt2r-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-gray.png",
+"thumb": "bubbles/th/nt2-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-gray.png",
+"thumb": "bubbles/th/nt2r-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-s1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-pink.png",
+"thumb": "bubbles/th/nt2-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-pink.png",
+"thumb": "bubbles/th/nt2r-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-orange.png",
+"thumb": "bubbles/th/nt2-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-orange.png",
+"thumb": "bubbles/th/nt2r-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-yellow.png",
+"thumb": "bubbles/th/nt2-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-yellow.png",
+"thumb": "bubbles/th/nt2r-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-green.png",
+"thumb": "bubbles/th/nt2-green.png",
+"w": 140,
+"h": 114,
+"st": [
+30.0,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-green.png",
+"thumb": "bubbles/th/nt2r-green.png",
+"w": 140,
+"h": 114,
+"st": [
+16.7,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-sky.png",
+"thumb": "bubbles/th/nt2-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-sky.png",
+"thumb": "bubbles/th/nt2r-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-purple.png",
+"thumb": "bubbles/th/nt2-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-purple.png",
+"thumb": "bubbles/th/nt2r-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-cream.png",
+"thumb": "bubbles/th/nt2-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-cream.png",
+"thumb": "bubbles/th/nt2r-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-gray.png",
+"thumb": "bubbles/th/nt2-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2r-gray.png",
+"thumb": "bubbles/th/nt2r-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Send",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-s2-orig.png"
+},
+{
+"file": "bubbles/nt2-pink.png",
+"thumb": "bubbles/th/nt2-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-pink.png",
+"thumb": "bubbles/th/nt2r-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-orange.png",
+"thumb": "bubbles/th/nt2-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-orange.png",
+"thumb": "bubbles/th/nt2r-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-yellow.png",
+"thumb": "bubbles/th/nt2-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-yellow.png",
+"thumb": "bubbles/th/nt2r-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-green.png",
+"thumb": "bubbles/th/nt2-green.png",
+"w": 140,
+"h": 114,
+"st": [
+30.0,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-green.png",
+"thumb": "bubbles/th/nt2r-green.png",
+"w": 140,
+"h": 114,
+"st": [
+16.7,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-sky.png",
+"thumb": "bubbles/th/nt2-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-sky.png",
+"thumb": "bubbles/th/nt2r-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-purple.png",
+"thumb": "bubbles/th/nt2-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-purple.png",
+"thumb": "bubbles/th/nt2r-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-cream.png",
+"thumb": "bubbles/th/nt2-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-cream.png",
+"thumb": "bubbles/th/nt2r-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-gray.png",
+"thumb": "bubbles/th/nt2-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2r-gray.png",
+"thumb": "bubbles/th/nt2r-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "1",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-r1-orig-ex.png"
+},
+{
+"file": "bubbles/nt2-pink.png",
+"thumb": "bubbles/th/nt2-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-pink.png",
+"thumb": "bubbles/th/nt2r-pink.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "pink",
+"colorName": "핑크",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-orange.png",
+"thumb": "bubbles/th/nt2-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-orange.png",
+"thumb": "bubbles/th/nt2r-orange.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "orange",
+"colorName": "주황",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-yellow.png",
+"thumb": "bubbles/th/nt2-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+29.9,
+19.0
+],
+"ins": [
+9.0,
+21.2,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-yellow.png",
+"thumb": "bubbles/th/nt2r-yellow.png",
+"w": 140,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.2
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "yellow",
+"colorName": "노랑",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-green.png",
+"thumb": "bubbles/th/nt2-green.png",
+"w": 140,
+"h": 114,
+"st": [
+30.0,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-green.png",
+"thumb": "bubbles/th/nt2r-green.png",
+"w": 140,
+"h": 114,
+"st": [
+16.7,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "green",
+"colorName": "연두",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-sky.png",
+"thumb": "bubbles/th/nt2-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.5,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-sky.png",
+"thumb": "bubbles/th/nt2r-sky.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.5
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "sky",
+"colorName": "하늘",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-purple.png",
+"thumb": "bubbles/th/nt2-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-purple.png",
+"thumb": "bubbles/th/nt2r-purple.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "purple",
+"colorName": "보라",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-cream.png",
+"thumb": "bubbles/th/nt2-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-cream.png",
+"thumb": "bubbles/th/nt2r-cream.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "cream",
+"colorName": "크림",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2-gray.png",
+"thumb": "bubbles/th/nt2-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+30.2,
+19.0
+],
+"ins": [
+9.0,
+21.3,
+9.0,
+8.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (왼쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
+},
+{
+"file": "bubbles/nt2r-gray.png",
+"thumb": "bubbles/th/nt2r-gray.png",
+"w": 141,
+"h": 114,
+"st": [
+16.8,
+19.0
+],
+"ins": [
+9.0,
+8,
+9.0,
+21.3
+],
+"side": "Receive",
+"group": "2",
+"tid": "t08",
+"char": null,
+"front": null,
+"shape": "네임택 칸 (오른쪽 흰 칸)",
+"color": "gray",
+"colorName": "회색",
+"original": false,
+"ex": "bubbles/t08-r2-orig.png"
 }
 ]
 }
