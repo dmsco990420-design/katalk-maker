@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021601';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021602';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021601';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021601';
-import { bakeApk } from './apk.js?v=202612021601';
+} from './theme.js?v=202612021602';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021602';
+import { bakeApk } from './apk.js?v=202612021602';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -454,6 +454,10 @@ function renderPreview() {
   const recvText = color([['MessageCellStyle-Receive', '-ios-text-color']], '#191919');
   const meta = color([['HeaderStyle-Main', '-ios-text-color']], '#8a8a8a');
   const R = 'MessageCellStyle-Receive', Sd = 'MessageCellStyle-Send';
+  const inBg = color([['InputBarStyle-Chat', 'background-color']], '#ffffff');
+  const sendBg = color([['InputBarStyle-Chat', '-ios-send-normal-background-color']], '#fee500');
+  const sendFg = color([['InputBarStyle-Chat', '-ios-send-normal-foreground-color']], '#191919');
+  const inBtn = color([['InputBarStyle-Chat', '-ios-button-normal-foreground-color']], '#555555');
   const time = () => `<div class="meta" style="color:${meta}">10:31</div>`;
   const cover = `
     <div class="pv pv-cover" style="background-color:${chatBg};${chatImg ? `background-image:url('${chatImg}')` : ''}">
@@ -468,10 +472,14 @@ function renderPreview() {
           <div class="gap"></div>
           <div class="row me">${time(true)}${bubble(Sd, '-ios-background-image', '-ios-title-edgeinsets', '오늘 점심 뭐 먹을까?', sendText)}</div>
           <div class="row me">${time(true)}${bubble(Sd, '-ios-group-background-image', '-ios-group-title-edgeinsets', '나는 떡볶이 먹고 싶어', sendText)}</div>
-          <div class="gap"></div>
-          <div class="row">${bubble(R, '-ios-background-image', '-ios-title-edgeinsets', '좋아! 12시에 만나', recvText)}${time(false)}</div>
-          <div class="row">${bubble(R, '-ios-group-background-image', '-ios-group-title-edgeinsets', '늦지 마~', recvText)}${time(false)}</div>
         </div>
+      </div>
+      <div class="pv-input" style="background:${inBg}">
+        <span class="pv-plus" style="color:${inBtn}">＋</span>
+        <span class="pv-field">메시지 입력</span>
+        <span class="pv-send" style="background:${sendBg};color:${sendFg}">↑</span>
+      </div>
+      <div hidden>
       </div>
     </div>`;
 
