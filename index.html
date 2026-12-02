@@ -51,31 +51,15 @@
   <section class="wz-page wz-split" data-p="2" hidden>
     <div class="wz-task">
       <div class="wz-head">
-        <h1>내 캐릭터 사진을 올려 주세요</h1>
-        <p class="muted" id="wzCharDesc">한 장만 올리면 말풍선의 캐릭터 자리에 알아서 들어가요.</p>
+        <h1>말풍선에 내 캐릭터를 올려 주세요</h1>
+        <p class="muted" id="wzCharDesc">흐리게 보이는 예시 캐릭터는 자리 안내예요. 그 자리에 맞춰 내 캐릭터를 올리고 끌어서 맞춰 주세요. 예시는 테마에 들어가지 않아요.</p>
       </div>
-      <div id="wzCharBox">
-        <label class="drop" id="wzDrop">
-          <input type="file" accept="image/*" id="wzPhoto" hidden>
-          <span class="drop-plus">＋</span>
-          <b>사진을 여기에 끌어다 놓거나 눌러서 고르기</b>
-          <span class="muted small">배경 없는 PNG가 가장 예뻐요</span>
-        </label>
-        <div class="wz-photo" id="wzPhotoBox" hidden>
-          <div class="wz-photo-row">
-            <div class="wz-thumb"><img id="wzPhotoImg" alt=""></div>
-            <div class="wz-photo-ctl">
-              <label class="row">크기 <input type="range" id="wzSize" min="50" max="150" value="100"></label>
-              <label class="row small"><input type="checkbox" id="wzFlip" checked> 상대 말풍선은 좌우 뒤집기</label>
-              <div class="row small">
-                <button type="button" class="btn-s" id="wzRePhoto">다른 사진</button>
-                <button type="button" class="btn-s" id="wzFine">위치 직접 고치기</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button type="button" class="linkish" id="wzNoChar">캐릭터 없이 말풍선만 쓸래요</button>
+      <div class="wz-sides" id="wzSides">
+        <button type="button" data-stem="chatroomBubbleSend01" class="on">내 말풍선</button>
+        <button type="button" data-stem="chatroomBubbleReceive01">상대 말풍선</button>
       </div>
+      <button type="button" class="btn-s" id="wzCopySide" hidden>내 말풍선 캐릭터를 좌우 뒤집어 가져오기</button>
+      <div id="wzComposer"></div>
       <div class="wz-foot">
         <button class="ghost big" data-go="1">← 이전</button>
         <button class="primary big" data-go="3">다음 →</button>

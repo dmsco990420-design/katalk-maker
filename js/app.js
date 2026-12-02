@@ -585,6 +585,13 @@ function newShapeLayer(fill, line) {
 }
 
 async function openComposer(slot) {
+  await composerCore(slot);
+  const dlg = $('#bubbleDlg');
+  dlg.returnValue = '';
+  dlg.onclose = () => { if (dlg.returnValue === 'ok') bdApply(); };
+  dlg.showModal();
+}
+async function composerCore(slot) {
   const info = bubbleInfo(slot.stem);
   const orig = S.files.get(slot.path);
   const { w, h } = pngSize(orig);
@@ -598,8 +605,7 @@ async function openComposer(slot) {
   } else {
     // 이 템플릿의 원래 말풍선(몸통 + 캐릭터 자리)을 말풍선 목록에서 찾아 두 장으로 나눠 깐다
     await loadLib();
-    const g = /02$/.test(slot.stem) ? '2' : '1';
-    const item = LIB.bubbles.find((b) => b.original && b.tid === S.tpl.id && b.side === info.side && b.group === g);
+    const item = libItem(slot, W ? W.color : 'orig');
     BD.layers = item ? await libLayers(item) : [await newBodyLayer(orig)];
     BD.charGuides = item ? await libGuides(item) : [];
   }
@@ -614,13 +620,9 @@ async function openComposer(slot) {
   document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
 
   BD.gw = w; BD.gh = h; // 가이드는 템플릿 원래 크기일 때만 맞는다
+  BD.item = saved ? saved.item : libItem(slot, W ? W.color : 'orig');
   bdCanvasSize();
   bdLayersUi(); bdDraw();
-
-  const dlg = $('#bubbleDlg');
-  dlg.returnValue = '';
-  dlg.onclose = () => { if (dlg.returnValue === 'ok') bdApply(); };
-  dlg.showModal();
 }
 
 function bdCanvasSize() {
@@ -681,6 +683,7 @@ function bdDraw() {
   cancelAnimationFrame(bdRaf);
   bdRaf = requestAnimationFrame(() => {
     drawLayers($('#bdCanvas').getContext('2d'), BD.D, true);
+    if (BD.inline) { clearTimeout(BD.t); BD.t = setTimeout(() => { bdApply(true).then(renderPreview); }, 150); }
     bdPreview();
     bdWarn();
     const l = BD.layers[BD.sel];
@@ -756,9 +759,19 @@ $('#bdAddPhoto').onclick = () => {
     for (const f of inp.files) {
       let bm;
       try { bm = await createImageBitmap(f); } catch { toast(`${f.name}은 열 수 없어요.`); continue; }
-      const s = Math.min(BD.w / bm.width, BD.h / bm.height);
-      BD.layers.push({ id: ++layerSeq, kind: 'image', name: f.name, src: bm, bw: bm.width, bh: bm.height, s, x: (BD.w - bm.width * s) / 2, y: (BD.h - bm.height * s) / 2, flip: false });
-      BD.sel = BD.layers.length - 1;
+      bm = await trimTransparent(bm);
+      let s = Math.min(BD.w / bm.width, BD.h / bm.height);
+      let x = (BD.w - bm.width * s) / 2, y = (BD.h - bm.height * s) / 2;
+      const it = BD.item;
+      // 예시 캐릭터가 있으면 그 자리 크기에 맞춰 처음 놓는다 (그다음은 직접 끌어서 맞춘다)
+      if (it && it.char) {
+        const b = await alphaBox([it.char, it.front].filter(Boolean));
+        s = Math.min((b.x1 - b.x0 + 1) / bm.width, (b.y1 - b.y0 + 1) / bm.height);
+        x = (b.x0 + b.x1) / 2 - bm.width * s / 2; y = b.y1 + 1 - bm.height * s;
+      }
+      const layer = { id: ++layerSeq, kind: 'image', name: f.name, src: bm, bw: bm.width, bh: bm.height, s, x, y, flip: false };
+      // 손이 말풍선 앞에 오는 모양(책상·팻말)은 캐릭터를 말풍선 뒤에 둔다
+      if (it && it.front) { BD.layers.unshift(layer); BD.sel = 0; } else { BD.layers.push(layer); BD.sel = BD.layers.length - 1; }
     }
     bdLayersUi(); bdDraw();
   };
@@ -909,11 +922,10 @@ async function bdApply(quiet = false) {
   const r = (n) => +(+n).toFixed(2);
   for (const d of [info.imgDecl, info.selDecl]) if (d) S.edits.set(d.id, imageValue(d, d.file, `${r(BD.st.x)}px ${r(BD.st.y)}px`));
   if (info.insDecl) S.edits.set(info.insDecl.id, BD.ins.map((n) => `${r(n)}px`).join(' '));
-  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides });
+  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides, item: BD.item });
   if (quiet) return;
   renderPanel(); renderPreview();
   toast('말풍선을 적용했어요.');
-  if (S.fromWizard === 'fine') { S.fromWizard = true; W.fine = true; }
 }
 
 
@@ -1150,13 +1162,13 @@ let wzStep = 1;
 // W: 2~3단계에서 고른 것. 바뀔 때마다 말풍선을 처음부터 다시 만든다
 let W = null;
 function resetWizard() {
-  W = { photo: null, photoUrl: '', size: 1, flip: true, noChar: false, color: 'orig', bg: 'orig', fine: false };
-  $('#wzPhotoBox').hidden = true; $('#wzDrop').hidden = false;
-  $('#wzSize').value = 100; $('#wzFlip').checked = true;
+  W = { color: 'orig', bg: 'orig' };
+  wzSide = 'chatroomBubbleSend01';
   $('#wzName').value = `나만의 ${S.tpl.name}`.slice(0, 30);
 }
 const bubbleSlots = () => S.slots.filter((x) => x.bubble);
 const libItem = (slot, color) => {
+  if (!LIB) return null;
   const info = bubbleInfo(slot.stem);
   const g = /02$/.test(slot.stem) ? '2' : '1';
   const all = LIB.bubbles.filter((b) => b.tid === S.tpl.id && b.side === info.side && b.group === g);
@@ -1174,10 +1186,12 @@ function goWiz(n) {
     b.classList.toggle('done', k < n);
     b.disabled = k > 1 && !S;
   });
+  if (n !== 2) unmountComposer();
   if (n === 2) {
-    const ok = hasCharSlot();
-    $('#wzCharBox').hidden = !ok;
-    $('#wzCharDesc').textContent = ok ? '한 장만 올리면 말풍선의 캐릭터 자리에 알아서 들어가요.' : '이 모양은 캐릭터 자리가 없는 말풍선이에요. 다음으로 넘어가 색을 골라 주세요.';
+    $('#wzCharDesc').textContent = hasCharSlot()
+      ? '흐리게 보이는 예시 캐릭터는 자리 안내예요. 그 자리에 맞춰 내 캐릭터를 올리고 끌어서 맞춰 주세요. 예시는 테마에 들어가지 않아요.'
+      : '이 모양은 예시 캐릭터가 없는 말풍선이에요. 원하면 캐릭터를 올려 원하는 곳에 두세요.';
+    wzQueue(enterCharStep);
   }
   if (n === 3) renderColorChoices();
   if (n === 4) {
@@ -1196,7 +1210,7 @@ $('#wiz').addEventListener('click', (e) => {
   if (v) { wzView = v.dataset.v; renderPreview(); }
 });
 
-// ---- 2단계: 캐릭터 ----
+// ---- 2단계: 캐릭터 (말풍선 만들기 창을 이 자리에 펼쳐 놓고 직접 맞춘다) ----
 const boxCache = new Map();
 async function alphaBox(urls) {
   const key = urls.join('|');
@@ -1213,79 +1227,10 @@ async function alphaBox(urls) {
       else { box.x0 = Math.min(box.x0, x); box.y0 = Math.min(box.y0, y); box.x1 = Math.max(box.x1, x); box.y1 = Math.max(box.y1, y); }
     }
   }
-  boxCache.set(key, box);
-  return box;
+  boxCache.set(key, box || { x0: 0, y0: 0, x1: 1, y1: 1 });
+  return boxCache.get(key);
 }
-
-/** 고른 색·사진으로 말풍선 하나를 새로 만든다 (말풍선 그림 위/뒤에 캐릭터 사진) */
-async function autoBubble(slot) {
-  const item = libItem(slot, W.color);
-  if (!item) return;
-  const info = bubbleInfo(slot.stem);
-  const bm = await createImageBitmap(await (await fetch(item.file)).blob());
-  const k = S.tpl.scale || 3;
-  BD.slot = slot; BD.info = info; BD.w = bm.width; BD.h = bm.height;
-  BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
-  BD.ins = [...item.ins];
-  BD.layers = await libLayers(item);
-  BD.charGuides = await libGuides(item);
-  const first = /01$/.test(slot.stem);
-  if (first && item.char && !W.noChar) {
-    if (W.photo) {
-      const b = await alphaBox([item.char, item.front].filter(Boolean));
-      // 판 뒤에 서는 모양(손이 앞에 오는 책상·팻말 등)은 판 윗선 위로 보이는 부분에 맞춘다
-      let bottom = b.y1 + 1;
-      if (item.front) { const fb = await alphaBox([item.front]); bottom = fb.y0 + (fb.y1 - fb.y0) * 0.5; }
-      const bw = (b.x1 - b.x0 + 1) * W.size, bh = (bottom - b.y0) * 1.1 * W.size;
-      const sc = Math.min(bw / W.photo.width, bh / W.photo.height);
-      const w = W.photo.width * sc, h = W.photo.height * sc;
-      const layer = { id: ++layerSeq, kind: 'image', name: '내 캐릭터', src: W.photo, bw: W.photo.width, bh: W.photo.height, s: sc,
-        x: (b.x0 + b.x1) / 2 - w / 2, y: bottom - h, flip: W.flip && info.side === 'Receive' };
-      // 손이 말풍선 앞에 오는 모양(책상·팻말 등)은 캐릭터를 말풍선 뒤에 둔다
-      if (item.front) BD.layers.unshift(layer); else BD.layers.push(layer);
-    } else {
-      // 사진을 아직 안 올렸으면 예시 캐릭터를 그대로 둔다
-      for (const [u, front] of [[item.char, false], [item.front, true]]) {
-        if (!u) continue;
-        const cb = await createImageBitmap(await (await fetch(u)).blob());
-        const l = { id: ++layerSeq, kind: 'char', name: '예시 캐릭터', src: cb, bw: cb.width, bh: cb.height, x: 0, y: 0, s: 1, flip: false };
-        if (front) BD.layers.push(l); else BD.layers.unshift(l);
-      }
-    }
-  }
-  await bdApply(true);
-}
-
-let wzBusy = Promise.resolve();
-function rebuildBubbles() {
-  wzBusy = wzBusy.then(async () => {
-    await loadLib();
-    W.fine = false;
-    const plain = !W.photo && !W.noChar && W.color === 'orig';
-    for (const slot of bubbleSlots()) {
-      if (plain) { undoBubble(slot); continue; }
-      await autoBubble(slot);
-    }
-    // 검정 말풍선이면 글자를 하얗게
-    for (const side of ['Send', 'Receive']) {
-      const d = getDecl(`MessageCellStyle-${side}`, '-ios-text-color');
-      if (!d) continue;
-      if (W.color === 'black') setColor(d, { r: 255, g: 255, b: 255, a: 1 }, false); else S.edits.delete(d.id);
-    }
-    renderPreview();
-  }).catch((err) => { console.error(err); toast('말풍선을 만들지 못했어요: ' + err.message, 4000); });
-  return wzBusy;
-}
-function undoBubble(slot) {
-  const info = bubbleInfo(slot.stem);
-  const paths = [slot.path];
-  if (info.selDecl && findPath(info.selDecl.file)) paths.push(findPath(info.selDecl.file));
-  for (const d of [info.imgDecl, info.selDecl, info.insDecl]) if (d) S.edits.delete(d.id);
-  S.compose.delete(slot.stem); S.sources.delete(slot.stem); S.sources.delete(slot.stem + 'Selected');
-  for (const p of paths) { if (S.replaced.has(p)) URL.revokeObjectURL(S.replaced.get(p).url); S.replaced.delete(p); }
-}
-
-// 사진 둘레의 투명한 여백을 잘라 낸다 (여백 때문에 캐릭터가 떠 보이지 않게)
+// 사진 둘레의 투명한 여백을 잘라 낸다
 async function trimTransparent(bm) {
   const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
   const g = c.getContext('2d'); g.drawImage(bm, 0, 0);
@@ -1298,37 +1243,81 @@ async function trimTransparent(bm) {
   if (x1 < 0 || (x0 === 0 && y0 === 0 && x1 === c.width - 1 && y1 === c.height - 1)) return bm;
   return createImageBitmap(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
 }
-async function takePhoto(f) {
-  if (!f || !/^image\//.test(f.type)) { toast('그림 파일을 골라 주세요.'); return; }
-  try { W.photo = await trimTransparent(await createImageBitmap(f)); } catch { toast('이 사진은 열 수 없어요.'); return; }
-  if (W.photoUrl) URL.revokeObjectURL(W.photoUrl);
-  W.photoUrl = URL.createObjectURL(f);
-  W.noChar = false;
-  $('#wzPhotoImg').src = W.photoUrl;
-  $('#wzPhotoBox').hidden = false; $('#wzDrop').hidden = true;
-  await rebuildBubbles();
+
+const userLayers = (stem) => (S.compose.get(stem)?.layers || []).filter((l) => l.kind === 'image' || l.kind === 'shape');
+/** 말풍선 하나를 고른 색의 말풍선 그림 + 사용자가 올린 그림으로 다시 만든다 (예시 캐릭터는 넣지 않는다) */
+async function buildSlot(slot) {
+  const item = libItem(slot, W.color);
+  if (!item) return;
+  const keep = userLayers(slot.stem);
+  const saved = S.compose.get(slot.stem);
+  const bm = await createImageBitmap(await (await fetch(item.file)).blob());
+  const k = S.tpl.scale || 3;
+  BD.slot = slot; BD.info = bubbleInfo(slot.stem); BD.w = bm.width; BD.h = bm.height;
+  BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
+  BD.ins = [...item.ins];
+  const body = await libLayers(item);
+  // 원래 순서 유지: 말풍선보다 뒤에 있던 그림은 뒤에
+  const bi = saved ? saved.layers.findIndex((l) => l.kind === 'body' || l.kind === 'lib') : -1;
+  const before = bi > 0 ? saved.layers.slice(0, bi).filter((l) => keep.includes(l)) : [];
+  BD.layers = [...before, ...body, ...keep.filter((l) => !before.includes(l))];
+  BD.charGuides = await libGuides(item);
+  BD.item = item;
+  BD.sel = -1;
+  await bdApply(true);
 }
-$('#wzPhoto').onchange = (e) => { takePhoto(e.target.files[0]); e.target.value = ''; };
-$('#wzRePhoto').onclick = () => $('#wzPhoto').click();
-const drop = $('#wzDrop');
-drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
-drop.ondragleave = () => drop.classList.remove('over');
-drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); takePhoto(e.dataTransfer.files[0]); };
-let sizeT = 0;
-$('#wzSize').oninput = (e) => { W.size = +e.target.value / 100; clearTimeout(sizeT); sizeT = setTimeout(rebuildBubbles, 120); };
-$('#wzFlip').onchange = (e) => { W.flip = e.target.checked; rebuildBubbles(); };
-$('#wzNoChar').onclick = async () => {
-  W.noChar = true; W.photo = null;
-  $('#wzPhotoBox').hidden = true; $('#wzDrop').hidden = false;
-  await rebuildBubbles();
-  goWiz(3);
+
+let wzBusy = Promise.resolve();
+const wzQueue = (fn) => (wzBusy = wzBusy.then(fn).catch((err) => { console.error(err); toast('말풍선을 만들지 못했어요: ' + err.message, 4000); }));
+const BD_FORM = document.querySelector('#bubbleDlg form');
+let wzSide = 'chatroomBubbleSend01';
+
+async function enterCharStep() {
+  await loadLib();
+  // 템플릿에 그려져 있던 예시 캐릭터는 실제 말풍선에서 빼고, 편집 화면에서만 흐리게 보여 준다
+  for (const slot of bubbleSlots()) if (!S.compose.has(slot.stem)) await buildSlot(slot);
+  await mountSide(wzSide);
+  renderPreview();
+}
+async function mountSide(stem) {
+  wzSide = stem;
+  document.querySelectorAll('#wzSides button').forEach((b) => b.classList.toggle('on', b.dataset.stem === stem));
+  const slot = bubbleSlots().find((x) => x.stem === stem) || bubbleSlots()[0];
+  const form = BD_FORM;
+  if (form.parentElement !== $('#wzComposer')) $('#wzComposer').appendChild(form);
+  form.classList.add('inline');
+  BD.inline = false;
+  await composerCore(slot);
+  BD.inline = true;
+  const other = stem.includes('Send') ? 'chatroomBubbleSend01' : 'chatroomBubbleReceive01';
+  $('#wzCopySide').hidden = !(stem.includes('Receive') && userLayers('chatroomBubbleSend01').some((l) => l.kind === 'image') && !userLayers(stem).some((l) => l.kind === 'image'));
+}
+function unmountComposer() {
+  if (!BD.inline) return;
+  clearTimeout(BD.t);
+  BD.inline = false;
+  wzQueue(() => bdApply(true));
+  const form = BD_FORM;
+  form.classList.remove('inline');
+  $('#bubbleDlg').appendChild(form);
+}
+$('#wzSides').onclick = async (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.stem === wzSide) return;
+  clearTimeout(BD.t); await bdApply(true);
+  await mountSide(b.dataset.stem);
 };
-// 위치 직접 고치기: 내 말풍선을 말풍선 만들기 창에서 연다
-$('#wzFine').onclick = async () => {
-  await wzBusy;
-  const slot = bubbleSlots().find((x) => /^chatroomBubbleSend01$/.test(x.stem)) || bubbleSlots()[0];
-  S.fromWizard = 'fine';
-  openComposer(slot);
+// 상대 말풍선: 내 말풍선에 올린 캐릭터를 좌우 뒤집어 같은 자리에
+$('#wzCopySide').onclick = async () => {
+  const src = userLayers('chatroomBubbleSend01').filter((l) => l.kind === 'image');
+  const sendW = S.compose.get('chatroomBubbleSend01')?.layers.find((l) => l.kind === 'body' || l.kind === 'lib')?.bw || BD.w;
+  for (const l of src) {
+    const c = { ...l, id: ++layerSeq, flip: !l.flip };
+    c.x = BD.w - (l.x + l.bw * l.s) + (BD.w - sendW);
+    if (BD.item && BD.item.front) BD.layers.unshift(c); else BD.layers.push(c);
+  }
+  BD.sel = BD.layers.findIndex((l) => l.kind === 'image');
+  $('#wzCopySide').hidden = true;
+  bdLayersUi(); bdDraw();
 };
 
 // ---- 3단계: 색 ----
@@ -1348,7 +1337,17 @@ function renderColorChoices() {
 $('#wzBubbleColors').onclick = async (e) => {
   const b = e.target.closest('button'); if (!b) return;
   W.color = b.dataset.c; renderColorChoices();
-  await rebuildBubbles();
+  await wzQueue(async () => {
+    // 그림을 먼저 한꺼번에 받아 두면 빠르다
+    await Promise.all(bubbleSlots().map((x) => libItem(x, W.color)).filter(Boolean).map((it) => fetch(it.file).then((r) => r.blob())));
+    for (const slot of bubbleSlots()) await buildSlot(slot);
+    for (const side of ['Send', 'Receive']) {
+      const d = getDecl(`MessageCellStyle-${side}`, '-ios-text-color');
+      if (!d) continue;
+      if (W.color === 'black') setColor(d, { r: 255, g: 255, b: 255, a: 1 }, false); else S.edits.delete(d.id);
+    }
+  });
+  renderPreview();
 };
 const BG_IMGS = [['BackgroundStyle-ChatRoom', '-ios-background-image'], ['ChatRoomStyle', '-ios-background-image'],
   ['BackgroundStyle-Main', '-ios-background-image'], ['MainViewStyle-Primary', '-ios-background-image'],

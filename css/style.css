@@ -314,3 +314,15 @@ button.swatch { cursor: pointer; }
   .wz-prev { position: static; order: -1; }
   .wz-steps i { width: 8px; }
 }
+/* 2단계: 말풍선 만들기를 화면 안에 펼쳐 놓기 */
+.wz-sides { display: flex; background: var(--soft); border-radius: 12px; padding: 4px; justify-self: start; }
+.wz-sides button { border: 0; background: none; border-radius: 9px; padding: 9px 18px; font-size: 15px; color: var(--sub); }
+.wz-sides button.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+#wzCopySide { justify-self: start; }
+.dlg.inline { padding: 0; }
+.dlg.inline .bd-head, .dlg.inline .dlg-actions, .dlg.inline #bdPreview, .dlg.inline #bdPreview + *, .dlg.inline .bd-side > .label:last-of-type { display: none; }
+.dlg.inline .bd-body { grid-template-columns: 1fr; gap: 14px; }
+.dlg.inline .bd-canvas-wrap { background-color: #fff; border: 1px solid var(--line); min-height: 260px; }
+.dlg.inline .bd-add { order: -1; }
+.dlg.inline .bd-add button { flex: none; padding: 10px 16px; font-size: 14px; }
+.dlg.inline .bd-side { gap: 8px; }
