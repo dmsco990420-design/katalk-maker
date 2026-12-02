@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021801';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021803';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021801';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021801';
-import { bakeApk } from './apk.js?v=202612021801';
+} from './theme.js?v=202612021803';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021803';
+import { bakeApk } from './apk.js?v=202612021803';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1075,7 +1075,7 @@ function pickRender() {
   const side = BD.info.side;
   const chips = [{ id: 'all', name: '전체' }, { id: 'orig', name: '원래 색' }, ...LIB.colors];
   $('#pickChips').innerHTML = chips.map((c) => `<button type="button" data-c="${c.id}" class="${c.id === pickColor ? 'on' : ''}">${esc(c.name)}</button>`).join('');
-  const list = LIB.bubbles.map((b, i) => ({ b, i })).filter(({ b }) => b.side === side &&
+  const list = LIB.bubbles.map((b, i) => ({ b, i })).filter(({ b }) => !b.hidden && b.side === side &&
     (pickColor === 'all' || (pickColor === 'orig' ? b.original : !b.original && b.color === pickColor)));
   // 색만 다른 템플릿에서 나온 같은 모양·같은 색 말풍선은 하나만
   const norm = (b) => b.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, '');
