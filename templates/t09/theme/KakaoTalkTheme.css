@@ -4,7 +4,7 @@
 
 ManifestStyle
 {
-    -kakaotalk-theme-name: '자격증 카드 화이트';
+    -kakaotalk-theme-name: '자격증 카드';
     -kakaotalk-theme-version: '1.1.0';
     -kakaotalk-theme-url: 'https://blog.naver.com/eunnlog';
     -kakaotalk-author-name: 'bitnalhee';
@@ -163,12 +163,12 @@ InputBarStyle-Chat
 
 MessageCellStyle-Receive
 {
-    -ios-background-image: 'chatroomBubbleReceive01.png' 31px 32.5px;
-    -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 31px 32.5px;
-    -ios-group-background-image: 'chatroomBubbleReceive02.png' 31px 32.5px;
-    -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 31px 32.5px;
-    -ios-title-edgeinsets: 28.5px 13.5px 11.5px 12.5px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 28.5px 13.5px 11.5px 12.5px;
+    -ios-background-image: 'chatroomBubbleReceive01.png' 20px 33.3px;
+    -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 20px 33.3px;
+    -ios-group-background-image: 'chatroomBubbleReceive02.png' 20px 33.3px;
+    -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 20px 33.3px;
+    -ios-title-edgeinsets: 26.5px 10px 10px 9px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 26.5px 10px 10px 9px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;
@@ -178,12 +178,12 @@ MessageCellStyle-Receive
 
 MessageCellStyle-Send
 {
-    -ios-background-image: 'chatroomBubbleSend01.png' 31px 32.5px;
-    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 31px 32.5px;
-    -ios-group-background-image: 'chatroomBubbleSend02.png' 31px 32.5px;
-    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 31px 32.5px;
-    -ios-title-edgeinsets: 28.5px 13.5px 11.5px 12.5px;  /* top, left, bottom, right */
-    -ios-group-title-edgeinsets: 28.5px 13.5px 11.5px 12.5px;
+    -ios-background-image: 'chatroomBubbleSend01.png' 20px 33.3px;
+    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 20px 33.3px;
+    -ios-group-background-image: 'chatroomBubbleSend02.png' 20px 33.3px;
+    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 20px 33.3px;
+    -ios-title-edgeinsets: 26.5px 10px 10px 9px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 26.5px 10px 10px 9px;
 
     -ios-text-color: #000000;
     -ios-selected-text-color: #000000;

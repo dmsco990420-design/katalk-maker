@@ -4643,1062 +4643,6 @@
 "original": false
 },
 {
-"file": "bubbles/t09-r1-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드 화이트",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t09-r1-white.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-black.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-pink.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-orange.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-yellow.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-green.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-sky.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t09-r1-purple.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드 화이트",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t09-r2-white.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-black.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-pink.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-orange.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-yellow.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-green.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-sky.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t09-r2-purple.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드 화이트",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t09-s1-white.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-black.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-pink.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-orange.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-yellow.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-green.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-sky.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t09-s1-purple.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드 화이트",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t09-s2-white.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "white",
-"colorName": "하양",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-black.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "black",
-"colorName": "검정",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-pink.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "pink",
-"colorName": "핑크",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-orange.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "orange",
-"colorName": "주황",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-yellow.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "yellow",
-"colorName": "노랑",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-green.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "green",
-"colorName": "연두",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-sky.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "sky",
-"colorName": "하늘",
-"original": false
-},
-{
-"file": "bubbles/t09-s2-purple.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t09",
-"char": null,
-"front": null,
-"shape": "자격증 카드",
-"color": "purple",
-"colorName": "보라",
-"original": false
-},
-{
-"file": "bubbles/t10-r1-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t10",
-"char": null,
-"front": null,
-"shape": "자격증 카드 크림",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t10-r2-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t10",
-"char": null,
-"front": null,
-"shape": "자격증 카드 크림",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t10-s1-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t10",
-"char": null,
-"front": null,
-"shape": "자격증 카드 크림",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t10-s2-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t10",
-"char": null,
-"front": null,
-"shape": "자격증 카드 크림",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t11-r1-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "1",
-"tid": "t11",
-"char": null,
-"front": null,
-"shape": "자격증 카드 블루",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t11-r2-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Receive",
-"group": "2",
-"tid": "t11",
-"char": null,
-"front": null,
-"shape": "자격증 카드 블루",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t11-s1-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "1",
-"tid": "t11",
-"char": null,
-"front": null,
-"shape": "자격증 카드 블루",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
-"file": "bubbles/t11-s2-orig.png",
-"w": 199,
-"h": 146,
-"st": [
-31.0,
-32.5
-],
-"ins": [
-28.5,
-13.5,
-11.5,
-12.5
-],
-"side": "Send",
-"group": "2",
-"tid": "t11",
-"char": null,
-"front": null,
-"shape": "자격증 카드 블루",
-"color": "white",
-"colorName": "원래 색",
-"original": true
-},
-{
 "file": "bubbles/t12-r1-orig.png",
 "w": 106,
 "h": 100,
@@ -8288,6 +7232,486 @@
 "shape": "팻말 든 캐릭터",
 "color": "purple",
 "colorName": "보라",
+"original": false
+},
+{
+"file": "bubbles/t09-s1-orig.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"file": "bubbles/t09-s2-orig.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"file": "bubbles/t09-r1-orig.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"file": "bubbles/t09-r2-orig.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "white",
+"colorName": "원래 색",
+"original": true
+},
+{
+"file": "bubbles/t09-s1-sky.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"file": "bubbles/t09-s2-sky.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"file": "bubbles/t09-r1-sky.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"file": "bubbles/t09-r2-sky.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "sky",
+"colorName": "하늘",
+"original": false
+},
+{
+"file": "bubbles/t09-s1-yellow.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"file": "bubbles/t09-s2-yellow.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"file": "bubbles/t09-r1-yellow.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"file": "bubbles/t09-r2-yellow.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "yellow",
+"colorName": "노랑",
+"original": false
+},
+{
+"file": "bubbles/t09-s1-orange.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"file": "bubbles/t09-s2-orange.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"file": "bubbles/t09-r1-orange.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"file": "bubbles/t09-r2-orange.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "orange",
+"colorName": "주황",
+"original": false
+},
+{
+"file": "bubbles/t09-s1-pink.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-s1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"file": "bubbles/t09-s2-pink.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Send",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"file": "bubbles/t09-r1-pink.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "1",
+"tid": "t09",
+"char": "bubbles/t09-r1-char.png",
+"front": null,
+"shape": "자격증 카드",
+"color": "pink",
+"colorName": "핑크",
+"original": false
+},
+{
+"file": "bubbles/t09-r2-pink.png",
+"w": 200,
+"h": 150,
+"st": [
+20.0,
+33.3
+],
+"ins": [
+26.5,
+10.0,
+10.0,
+9.0
+],
+"side": "Receive",
+"group": "2",
+"tid": "t09",
+"char": null,
+"front": null,
+"shape": "자격증 카드",
+"color": "pink",
+"colorName": "핑크",
 "original": false
 }
 ]
