@@ -37,7 +37,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "아이메세지",
+   "variant": "핑크"
   },
   {
    "id": "t02",
@@ -76,7 +78,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "아이메세지",
+   "variant": "블루"
   },
   {
    "id": "t03",
@@ -115,7 +119,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "아이메세지",
+   "variant": "그린"
   },
   {
    "id": "t04",
@@ -154,7 +160,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "윤슬",
+   "variant": "핑크"
   },
   {
    "id": "t05",
@@ -193,7 +201,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "윤슬",
+   "variant": "옐로우"
   },
   {
    "id": "t06",
@@ -355,7 +365,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "자격증 카드",
+   "variant": "화이트"
   },
   {
    "id": "t10",
@@ -394,7 +406,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "자격증 카드",
+   "variant": "크림"
   },
   {
    "id": "t11",
@@ -433,7 +447,9 @@
     "Images/passcodeImgCode@3x.png",
     "Images/passcodeImgCodeSelected@3x.png",
     "Images/profileImg01@3x.png"
-   ]
+   ],
+   "family": "자격증 카드",
+   "variant": "블루"
   },
   {
    "id": "t12",

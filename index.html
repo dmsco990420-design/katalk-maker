@@ -14,29 +14,114 @@
   <a class="logo" href="./">카톡제작</a>
   <span class="by">by 빛날희</span>
   <div class="spacer"></div>
+  <nav class="wz-steps" id="wzSteps">
+    <button data-s="1"><b>1</b>모양</button><i></i>
+    <button data-s="2"><b>2</b>캐릭터</button><i></i>
+    <button data-s="3"><b>3</b>색</button><i></i>
+    <button data-s="4"><b>4</b>받기</button>
+  </nav>
+  <div class="spacer"></div>
   <button class="primary" id="finishBtn" hidden>테마 완성</button>
 </header>
 
-<!-- 처음 화면: 템플릿 고르기 -->
-<main id="home">
-  <section class="intro">
-    <h1>마음에 드는 모양을 골라<br>내 사진을 올려 보세요</h1>
-    <p>빛날희 테마의 말풍선을 그대로 가져왔어요. 예시 캐릭터 자리에 내 캐릭터를 올리면 나만의 카톡테마가 완성돼요.</p>
-  </section>
-  <section>
-    <div class="section-head">
-      <h2>템플릿으로 시작하기</h2>
+<!-- 4단계 만들기 -->
+<main id="wiz">
+  <!-- 1. 모양 -->
+  <section class="wz-page" data-p="1">
+    <div class="wz-head">
+      <h1>마음에 드는 모양을 골라 주세요</h1>
+      <p class="muted">말풍선 모양만 고르면 돼요. 캐릭터와 색은 다음 단계에서 바꿔요.</p>
     </div>
-    <div class="grid" id="templateGrid"><p class="muted">템플릿을 불러오는 중…</p></div>
-  </section>
-  <section class="own">
-    <h2>가지고 있는 테마 파일로 시작하기</h2>
-    <p class="muted">아이폰 테마(.ktheme)를 넣으면 바로 편집할 수 있어요. 같은 테마의 갤럭시 파일(.apk)도 넣으면 갤럭시용도 함께 만들어요.</p>
-    <div class="own-row">
-      <label class="file-btn">아이폰 .ktheme 고르기<input type="file" id="ownIos" accept=".ktheme,.zip" hidden></label>
-      <label class="file-btn ghost">갤럭시 .apk 고르기 (선택)<input type="file" id="ownApk" accept=".apk" hidden></label>
-      <span class="muted" id="ownApkName"></span>
+    <div class="wz-grid" id="templateGrid"><p class="muted">모양을 불러오는 중…</p></div>
+    <div class="wz-foot">
+      <details class="own">
+        <summary>가지고 있는 테마 파일로 시작하기</summary>
+        <p class="muted small">아이폰 테마(.ktheme)를 넣으면 자세히 고치기 화면이 바로 열려요. 같은 테마의 갤럭시 파일(.apk)도 넣으면 갤럭시용도 만들어요.</p>
+        <div class="own-row">
+          <label class="file-btn ghost">.ktheme 고르기<input type="file" id="ownIos" accept=".ktheme,.zip" hidden></label>
+          <label class="file-btn ghost">.apk 고르기 (선택)<input type="file" id="ownApk" accept=".apk" hidden></label>
+          <span class="muted small" id="ownApkName"></span>
+        </div>
+      </details>
+      <button class="primary big" id="wzNext1" disabled>다음 →</button>
     </div>
+  </section>
+
+  <!-- 2~4: 왼쪽 할 일, 오른쪽 미리보기 -->
+  <section class="wz-page wz-split" data-p="2" hidden>
+    <div class="wz-task">
+      <div class="wz-head">
+        <h1>내 캐릭터 사진을 올려 주세요</h1>
+        <p class="muted" id="wzCharDesc">한 장만 올리면 말풍선의 캐릭터 자리에 알아서 들어가요.</p>
+      </div>
+      <div id="wzCharBox">
+        <label class="drop" id="wzDrop">
+          <input type="file" accept="image/*" id="wzPhoto" hidden>
+          <span class="drop-plus">＋</span>
+          <b>사진을 여기에 끌어다 놓거나 눌러서 고르기</b>
+          <span class="muted small">배경 없는 PNG가 가장 예뻐요</span>
+        </label>
+        <div class="wz-photo" id="wzPhotoBox" hidden>
+          <div class="wz-photo-row">
+            <div class="wz-thumb"><img id="wzPhotoImg" alt=""></div>
+            <div class="wz-photo-ctl">
+              <label class="row">크기 <input type="range" id="wzSize" min="50" max="150" value="100"></label>
+              <label class="row small"><input type="checkbox" id="wzFlip" checked> 상대 말풍선은 좌우 뒤집기</label>
+              <div class="row small">
+                <button type="button" class="btn-s" id="wzRePhoto">다른 사진</button>
+                <button type="button" class="btn-s" id="wzFine">위치 직접 고치기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="linkish" id="wzNoChar">캐릭터 없이 말풍선만 쓸래요</button>
+      </div>
+      <div class="wz-foot">
+        <button class="ghost big" data-go="1">← 이전</button>
+        <button class="primary big" data-go="3">다음 →</button>
+      </div>
+    </div>
+    <div class="wz-prev"></div>
+  </section>
+
+  <section class="wz-page wz-split" data-p="3" hidden>
+    <div class="wz-task">
+      <div class="wz-head">
+        <h1>색을 골라 주세요</h1>
+        <p class="muted">누르면 오른쪽 미리보기에 바로 보여요.</p>
+      </div>
+      <p class="wz-lab">말풍선 색</p>
+      <div class="wz-sw" id="wzBubbleColors"></div>
+      <p class="wz-lab">배경 색 <span class="muted small">(채팅방 · 친구목록 · 잠금화면)</span></p>
+      <div class="wz-sw" id="wzBgColors"></div>
+      <div class="wz-foot">
+        <button class="ghost big" data-go="2">← 이전</button>
+        <button class="primary big" data-go="4">다음 →</button>
+      </div>
+    </div>
+    <div class="wz-prev"></div>
+  </section>
+
+  <section class="wz-page wz-split" data-p="4" hidden>
+    <div class="wz-task">
+      <div class="wz-head">
+        <h1>다 됐어요!</h1>
+        <p class="muted">테마 이름을 정하고 내 휴대폰을 골라 받아요.</p>
+      </div>
+      <label class="label">테마 이름 <input id="wzName" maxlength="30"></label>
+      <label class="label">만든 사람 <input id="wzAuthor" maxlength="30" placeholder="내 이름이나 닉네임"></label>
+      <p class="wz-lab">내 휴대폰은</p>
+      <div class="wz-os">
+        <button class="primary big" id="wzIos">아이폰<small>.ktheme</small></button>
+        <button class="ghost big" id="wzAnd">갤럭시<small>.apk</small></button>
+      </div>
+      <p class="muted small" id="wzOsNote"></p>
+      <div class="wz-foot">
+        <button class="ghost big" data-go="3">← 이전</button>
+        <button class="linkish" id="wzMore">더 자세히 고치기 (아이콘 · 잠금화면 · 글자색) →</button>
+      </div>
+    </div>
+    <div class="wz-prev"></div>
   </section>
 </main>
 
@@ -81,7 +166,7 @@
   <form method="dialog" class="dlg">
     <div class="bd-head">
       <h3 id="bdTitle">말풍선 만들기</h3>
-      <p class="muted small">원래 테마 말풍선 위에 예시 캐릭터가 놓여 있어요. 예시 캐릭터를 지우고 그 자리에 내 캐릭터 사진을 올려 보세요.</p>
+      <p class="muted small">말풍선과 캐릭터는 따로 올려요. 말풍선을 고른 뒤, 흐리게 보이는 예시 캐릭터 자리에 맞춰 내 캐릭터를 올려 보세요.</p>
     </div>
     <div class="bd-body">
       <div class="bd-stage">
@@ -94,12 +179,13 @@
         <div class="bd-toggles">
           <label hidden><input type="checkbox" id="bdShowGuide" checked> 원래 모양 가이드</label>
           <label><input type="checkbox" id="bdShowMarks" checked> 글자 자리·늘어나는 곳</label>
+          <label id="bdGuideRow"><input type="checkbox" id="bdShowChar" checked> 예시 캐릭터 자리 (흐리게, 파일에는 안 들어가요)</label>
         </div>
       </div>
       <div class="bd-side">
         <div class="bd-add">
           <button type="button" class="primary" id="bdPick">말풍선 고르기</button>
-          <button type="button" class="primary" id="bdAddPhoto">사진 올리기</button>
+          <button type="button" class="primary" id="bdAddPhoto">캐릭터 올리기</button>
           <button type="button" class="ghost" id="bdAddShape">둥근 말풍선</button>
         </div>
         <p class="label">올린 그림 <span class="muted small">(위에 있을수록 앞에 보여요)</span></p>
@@ -136,7 +222,7 @@
 <dialog id="pickDlg" class="wide">
   <form method="dialog" class="dlg">
     <div class="pick-head"><h3>말풍선 고르기</h3><button value="cancel" class="icon-btn" aria-label="닫기">✕</button></div>
-    <p class="muted small">고르면 그 말풍선의 크기와 늘어나는 곳, 글자 자리까지 그대로 들어가요. 그 위에 캐릭터 사진을 올리면 돼요.</p>
+    <p class="muted small">말풍선만 들어가요. 크기와 늘어나는 곳, 글자 자리도 그대로 들어가요. 캐릭터는 "캐릭터 올리기"로 따로 올려요.</p>
     <div class="chips" id="pickChips"></div>
     <div class="pick-grid" id="pickGrid"></div>
   </form>

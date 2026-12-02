@@ -22,40 +22,68 @@ function toast(msg, ms = 2600) {
   toast.h = setTimeout(() => t.classList.remove('show'), ms);
 }
 
-// ---------------- 처음 화면 ----------------
+// ---------------- 1단계: 모양 ----------------
 let templates = [];
+let fams = [];
+let pickedFam = -1;
 async function loadTemplates() {
   const grid = $('#templateGrid');
   try {
     const res = await fetch('templates/index.json', { cache: 'no-cache' });
     templates = (await res.json()).templates || [];
   } catch {
-    grid.innerHTML = '<p class="muted">템플릿 목록을 불러오지 못했어요.</p>';
+    grid.innerHTML = '<p class="muted">모양 목록을 불러오지 못했어요.</p>';
     return;
   }
-  if (!templates.length) { grid.innerHTML = '<p class="muted">아직 올라온 템플릿이 없어요.</p>'; return; }
-  grid.innerHTML = templates.map((t, i) => `
-    <button class="tpl" data-i="${i}">
+  if (!templates.length) { grid.innerHTML = '<p class="muted">아직 올라온 모양이 없어요.</p>'; return; }
+  // 색만 다른 템플릿(아이메세지 핑크/블루/그린 등)은 하나로 묶는다. 색은 3단계에서 고른다
+  fams = [];
+  templates.forEach((t, i) => {
+    const key = t.family || t.id;
+    let f = fams.find((x) => x.key === key);
+    if (!f) fams.push((f = { key, name: t.family || t.name, items: [] }));
+    f.items.push(i);
+  });
+  grid.innerHTML = fams.map((f, fi) => {
+    const t = templates[f.items[0]];
+    return `<button class="tpl" data-f="${fi}">
       <div class="thumb" style="background-image:url('${esc(t.thumb || '')}')"></div>
-      <div class="name">${esc(t.name)}</div>
-      <div class="os">${t.android ? '아이폰 · 갤럭시' : '아이폰'}</div>
-    </button>`).join('');
-  grid.onclick = async (e) => {
+      <div class="name">${esc(f.name)}</div>
+      <div class="os">${f.items.length > 1 ? `${f.items.length}가지 색 · ` : ''}${t.android ? '아이폰·갤럭시' : '아이폰'}</div>
+    </button>`;
+  }).join('');
+  grid.onclick = (e) => {
     const b = e.target.closest('.tpl');
     if (!b) return;
-    const t = templates[+b.dataset.i];
-    try {
-      toast('템플릿을 여는 중…');
-      let ios;
-      if (t.files) {
-        // 템플릿이 풀린 채로 올라가 있는 경우: 파일을 하나씩 받아 모은다
-        ios = new Map();
-        await Promise.all(t.files.map(async (n) => { ios.set(n, new Uint8Array(await (await fetch(t.dir + n)).arrayBuffer())); }));
-      } else ios = new Uint8Array(await (await fetch(t.ios)).arrayBuffer());
-      await openTheme(ios, { name: t.name, id: t.id, androidUrl: t.android || null, scale: t.scale || 3, guides: t.guides || {} });
-    } catch (err) { console.error(err); toast('템플릿을 열지 못했어요: ' + err.message, 4000); }
+    pickedFam = +b.dataset.f;
+    grid.querySelectorAll('.tpl').forEach((x) => x.classList.toggle('on', x === b));
+    $('#wzNext1').disabled = false;
   };
+  grid.ondblclick = (e) => { if (e.target.closest('.tpl')) $('#wzNext1').click(); };
 }
+
+async function fetchTemplate(t) {
+  if (!t.files) return new Uint8Array(await (await fetch(t.ios)).arrayBuffer());
+  // 템플릿이 풀린 채로 올라가 있는 경우: 파일을 하나씩 받아 모은다
+  const m = new Map();
+  await Promise.all(t.files.map(async (n) => { m.set(n, new Uint8Array(await (await fetch(t.dir + n)).arrayBuffer())); }));
+  return m;
+}
+async function openTemplate(i) {
+  const t = templates[i];
+  toast('모양을 여는 중…');
+  await openTheme(await fetchTemplate(t), { name: t.family || t.name, id: t.id, androidUrl: t.android || null, scale: t.scale || 3, guides: t.guides || {} }, 'wizard');
+}
+
+$('#wzNext1').onclick = async () => {
+  if (pickedFam < 0) return;
+  const i = fams[pickedFam].items[0];
+  try {
+    await loadLib();
+    if (!S || S.tpl.id !== templates[i].id) { await openTemplate(i); resetWizard(); }
+    goWiz(2);
+  } catch (err) { console.error(err); toast('모양을 열지 못했어요: ' + err.message, 4000); }
+};
 
 let ownApk = null;
 $('#ownApk').onchange = async (e) => {
@@ -74,7 +102,7 @@ $('#ownIos').onchange = async (e) => {
 };
 
 // ---------------- 테마 열기 ----------------
-async function openTheme(bytes, tpl) {
+async function openTheme(bytes, tpl, mode = 'editor') {
   let files = new Map();
   if (bytes instanceof Map) files = bytes;
   else for (const e of readZip(bytes)) if (!e.name.endsWith('/') && !/(^|\/)(__MACOSX|\.DS_Store)/.test(e.name)) files.set(e.name, await entryData(e));
@@ -85,7 +113,13 @@ async function openTheme(bytes, tpl) {
   for (const [n, d] of files) if (/\.(png|jpe?g|gif)$/i.test(n)) urls.set(n, URL.createObjectURL(new Blob([d], { type: isPng(d) ? 'image/png' : 'image/jpeg' })));
   S = { tpl, files, cssPath, css, decls: parseCss(css), edits: new Map(), replaced: new Map(), urls, sources: new Map(), guides: tpl.guides || {}, compose: new Map() };
   S.slots = buildSlots();
-  $('#home').hidden = true;
+  $('#toast').classList.remove('show');
+  if (mode === 'wizard') return;
+  showEditor();
+}
+function showEditor() {
+  $('#wiz').hidden = true;
+  $('#wzSteps').hidden = true;
   $('#editor').hidden = false;
   $('#backBtn').hidden = false;
   $('#finishBtn').hidden = false;
@@ -94,10 +128,16 @@ async function openTheme(bytes, tpl) {
   renderPanel();
   renderPreview();
   window.scrollTo(0, 0);
-  $('#toast').classList.remove('show');
 }
 
 $('#backBtn').onclick = () => {
+  // 4단계에서 '자세히 고치기'로 들어온 경우: 바꾼 내용 그대로 4단계로 돌아간다
+  if (S && S.fromWizard) {
+    $('#editor').hidden = true; $('#backBtn').hidden = true; $('#finishBtn').hidden = true;
+    $('#wiz').hidden = false; $('#wzSteps').hidden = false;
+    goWiz(4);
+    return;
+  }
   // 바꾼 내용이 있으면 한 번 더 눌러야 나간다 (confirm 창은 쓸 수 없는 곳이 있어서)
   if (S && (S.edits.size || S.replaced.size) && !(backArmed > Date.now())) {
     backArmed = Date.now() + 3000;
@@ -106,7 +146,8 @@ $('#backBtn').onclick = () => {
   }
   backArmed = 0;
   S = null;
-  $('#home').hidden = false;
+  $('#wiz').hidden = false; $('#wzSteps').hidden = false;
+  goWiz(1);
   $('#editor').hidden = true;
   $('#backBtn').hidden = true;
   $('#finishBtn').hidden = true;
@@ -452,6 +493,8 @@ function renderPreview() {
     </div>`;
 
   $('#phones').innerHTML = `<div class="phone-wrap">${cover}<div class="cap">말풍선·채팅방</div></div><div class="phone-wrap">${lock}<div class="cap">잠금화면·하단바</div></div>`;
+  const wp = document.querySelector('.wz-page:not([hidden]) .wz-prev');
+  if (wp) wp.innerHTML = `<div class="wz-pv-tabs"><button type="button" data-v="chat" class="${wzView === 'chat' ? 'on' : ''}">채팅방</button><button type="button" data-v="lock" class="${wzView === 'lock' ? 'on' : ''}">잠금화면 · 하단바</button></div>${wzView === 'lock' ? lock : cover}<p class="muted small">바로 이렇게 보여요</p>`;
 }
 
 // ---------------- 말풍선 만들기 ----------------
@@ -490,19 +533,15 @@ function sampleColor(png, x, y) {
 const darken = (hex, t) => { const c = parseColor(hex); return toPicker({ r: c.r * (1 - t), g: c.g * (1 - t), b: c.b * (1 - t) }); };
 
 // 템플릿의 기본 말풍선(원래 말풍선 몸통 모양, 두 가지 색)을 색만 바꿀 수 있는 그림으로
+// 말풍선은 말풍선만 깐다. 예시 캐릭터는 결과에 들어가지 않는 '자리 안내'로만 흐리게 보여 준다
 async function libLayers(item) {
-  const out = [];
-  if (item.char) {
-    const cb = await createImageBitmap(await (await fetch(item.char)).blob());
-    out.push({ id: ++layerSeq, kind: 'char', name: item.front ? '예시 캐릭터' : '캐릭터 자리 (외곽선)', src: cb, bw: cb.width, bh: cb.height, x: 0, y: 0, s: 1, flip: false });
-  }
   const body = await newBodyLayer(new Uint8Array(await (await fetch(item.file)).arrayBuffer()));
-  body.name = `${item.shape} · ${item.colorName}`;
-  out.push(body);
-  if (item.front) {
-    const fb = await createImageBitmap(await (await fetch(item.front)).blob());
-    out.push({ id: ++layerSeq, kind: 'char', name: '예시 캐릭터 (말풍선 앞 손·몸)', src: fb, bw: fb.width, bh: fb.height, x: 0, y: 0, s: 1, flip: false });
-  }
+  body.name = `말풍선 · ${item.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, '')} · ${item.colorName}`;
+  return [body];
+}
+async function libGuides(item) {
+  const out = [];
+  for (const u of [item.char, item.front]) if (u) out.push(await createImageBitmap(await (await fetch(u)).blob()));
   return out;
 }
 
@@ -562,7 +601,10 @@ async function openComposer(slot) {
     const g = /02$/.test(slot.stem) ? '2' : '1';
     const item = LIB.bubbles.find((b) => b.original && b.tid === S.tpl.id && b.side === info.side && b.group === g);
     BD.layers = item ? await libLayers(item) : [await newBodyLayer(orig)];
+    BD.charGuides = item ? await libGuides(item) : [];
   }
+  if (saved) BD.charGuides = saved.charGuides || [];
+  $('#bdGuideRow').hidden = !BD.charGuides.length;
   BD.sel = BD.layers.length - 1;
   BD.guideImg = null;
   const gu = S.guides[slot.stem];
@@ -606,6 +648,12 @@ function drawLayers(g, D, editor) {
     g.translate(l.x + (l.flip ? l.bw * l.s : 0), l.y);
     g.scale(l.flip ? -l.s : l.s, l.s);
     g.drawImage(l.src, 0, 0);
+    g.restore();
+  }
+  // 예시 캐릭터 자리: 편집할 때만, 흐리게 (결과 파일에는 안 들어감)
+  if (editor && $('#bdShowChar').checked && BD.charGuides?.length) {
+    g.save(); g.globalAlpha = 0.35;
+    for (const c of BD.charGuides) g.drawImage(c, 0, 0, BD.w, BD.h);
     g.restore();
   }
   if (!editor) return;
@@ -741,7 +789,7 @@ const reshape = () => {
   bdLayersUi(); bdDraw();
 };
 $('#bdFill').oninput = reshape; $('#bdLine').oninput = reshape;
-$('#bdShowGuide').onchange = bdDraw; $('#bdShowMarks').onchange = bdDraw;
+$('#bdShowGuide').onchange = bdDraw; $('#bdShowChar').onchange = bdDraw; $('#bdShowMarks').onchange = bdDraw;
 $('#bdStX').oninput = (e) => { BD.st.x = +e.target.value || 0; bdDraw(); };
 $('#bdStY').oninput = (e) => { BD.st.y = +e.target.value || 0; bdDraw(); };
 document.querySelectorAll('[data-bdins]').forEach((i) => (i.oninput = () => { BD.ins[+i.dataset.bdins] = +i.value || 0; bdDraw(); }));
@@ -760,11 +808,16 @@ function pickRender() {
   $('#pickChips').innerHTML = chips.map((c) => `<button type="button" data-c="${c.id}" class="${c.id === pickColor ? 'on' : ''}">${esc(c.name)}</button>`).join('');
   const list = LIB.bubbles.map((b, i) => ({ b, i })).filter(({ b }) => b.side === side &&
     (pickColor === 'all' || (pickColor === 'orig' ? b.original : !b.original && b.color === pickColor)));
+  // 색만 다른 템플릿에서 나온 같은 모양·같은 색 말풍선은 하나만
+  const norm = (b) => b.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, '');
+  const seen = new Set();
+  const uniq = list.filter(({ b }) => { const k = b.original ? b.file : `${norm(b)}|${b.group}|${b.color}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  list.length = 0; list.push(...uniq);
   // 지금 고치는 말풍선과 같은 종류(기본/연달아)를 앞에
   const g = /02$/.test(BD.slot.stem) ? '2' : '1';
   list.sort((x, y) => (x.b.group === g ? 0 : 1) - (y.b.group === g ? 0 : 1));
   $('#pickGrid').innerHTML = list.map(({ b, i }) => `<button type="button" class="pick" data-i="${i}" title="${esc(b.shape)} · ${esc(b.colorName)}">
-      <span class="im"><span class="stack">${b.char ? `<img src="${b.char}" alt="" loading="lazy">` : ''}<img src="${b.file}" alt="" loading="lazy">${b.front ? `<img src="${b.front}" alt="" loading="lazy">` : ''}</span></span><span class="nm">${esc(b.shape)}</span><span class="sub">${b.group === '1' ? '기본' : '연달아'} · ${esc(b.colorName)}</span></button>`).join('')
+      <span class="im"><img src="${b.file}" alt="" loading="lazy"></span><span class="nm">${esc(b.shape.replace(/ (핑크|블루|그린|옐로우|화이트|크림)$/, ''))}</span><span class="sub">${b.group === '1' ? '기본' : '연달아'} · ${esc(b.original ? (b.shape.match(/ (핑크|블루|그린|옐로우|화이트|크림)$/)?.[1] || '원래') + ' (원래 색)' : b.colorName)}</span></button>`).join('')
     || '<p class="muted">이 색의 말풍선이 아직 없어요.</p>';
 }
 $('#pickChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickColor = b.dataset.c; pickRender(); });
@@ -779,7 +832,9 @@ $('#pickGrid').addEventListener('click', async (e) => {
   const fresh = await libLayers(item);
   const keep = BD.layers.filter((l) => l.kind !== 'body' && l.kind !== 'lib' && l.kind !== 'char');
   BD.layers = [...fresh, ...keep];
-  BD.sel = fresh.findIndex((l) => l.kind !== 'char');
+  BD.sel = 0;
+  BD.charGuides = await libGuides(item);
+  $('#bdGuideRow').hidden = !BD.charGuides.length;
   $('#bdStX').value = BD.st.x; $('#bdStY').value = BD.st.y;
   document.querySelectorAll('[data-bdins]').forEach((i) => (i.value = BD.ins[+i.dataset.bdins]));
   bdCanvasSize(); bdLayersUi(); bdDraw();
@@ -837,7 +892,7 @@ $('#bdPick').onclick = async () => {
   });
 })();
 
-async function bdApply() {
+async function bdApply(quiet = false) {
   const { slot, info } = BD;
   const comp = bdComposite();
   const png = await canvasToPng(comp);
@@ -854,9 +909,11 @@ async function bdApply() {
   const r = (n) => +(+n).toFixed(2);
   for (const d of [info.imgDecl, info.selDecl]) if (d) S.edits.set(d.id, imageValue(d, d.file, `${r(BD.st.x)}px ${r(BD.st.y)}px`));
   if (info.insDecl) S.edits.set(info.insDecl.id, BD.ins.map((n) => `${r(n)}px`).join(' '));
-  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })) });
+  S.compose.set(slot.stem, { layers: BD.layers.map((l) => ({ ...l })), charGuides: BD.charGuides });
+  if (quiet) return;
   renderPanel(); renderPreview();
   toast('말풍선을 적용했어요.');
+  if (S.fromWizard === 'fine') { S.fromWizard = true; W.fine = true; }
 }
 
 
@@ -1087,4 +1144,242 @@ async function download(bytes, filename, type) {
 // 시험용 손잡이
 window.__km = { get S() { return S; }, buildIos, openTheme };
 
+// ================= 4단계 만들기 =================
+let wzView = 'chat';
+let wzStep = 1;
+// W: 2~3단계에서 고른 것. 바뀔 때마다 말풍선을 처음부터 다시 만든다
+let W = null;
+function resetWizard() {
+  W = { photo: null, photoUrl: '', size: 1, flip: true, noChar: false, color: 'orig', bg: 'orig', fine: false };
+  $('#wzPhotoBox').hidden = true; $('#wzDrop').hidden = false;
+  $('#wzSize').value = 100; $('#wzFlip').checked = true;
+  $('#wzName').value = `나만의 ${S.tpl.name}`.slice(0, 30);
+}
+const bubbleSlots = () => S.slots.filter((x) => x.bubble);
+const libItem = (slot, color) => {
+  const info = bubbleInfo(slot.stem);
+  const g = /02$/.test(slot.stem) ? '2' : '1';
+  const all = LIB.bubbles.filter((b) => b.tid === S.tpl.id && b.side === info.side && b.group === g);
+  return all.find((b) => (color === 'orig' ? b.original : !b.original && b.color === color)) || all.find((b) => b.original);
+};
+const hasCharSlot = () => bubbleSlots().some((x) => libItem(x, 'orig')?.char);
+
+function goWiz(n) {
+  if (n > 1 && !S) return;
+  wzStep = n;
+  document.querySelectorAll('.wz-page').forEach((p) => (p.hidden = +p.dataset.p !== n));
+  document.querySelectorAll('#wzSteps button').forEach((b) => {
+    const k = +b.dataset.s;
+    b.classList.toggle('on', k === n);
+    b.classList.toggle('done', k < n);
+    b.disabled = k > 1 && !S;
+  });
+  if (n === 2) {
+    const ok = hasCharSlot();
+    $('#wzCharBox').hidden = !ok;
+    $('#wzCharDesc').textContent = ok ? '한 장만 올리면 말풍선의 캐릭터 자리에 알아서 들어가요.' : '이 모양은 캐릭터 자리가 없는 말풍선이에요. 다음으로 넘어가 색을 골라 주세요.';
+  }
+  if (n === 3) renderColorChoices();
+  if (n === 4) {
+    const hasAnd = !!(S.tpl.androidUrl || S.tpl.androidBytes);
+    $('#wzAnd').disabled = !hasAnd;
+    $('#wzOsNote').textContent = hasAnd ? '' : '이 모양은 아직 갤럭시 파일이 준비되지 않았어요. 아이폰용만 받을 수 있어요.';
+  }
+  if (n > 1) renderPreview();
+  window.scrollTo(0, 0);
+}
+$('#wzSteps').onclick = (e) => { const b = e.target.closest('button'); if (b && !b.disabled) goWiz(+b.dataset.s); };
+$('#wiz').addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]');
+  if (g) goWiz(+g.dataset.go);
+  const v = e.target.closest('.wz-pv-tabs button');
+  if (v) { wzView = v.dataset.v; renderPreview(); }
+});
+
+// ---- 2단계: 캐릭터 ----
+const boxCache = new Map();
+async function alphaBox(urls) {
+  const key = urls.join('|');
+  if (boxCache.has(key)) return boxCache.get(key);
+  let box = null;
+  for (const u of urls) {
+    const bm = await createImageBitmap(await (await fetch(u)).blob());
+    const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+    const g = c.getContext('2d'); g.drawImage(bm, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      if (d[(y * c.width + x) * 4 + 3] < 30) continue;
+      if (!box) box = { x0: x, y0: y, x1: x, y1: y };
+      else { box.x0 = Math.min(box.x0, x); box.y0 = Math.min(box.y0, y); box.x1 = Math.max(box.x1, x); box.y1 = Math.max(box.y1, y); }
+    }
+  }
+  boxCache.set(key, box);
+  return box;
+}
+
+/** 고른 색·사진으로 말풍선 하나를 새로 만든다 (말풍선 그림 위/뒤에 캐릭터 사진) */
+async function autoBubble(slot) {
+  const item = libItem(slot, W.color);
+  if (!item) return;
+  const info = bubbleInfo(slot.stem);
+  const bm = await createImageBitmap(await (await fetch(item.file)).blob());
+  const k = S.tpl.scale || 3;
+  BD.slot = slot; BD.info = info; BD.w = bm.width; BD.h = bm.height;
+  BD.st = item.st ? { x: item.st[0], y: item.st[1] } : { x: BD.w / k / 2, y: BD.h / k / 2 };
+  BD.ins = [...item.ins];
+  BD.layers = await libLayers(item);
+  BD.charGuides = await libGuides(item);
+  const first = /01$/.test(slot.stem);
+  if (first && item.char && !W.noChar) {
+    if (W.photo) {
+      const b = await alphaBox([item.char, item.front].filter(Boolean));
+      // 판 뒤에 서는 모양(손이 앞에 오는 책상·팻말 등)은 판 윗선 위로 보이는 부분에 맞춘다
+      let bottom = b.y1 + 1;
+      if (item.front) { const fb = await alphaBox([item.front]); bottom = fb.y0 + (fb.y1 - fb.y0) * 0.5; }
+      const bw = (b.x1 - b.x0 + 1) * W.size, bh = (bottom - b.y0) * 1.1 * W.size;
+      const sc = Math.min(bw / W.photo.width, bh / W.photo.height);
+      const w = W.photo.width * sc, h = W.photo.height * sc;
+      const layer = { id: ++layerSeq, kind: 'image', name: '내 캐릭터', src: W.photo, bw: W.photo.width, bh: W.photo.height, s: sc,
+        x: (b.x0 + b.x1) / 2 - w / 2, y: bottom - h, flip: W.flip && info.side === 'Receive' };
+      // 손이 말풍선 앞에 오는 모양(책상·팻말 등)은 캐릭터를 말풍선 뒤에 둔다
+      if (item.front) BD.layers.unshift(layer); else BD.layers.push(layer);
+    } else {
+      // 사진을 아직 안 올렸으면 예시 캐릭터를 그대로 둔다
+      for (const [u, front] of [[item.char, false], [item.front, true]]) {
+        if (!u) continue;
+        const cb = await createImageBitmap(await (await fetch(u)).blob());
+        const l = { id: ++layerSeq, kind: 'char', name: '예시 캐릭터', src: cb, bw: cb.width, bh: cb.height, x: 0, y: 0, s: 1, flip: false };
+        if (front) BD.layers.push(l); else BD.layers.unshift(l);
+      }
+    }
+  }
+  await bdApply(true);
+}
+
+let wzBusy = Promise.resolve();
+function rebuildBubbles() {
+  wzBusy = wzBusy.then(async () => {
+    await loadLib();
+    W.fine = false;
+    const plain = !W.photo && !W.noChar && W.color === 'orig';
+    for (const slot of bubbleSlots()) {
+      if (plain) { undoBubble(slot); continue; }
+      await autoBubble(slot);
+    }
+    // 검정 말풍선이면 글자를 하얗게
+    for (const side of ['Send', 'Receive']) {
+      const d = getDecl(`MessageCellStyle-${side}`, '-ios-text-color');
+      if (!d) continue;
+      if (W.color === 'black') setColor(d, { r: 255, g: 255, b: 255, a: 1 }, false); else S.edits.delete(d.id);
+    }
+    renderPreview();
+  }).catch((err) => { console.error(err); toast('말풍선을 만들지 못했어요: ' + err.message, 4000); });
+  return wzBusy;
+}
+function undoBubble(slot) {
+  const info = bubbleInfo(slot.stem);
+  const paths = [slot.path];
+  if (info.selDecl && findPath(info.selDecl.file)) paths.push(findPath(info.selDecl.file));
+  for (const d of [info.imgDecl, info.selDecl, info.insDecl]) if (d) S.edits.delete(d.id);
+  S.compose.delete(slot.stem); S.sources.delete(slot.stem); S.sources.delete(slot.stem + 'Selected');
+  for (const p of paths) { if (S.replaced.has(p)) URL.revokeObjectURL(S.replaced.get(p).url); S.replaced.delete(p); }
+}
+
+// 사진 둘레의 투명한 여백을 잘라 낸다 (여백 때문에 캐릭터가 떠 보이지 않게)
+async function trimTransparent(bm) {
+  const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height;
+  const g = c.getContext('2d'); g.drawImage(bm, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+    if (d[(y * c.width + x) * 4 + 3] < 12) continue;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0 || (x0 === 0 && y0 === 0 && x1 === c.width - 1 && y1 === c.height - 1)) return bm;
+  return createImageBitmap(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+}
+async function takePhoto(f) {
+  if (!f || !/^image\//.test(f.type)) { toast('그림 파일을 골라 주세요.'); return; }
+  try { W.photo = await trimTransparent(await createImageBitmap(f)); } catch { toast('이 사진은 열 수 없어요.'); return; }
+  if (W.photoUrl) URL.revokeObjectURL(W.photoUrl);
+  W.photoUrl = URL.createObjectURL(f);
+  W.noChar = false;
+  $('#wzPhotoImg').src = W.photoUrl;
+  $('#wzPhotoBox').hidden = false; $('#wzDrop').hidden = true;
+  await rebuildBubbles();
+}
+$('#wzPhoto').onchange = (e) => { takePhoto(e.target.files[0]); e.target.value = ''; };
+$('#wzRePhoto').onclick = () => $('#wzPhoto').click();
+const drop = $('#wzDrop');
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); takePhoto(e.dataTransfer.files[0]); };
+let sizeT = 0;
+$('#wzSize').oninput = (e) => { W.size = +e.target.value / 100; clearTimeout(sizeT); sizeT = setTimeout(rebuildBubbles, 120); };
+$('#wzFlip').onchange = (e) => { W.flip = e.target.checked; rebuildBubbles(); };
+$('#wzNoChar').onclick = async () => {
+  W.noChar = true; W.photo = null;
+  $('#wzPhotoBox').hidden = true; $('#wzDrop').hidden = false;
+  await rebuildBubbles();
+  goWiz(3);
+};
+// 위치 직접 고치기: 내 말풍선을 말풍선 만들기 창에서 연다
+$('#wzFine').onclick = async () => {
+  await wzBusy;
+  const slot = bubbleSlots().find((x) => /^chatroomBubbleSend01$/.test(x.stem)) || bubbleSlots()[0];
+  S.fromWizard = 'fine';
+  openComposer(slot);
+};
+
+// ---- 3단계: 색 ----
+const BG_COLORS = [['orig', '원래대로', ''], ['#ffffff', '하양', '#ffffff'], ['#f6f1e9', '크림', '#f6f1e9'], ['#f8eef1', '연분홍', '#f8eef1'],
+  ['#eef4ea', '연두', '#eef4ea'], ['#edf2f8', '하늘', '#edf2f8'], ['#efecf6', '연보라', '#efecf6'], ['#2b2b2e', '어두운 색', '#2b2b2e']];
+function renderColorChoices() {
+  const avail = new Set(LIB.bubbles.filter((b) => b.tid === S.tpl.id && !b.original).map((b) => b.color));
+  const send1 = bubbleSlots().find((x) => /Send01$/.test(x.stem)) || bubbleSlots()[0];
+  const opts = [{ id: 'orig', name: '원래 색', file: libItem(send1, 'orig')?.file }, ...LIB.colors.filter((c) => avail.has(c.id))
+    .map((c) => ({ ...c, file: LIB.bubbles.find((b) => b.tid === S.tpl.id && !b.original && b.color === c.id && b.group === '1' && b.side === 'Send')?.file }))];
+  $('#wzBubbleColors').innerHTML = opts.map((o) => `<button type="button" data-c="${o.id}" class="${W.color === o.id ? 'on' : ''}">
+    <span class="im">${o.file ? `<img src="${o.file}" alt="">` : ''}</span><span>${esc(o.name)}</span></button>`).join('')
+    || '<p class="muted small">이 모양은 색을 바꿀 수 없어요.</p>';
+  $('#wzBgColors').innerHTML = BG_COLORS.map(([id, name, c]) => `<button type="button" data-bg="${id}" class="${W.bg === id ? 'on' : ''}">
+    <span class="dot" style="${c ? `background:${c}` : 'background:linear-gradient(135deg,#fff 45%,#d33 46%,#d33 54%,#fff 55%)'}"></span><span>${name}</span></button>`).join('');
+}
+$('#wzBubbleColors').onclick = async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  W.color = b.dataset.c; renderColorChoices();
+  await rebuildBubbles();
+};
+const BG_IMGS = [['BackgroundStyle-ChatRoom', '-ios-background-image'], ['ChatRoomStyle', '-ios-background-image'],
+  ['BackgroundStyle-Main', '-ios-background-image'], ['MainViewStyle-Primary', '-ios-background-image'],
+  ['BackgroundStyle-Passcode', '-ios-background-image'], ['PasscodeStyle', '-ios-background-image']];
+$('#wzBgColors').onclick = async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  W.bg = b.dataset.bg; renderColorChoices();
+  const paths = new Set(BG_IMGS.map(([sel, prop]) => getDecl(sel, prop)).filter(Boolean).map((d) => findPath(d.file)).filter(Boolean));
+  for (const p of paths) {
+    if (S.replaced.has(p)) { URL.revokeObjectURL(S.replaced.get(p).url); S.replaced.delete(p); }
+    S.sources.delete(stemOf(p));
+    if (W.bg === 'orig') continue;
+    const { w, h } = pngSize(S.files.get(p));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.fillStyle = W.bg; g.fillRect(0, 0, w, h);
+    const png = await canvasToPng(c);
+    S.replaced.set(p, { png, url: URL.createObjectURL(new Blob([png], { type: 'image/png' })) });
+    S.sources.set(stemOf(p), { bitmap: c, fit: 'cover' });
+  }
+  renderPreview();
+};
+
+// ---- 4단계: 받기 ----
+const wzMeta = () => {
+  const name = $('#wzName').value.trim() || `나만의 ${S.tpl.name}`;
+  const author = $('#wzAuthor').value.trim() || 'bitnalhee';
+  return [name.slice(0, 30), author.slice(0, 30)];
+};
+$('#wzIos').onclick = async () => { await wzBusy; try { await exportIos(...wzMeta()); } catch (err) { console.error(err); toast('만들지 못했어요: ' + err.message, 5000); } };
+$('#wzAnd').onclick = async () => { await wzBusy; try { await exportAndroid(...wzMeta()); } catch (err) { console.error(err); toast('만들지 못했어요: ' + err.message, 5000); } };
+$('#wzMore').onclick = async () => { await wzBusy; S.fromWizard = true; showEditor(); };
+
+goWiz(1);
 loadTemplates();
