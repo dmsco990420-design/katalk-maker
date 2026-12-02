@@ -1,10 +1,10 @@
-import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021620';
+import { readZip, entryData, makeEntry, writeZip } from './zip.js?v=202612021630';
 import {
   parseCss, writeCss, imageValue, imageLabel, colorLabel, groupOf, stretchOf, insetsOf, manifestValue,
   parseColor, formatColor, toCss, toPicker, alphaPartner,
-} from './theme.js?v=202612021620';
-import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021620';
-import { bakeApk } from './apk.js?v=202612021620';
+} from './theme.js?v=202612021630';
+import { renderSource, canvasToPng, pngSize, isPng } from './imaging.js?v=202612021630';
+import { bakeApk } from './apk.js?v=202612021630';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -594,7 +594,7 @@ function renderPreview() {
     `${bgOf(lockBg, lockImg2)};background-size:cover;background-position:center top`);
   const views = { chat: ['채팅방', chatView], home: ['친구목록 · 하단바', homeView], lock: ['잠금화면', lockView] };
   if (!views[wzView]) wzView = 'chat';
-  wp.innerHTML = `<div class="wz-pv-tabs">${Object.entries(views).map(([k, [n]]) => `<button type="button" data-v="${k}" class="${wzView === k ? 'on' : ''}">${n}</button>`).join('')}</div>${views[wzView][1]}<p class="muted small">바로 이렇게 보여요</p>`;
+  wp.innerHTML = `<div class="wz-pv-tabs">${Object.entries(views).map(([k, [n]]) => `<button type="button" data-v="${k}" class="${wzView === k ? 'on' : ''}">${n}</button>`).join('')}</div>${views[wzView][1]}<p class="muted small">미리보기</p>`;
 }
 
 // ---------------- 말풍선 만들기 ----------------
@@ -1208,9 +1208,11 @@ $('#bdPick').onclick = async () => {
     if (inY && Math.abs(p.x - x1) < tol) return 'i3';
     if (Math.abs(p.x - sx) < tol) return 'sx';
     if (Math.abs(p.y - sy) < tol) return 'sy';
+    // 네모 안쪽을 잡으면 글자 칸 전체가 그대로 옮겨진다
+    if (p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1) return 'box';
     return null;
   };
-  const CUR = { st: 'move', sx: 'ew-resize', sy: 'ns-resize', i0: 'ns-resize', i2: 'ns-resize', i1: 'ew-resize', i3: 'ew-resize' };
+  const CUR = { box: 'move', st: 'move', sx: 'ew-resize', sy: 'ns-resize', i0: 'ns-resize', i2: 'ns-resize', i1: 'ew-resize', i3: 'ew-resize' };
   cv.addEventListener('pointermove', (e) => {
     if (drag || mdrag || cdrag || rdrag) return;
     const p = pt(e);
@@ -1294,12 +1296,16 @@ $('#bdPick').onclick = async () => {
       const r2 = (v) => +v.toFixed(1);
       if (h === 'st' || h === 'sx') BD.st.x = r2(Math.min(W3 - 1, Math.max(1, mdrag.st.x + dx)));
       if (h === 'st' || h === 'sy') BD.st.y = r2(Math.min(H3 - 1, Math.max(1, mdrag.st.y + dy)));
-      if (h[0] === 'i') {
+      if (h[0] === 'i' || h === 'box') {
         const ins = [...mdrag.ins];
         if (h === 'i0') ins[0] = Math.max(0, Math.min(ins[0] + dy, H3 - ins[2] - 4));
         if (h === 'i2') ins[2] = Math.max(0, Math.min(ins[2] - dy, H3 - ins[0] - 4));
         if (h === 'i1') ins[1] = Math.max(0, Math.min(ins[1] + dx, W3 - ins[3] - 4));
         if (h === 'i3') ins[3] = Math.max(0, Math.min(ins[3] - dx, W3 - ins[1] - 4));
+        if (h === 'box') {
+          const mx = Math.max(-ins[1], Math.min(dx, ins[3])), my = Math.max(-ins[0], Math.min(dy, ins[2]));
+          ins[1] += mx; ins[3] -= mx; ins[0] += my; ins[2] -= my;
+        }
         BD.ins = ins.map(r2);
       }
       marksDelta(); marksInputs(); bdDraw();
